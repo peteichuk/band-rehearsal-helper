@@ -27,7 +27,17 @@ export function ChordPositionsDialog({ open, onClose }: ChordPositionsDialogProp
   const rows = listChordPositionOverrides(snapshot);
 
   const instrumentLabel = (instrument: string) =>
-    instrument === 'guitar' ? t('Guitar') : instrument === 'ukulele' ? t('Ukulele') : t('Piano');
+    ({
+      guitar: t('Guitar'),
+      guitarDropD: t('Guitar (Drop D)'),
+      guitarDadgad: t('Guitar (DADGAD)'),
+      ukulele: t('Ukulele'),
+      mandolin: t('Mandolin'),
+      banjo: t('Banjo'),
+      bass: t('Bass (4 strings)'),
+      bass5: t('Bass (5 strings)'),
+      piano: t('Piano'),
+    })[instrument] ?? instrument;
 
   const handleResetInstrument = (instrument: ChordInstrument) => {
     const name = instrumentLabel(instrument);

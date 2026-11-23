@@ -1,6 +1,13 @@
 import { useTranslation } from 'react-i18next';
-import { EyeOff, Guitar, Piano, type LucideIcon } from 'lucide-react';
+import type { ComponentType } from 'react';
+import { EyeOff, Guitar, Piano } from 'lucide-react';
 import { ChordDiagramIcon, ChordStripIcon } from '@/components/chords/ChordIcons';
+import {
+  BanjoIcon,
+  BassIcon,
+  MandolinIcon,
+  UkuleleIcon,
+} from '@/components/chords/InstrumentIcons';
 import { ZoomControls } from '@/components/song-detail/ZoomControls';
 import { cn } from '@/lib/utils';
 import {
@@ -14,10 +21,20 @@ import type { ChordDiagramSetting } from '@/lib/chords/chordDiagrams';
 
 // Each option carries its own icon — the dropdown lists them all at once, so
 // an icon derived from the current value would repaint every row the same.
-const OPTIONS: { value: ChordDiagramSetting; label: string; icon: LucideIcon }[] = [
+const OPTIONS: {
+  value: ChordDiagramSetting;
+  label: string;
+  icon: ComponentType<{ className?: string }>;
+}[] = [
   { value: 'off', label: 'Chord diagrams: off', icon: EyeOff },
   { value: 'guitar', label: 'Guitar', icon: Guitar },
-  { value: 'ukulele', label: 'Ukulele', icon: Guitar },
+  { value: 'guitarDropD', label: 'Guitar (Drop D)', icon: Guitar },
+  { value: 'guitarDadgad', label: 'Guitar (DADGAD)', icon: Guitar },
+  { value: 'ukulele', label: 'Ukulele', icon: UkuleleIcon },
+  { value: 'mandolin', label: 'Mandolin', icon: MandolinIcon },
+  { value: 'banjo', label: 'Banjo', icon: BanjoIcon },
+  { value: 'bass', label: 'Bass (4 strings)', icon: BassIcon },
+  { value: 'bass5', label: 'Bass (5 strings)', icon: BassIcon },
   { value: 'piano', label: 'Piano', icon: Piano },
 ];
 

@@ -306,7 +306,19 @@ export function applyBackupAppPreferences(incoming: Partial<BackupAppPreferences
   const patch: Partial<AppPreferences> = {};
   const bool = (v: unknown): v is boolean => typeof v === 'boolean';
   const str = (v: unknown): v is string => typeof v === 'string' && v.length > 0;
-  if (['off', 'guitar', 'ukulele', 'piano'].includes(incoming.chordDiagramInstrument as string)) {
+  const diagramSettings = [
+    'off',
+    'guitar',
+    'guitarDropD',
+    'guitarDadgad',
+    'ukulele',
+    'mandolin',
+    'banjo',
+    'bass',
+    'bass5',
+    'piano',
+  ];
+  if (diagramSettings.includes(incoming.chordDiagramInstrument as string)) {
     patch.chordDiagramInstrument = incoming.chordDiagramInstrument;
   }
   if (bool(incoming.chordStripVisible)) patch.chordStripVisible = incoming.chordStripVisible;

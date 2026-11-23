@@ -1,0 +1,1232 @@
+{
+  "main": { "strings": 4, "fretsOnChord": 4, "name": "bass" },
+  "tunings": { "standard": ["E1", "A1", "D2", "G2"] },
+  "keys": ["C", "Csharp", "D", "Eb", "E", "F", "Fsharp", "G", "Ab", "A", "Bb", "B"],
+  "suffixes": ["6", "7", "major", "minor", "m7", "maj7", "dim", "aug", "sus4", "sus2"],
+  "chords": {
+    "C": [
+      {
+        "key": "C",
+        "suffix": "6",
+        "positions": [
+          { "frets": [-1, 3, 2, 0], "fingers": [0, 2, 1, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 3, 2, 2], "fingers": [0, 2, 1, 1], "baseFret": 1, "barres": [2] },
+          { "frets": [2, 4, 1, 3], "fingers": [2, 4, 1, 3], "baseFret": 7, "barres": [] },
+          { "frets": [0, 0, 1, 1], "fingers": [0, 0, 1, 1], "baseFret": 5, "barres": [1] }
+        ]
+      },
+      {
+        "key": "C",
+        "suffix": "7",
+        "positions": [
+          { "frets": [-1, 3, 2, 0], "fingers": [0, 2, 1, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 1, 3, 1], "fingers": [0, 1, 2, 1], "baseFret": 3, "barres": [1] },
+          { "frets": [1, 3, 1, 2], "fingers": [1, 3, 1, 2], "baseFret": 8, "barres": [1] },
+          { "frets": [4, 3, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 5, "barres": [] }
+        ]
+      },
+      {
+        "key": "C",
+        "suffix": "major",
+        "positions": [
+          { "frets": [-1, 3, 2, 0], "fingers": [0, 2, 1, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 1, 3, 0], "fingers": [0, 1, 2, 0], "baseFret": 3, "barres": [] },
+          { "frets": [4, 3, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 5, "barres": [] },
+          { "frets": [4, 3, 1, 1], "fingers": [3, 2, 1, 1], "baseFret": 5, "barres": [1] }
+        ]
+      },
+      {
+        "key": "C",
+        "suffix": "minor",
+        "positions": [
+          { "frets": [-1, 3, 1, 0], "fingers": [0, 2, 1, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 1, 3, 0], "fingers": [0, 1, 2, 0], "baseFret": 3, "barres": [] },
+          { "frets": [4, 2, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 5, "barres": [] },
+          { "frets": [4, 2, 1, 1], "fingers": [3, 2, 1, 1], "baseFret": 5, "barres": [1] }
+        ]
+      },
+      {
+        "key": "C",
+        "suffix": "m7",
+        "positions": [
+          { "frets": [-1, 3, 1, 0], "fingers": [0, 2, 1, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 3, 1, 3], "fingers": [0, 2, 1, 3], "baseFret": 1, "barres": [] },
+          { "frets": [1, 3, 1, 1], "fingers": [1, 2, 1, 1], "baseFret": 8, "barres": [1] },
+          { "frets": [4, 2, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 5, "barres": [] }
+        ]
+      },
+      {
+        "key": "C",
+        "suffix": "maj7",
+        "positions": [
+          { "frets": [-1, 3, 2, 0], "fingers": [0, 2, 1, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 3, 2, 4], "fingers": [0, 2, 1, 3], "baseFret": 1, "barres": [] },
+          { "frets": [1, 3, 2, 2], "fingers": [1, 4, 2, 3], "baseFret": 8, "barres": [] },
+          { "frets": [4, 3, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 5, "barres": [] }
+        ]
+      },
+      {
+        "key": "C",
+        "suffix": "dim",
+        "positions": [
+          { "frets": [-1, 1, 2, 3], "fingers": [0, 1, 2, 3], "baseFret": 3, "barres": [] },
+          { "frets": [-1, 3, 1, -1], "fingers": [0, 2, 1, 0], "baseFret": 1, "barres": [] },
+          { "frets": [1, 2, 3, 1], "fingers": [1, 2, 3, 1], "baseFret": 8, "barres": [1] },
+          { "frets": [1, 2, 3, -1], "fingers": [1, 2, 3, 0], "baseFret": 8, "barres": [] }
+        ]
+      },
+      {
+        "key": "C",
+        "suffix": "aug",
+        "positions": [
+          { "frets": [-1, 3, 2, 1], "fingers": [0, 3, 2, 1], "baseFret": 1, "barres": [] },
+          { "frets": [3, 2, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 6, "barres": [] },
+          { "frets": [4, 3, 2, 1], "fingers": [4, 3, 2, 1], "baseFret": 5, "barres": [] },
+          { "frets": [-1, 2, 1, 4], "fingers": [0, 2, 1, 3], "baseFret": 2, "barres": [] }
+        ]
+      },
+      {
+        "key": "C",
+        "suffix": "sus4",
+        "positions": [
+          { "frets": [-1, 3, 3, 0], "fingers": [0, 1, 1, 0], "baseFret": 1, "barres": [3] },
+          { "frets": [-1, 1, 3, 0], "fingers": [0, 1, 2, 0], "baseFret": 3, "barres": [] },
+          { "frets": [4, 4, 1, -1], "fingers": [2, 3, 1, 0], "baseFret": 5, "barres": [] },
+          { "frets": [4, 4, 1, 1], "fingers": [2, 3, 1, 1], "baseFret": 5, "barres": [1] }
+        ]
+      },
+      {
+        "key": "C",
+        "suffix": "sus2",
+        "positions": [
+          { "frets": [-1, 3, 0, 0], "fingers": [0, 1, 0, 0], "baseFret": 1, "barres": [] },
+          { "frets": [4, 1, 1, -1], "fingers": [2, 1, 1, 0], "baseFret": 5, "barres": [1] },
+          { "frets": [4, 1, 1, 1], "fingers": [2, 1, 1, 1], "baseFret": 5, "barres": [1] },
+          { "frets": [-1, 1, 0, 3], "fingers": [0, 1, 0, 2], "baseFret": 3, "barres": [] }
+        ]
+      }
+    ],
+    "Csharp": [
+      {
+        "key": "Csharp",
+        "suffix": "6",
+        "positions": [
+          { "frets": [-1, 4, 3, 1], "fingers": [0, 3, 2, 1], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 4, 3, 3], "fingers": [0, 2, 1, 1], "baseFret": 1, "barres": [3] },
+          { "frets": [2, 4, 1, 3], "fingers": [2, 4, 1, 3], "baseFret": 8, "barres": [] },
+          { "frets": [4, 3, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 6, "barres": [] }
+        ]
+      },
+      {
+        "key": "Csharp",
+        "suffix": "7",
+        "positions": [
+          { "frets": [-1, 4, 3, 1], "fingers": [0, 3, 2, 1], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 1, 3, 1], "fingers": [0, 1, 2, 1], "baseFret": 4, "barres": [1] },
+          { "frets": [1, 3, 1, 2], "fingers": [1, 3, 1, 2], "baseFret": 9, "barres": [1] },
+          { "frets": [4, 3, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 6, "barres": [] }
+        ]
+      },
+      {
+        "key": "Csharp",
+        "suffix": "major",
+        "positions": [
+          { "frets": [-1, 4, 3, 1], "fingers": [0, 3, 2, 1], "baseFret": 1, "barres": [] },
+          { "frets": [4, 3, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 6, "barres": [] },
+          { "frets": [4, 3, 1, 1], "fingers": [3, 2, 1, 1], "baseFret": 6, "barres": [1] },
+          { "frets": [-1, 2, 1, 4], "fingers": [0, 2, 1, 3], "baseFret": 3, "barres": [] }
+        ]
+      },
+      {
+        "key": "Csharp",
+        "suffix": "minor",
+        "positions": [
+          { "frets": [-1, 4, 2, 1], "fingers": [0, 3, 2, 1], "baseFret": 1, "barres": [] },
+          { "frets": [4, 2, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 6, "barres": [] },
+          { "frets": [4, 2, 1, 1], "fingers": [3, 2, 1, 1], "baseFret": 6, "barres": [1] },
+          { "frets": [0, 4, 2, 1], "fingers": [0, 3, 2, 1], "baseFret": 1, "barres": [] }
+        ]
+      },
+      {
+        "key": "Csharp",
+        "suffix": "m7",
+        "positions": [
+          { "frets": [-1, 4, 2, 1], "fingers": [0, 3, 2, 1], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 4, 2, 4], "fingers": [0, 2, 1, 3], "baseFret": 1, "barres": [] },
+          { "frets": [1, 3, 1, 1], "fingers": [1, 2, 1, 1], "baseFret": 9, "barres": [1] },
+          { "frets": [4, 2, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 6, "barres": [] }
+        ]
+      },
+      {
+        "key": "Csharp",
+        "suffix": "maj7",
+        "positions": [
+          { "frets": [-1, 4, 3, 1], "fingers": [0, 3, 2, 1], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 2, 1, 3], "fingers": [0, 2, 1, 3], "baseFret": 3, "barres": [] },
+          { "frets": [1, 3, 2, 2], "fingers": [1, 4, 2, 3], "baseFret": 9, "barres": [] },
+          { "frets": [4, 3, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 6, "barres": [] }
+        ]
+      },
+      {
+        "key": "Csharp",
+        "suffix": "dim",
+        "positions": [
+          { "frets": [-1, 4, 2, 0], "fingers": [0, 2, 1, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 1, 2, 0], "fingers": [0, 1, 2, 0], "baseFret": 4, "barres": [] },
+          { "frets": [1, 2, 3, 1], "fingers": [1, 2, 3, 1], "baseFret": 9, "barres": [1] },
+          { "frets": [1, 2, 3, -1], "fingers": [1, 2, 3, 0], "baseFret": 9, "barres": [] }
+        ]
+      },
+      {
+        "key": "Csharp",
+        "suffix": "aug",
+        "positions": [
+          { "frets": [-1, 4, 3, 2], "fingers": [0, 3, 2, 1], "baseFret": 1, "barres": [] },
+          { "frets": [3, 2, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 7, "barres": [] },
+          { "frets": [4, 3, 2, 1], "fingers": [4, 3, 2, 1], "baseFret": 6, "barres": [] },
+          { "frets": [-1, 2, 1, 4], "fingers": [0, 2, 1, 3], "baseFret": 3, "barres": [] }
+        ]
+      },
+      {
+        "key": "Csharp",
+        "suffix": "sus4",
+        "positions": [
+          { "frets": [-1, 4, 4, 1], "fingers": [0, 2, 3, 1], "baseFret": 1, "barres": [] },
+          { "frets": [4, 4, 1, -1], "fingers": [2, 3, 1, 0], "baseFret": 6, "barres": [] },
+          { "frets": [4, 4, 1, 1], "fingers": [2, 3, 1, 1], "baseFret": 6, "barres": [1] },
+          { "frets": [-1, 1, 1, 3], "fingers": [0, 1, 1, 2], "baseFret": 4, "barres": [1] }
+        ]
+      },
+      {
+        "key": "Csharp",
+        "suffix": "sus2",
+        "positions": [
+          { "frets": [-1, 4, 1, 1], "fingers": [0, 2, 1, 1], "baseFret": 1, "barres": [1] },
+          { "frets": [4, 1, 1, -1], "fingers": [2, 1, 1, 0], "baseFret": 6, "barres": [1] },
+          { "frets": [4, 1, 1, 1], "fingers": [2, 1, 1, 1], "baseFret": 6, "barres": [1] },
+          { "frets": [-1, 4, 1, -1], "fingers": [0, 2, 1, 0], "baseFret": 1, "barres": [] }
+        ]
+      }
+    ],
+    "D": [
+      {
+        "key": "D",
+        "suffix": "6",
+        "positions": [
+          { "frets": [-1, 4, 3, 1], "fingers": [0, 3, 2, 1], "baseFret": 2, "barres": [] },
+          { "frets": [2, 0, 0, 4], "fingers": [1, 0, 0, 2], "baseFret": 1, "barres": [] },
+          { "frets": [2, 4, 1, 3], "fingers": [2, 4, 1, 3], "baseFret": 9, "barres": [] },
+          { "frets": [4, 3, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 7, "barres": [] }
+        ]
+      },
+      {
+        "key": "D",
+        "suffix": "7",
+        "positions": [
+          { "frets": [-1, 4, 3, 1], "fingers": [0, 3, 2, 1], "baseFret": 2, "barres": [] },
+          { "frets": [1, 0, 0, 4], "fingers": [1, 0, 0, 2], "baseFret": 2, "barres": [] },
+          { "frets": [-1, 1, 3, 1], "fingers": [0, 1, 2, 1], "baseFret": 5, "barres": [1] },
+          { "frets": [1, 3, 1, 2], "fingers": [1, 3, 1, 2], "baseFret": 10, "barres": [1] }
+        ]
+      },
+      {
+        "key": "D",
+        "suffix": "major",
+        "positions": [
+          { "frets": [-1, 4, 3, 1], "fingers": [0, 3, 2, 1], "baseFret": 2, "barres": [] },
+          { "frets": [-1, 4, 0, 1], "fingers": [0, 2, 0, 1], "baseFret": 2, "barres": [] },
+          { "frets": [4, 3, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 7, "barres": [] },
+          { "frets": [4, 3, 1, 1], "fingers": [3, 2, 1, 1], "baseFret": 7, "barres": [1] }
+        ]
+      },
+      {
+        "key": "D",
+        "suffix": "minor",
+        "positions": [
+          { "frets": [-1, 4, 2, 1], "fingers": [0, 3, 2, 1], "baseFret": 2, "barres": [] },
+          { "frets": [-1, 4, 0, 1], "fingers": [0, 2, 0, 1], "baseFret": 2, "barres": [] },
+          { "frets": [4, 2, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 7, "barres": [] },
+          { "frets": [4, 2, 1, 1], "fingers": [3, 2, 1, 1], "baseFret": 7, "barres": [1] }
+        ]
+      },
+      {
+        "key": "D",
+        "suffix": "m7",
+        "positions": [
+          { "frets": [-1, 4, 2, 1], "fingers": [0, 3, 2, 1], "baseFret": 2, "barres": [] },
+          { "frets": [-1, 3, 1, 3], "fingers": [0, 2, 1, 3], "baseFret": 3, "barres": [] },
+          { "frets": [-1, 1, 3, 1], "fingers": [0, 1, 2, 1], "baseFret": 5, "barres": [1] },
+          { "frets": [1, 3, 1, 1], "fingers": [1, 2, 1, 1], "baseFret": 10, "barres": [1] }
+        ]
+      },
+      {
+        "key": "D",
+        "suffix": "maj7",
+        "positions": [
+          { "frets": [-1, 4, 3, 1], "fingers": [0, 3, 2, 1], "baseFret": 2, "barres": [] },
+          { "frets": [-1, 4, 0, 1], "fingers": [0, 2, 0, 1], "baseFret": 2, "barres": [] },
+          { "frets": [-1, 1, 3, 2], "fingers": [0, 1, 3, 2], "baseFret": 5, "barres": [] },
+          { "frets": [1, 3, 2, 2], "fingers": [1, 4, 2, 3], "baseFret": 10, "barres": [] }
+        ]
+      },
+      {
+        "key": "D",
+        "suffix": "dim",
+        "positions": [
+          { "frets": [-1, -1, 0, 1], "fingers": [0, 0, 0, 1], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 1, 2, 3], "fingers": [0, 1, 2, 3], "baseFret": 5, "barres": [] },
+          { "frets": [-1, 3, 1, -1], "fingers": [0, 2, 1, 0], "baseFret": 3, "barres": [] },
+          { "frets": [1, 2, 3, 1], "fingers": [1, 2, 3, 1], "baseFret": 10, "barres": [1] }
+        ]
+      },
+      {
+        "key": "D",
+        "suffix": "aug",
+        "positions": [
+          { "frets": [-1, 3, 2, 1], "fingers": [0, 3, 2, 1], "baseFret": 3, "barres": [] },
+          { "frets": [-1, 3, 0, 1], "fingers": [0, 2, 0, 1], "baseFret": 3, "barres": [] },
+          { "frets": [3, 2, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 8, "barres": [] },
+          { "frets": [4, 3, 2, 1], "fingers": [4, 3, 2, 1], "baseFret": 7, "barres": [] }
+        ]
+      },
+      {
+        "key": "D",
+        "suffix": "sus4",
+        "positions": [
+          { "frets": [-1, 0, 0, 0], "fingers": [0, 0, 0, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, -1, 0, 0], "fingers": [0, 0, 0, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 1, 0, 0], "fingers": [0, 1, 0, 0], "baseFret": 5, "barres": [] },
+          { "frets": [-1, 1, 1, 0], "fingers": [0, 1, 1, 0], "baseFret": 5, "barres": [1] }
+        ]
+      },
+      {
+        "key": "D",
+        "suffix": "sus2",
+        "positions": [
+          { "frets": [0, 0, 0, -1], "fingers": [0, 0, 0, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 4, 1, 1], "fingers": [0, 2, 1, 1], "baseFret": 2, "barres": [1] },
+          { "frets": [4, 1, 1, -1], "fingers": [2, 1, 1, 0], "baseFret": 7, "barres": [1] },
+          { "frets": [4, 1, 1, 1], "fingers": [2, 1, 1, 1], "baseFret": 7, "barres": [1] }
+        ]
+      }
+    ],
+    "Eb": [
+      {
+        "key": "Eb",
+        "suffix": "6",
+        "positions": [
+          { "frets": [-1, 4, 3, 1], "fingers": [0, 3, 2, 1], "baseFret": 3, "barres": [] },
+          { "frets": [-1, 2, 1, 1], "fingers": [0, 2, 1, 1], "baseFret": 5, "barres": [1] },
+          { "frets": [-1, -1, 1, 0], "fingers": [0, 0, 1, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 2, 4, 1], "fingers": [0, 2, 3, 1], "baseFret": 5, "barres": [] }
+        ]
+      },
+      {
+        "key": "Eb",
+        "suffix": "7",
+        "positions": [
+          { "frets": [-1, 4, 3, 1], "fingers": [0, 3, 2, 1], "baseFret": 3, "barres": [] },
+          { "frets": [-1, -1, 1, 0], "fingers": [0, 0, 1, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 1, 3, 1], "fingers": [0, 1, 2, 1], "baseFret": 6, "barres": [1] },
+          { "frets": [-1, 2, 1, 2], "fingers": [0, 2, 1, 3], "baseFret": 5, "barres": [] }
+        ]
+      },
+      {
+        "key": "Eb",
+        "suffix": "major",
+        "positions": [
+          { "frets": [-1, 4, 3, 1], "fingers": [0, 3, 2, 1], "baseFret": 3, "barres": [] },
+          { "frets": [-1, -1, 1, 0], "fingers": [0, 0, 1, 0], "baseFret": 1, "barres": [] },
+          { "frets": [4, 3, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 8, "barres": [] },
+          { "frets": [4, 3, 1, 1], "fingers": [3, 2, 1, 1], "baseFret": 8, "barres": [1] }
+        ]
+      },
+      {
+        "key": "Eb",
+        "suffix": "minor",
+        "positions": [
+          { "frets": [-1, 4, 2, 1], "fingers": [0, 3, 2, 1], "baseFret": 3, "barres": [] },
+          { "frets": [-1, -1, 1, 3], "fingers": [0, 0, 1, 2], "baseFret": 1, "barres": [] },
+          { "frets": [4, 2, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 8, "barres": [] },
+          { "frets": [4, 2, 1, 1], "fingers": [3, 2, 1, 1], "baseFret": 8, "barres": [1] }
+        ]
+      },
+      {
+        "key": "Eb",
+        "suffix": "m7",
+        "positions": [
+          { "frets": [-1, 4, 2, 1], "fingers": [0, 3, 2, 1], "baseFret": 3, "barres": [] },
+          { "frets": [-1, 3, 1, 3], "fingers": [0, 2, 1, 3], "baseFret": 4, "barres": [] },
+          { "frets": [-1, 1, 3, 1], "fingers": [0, 1, 2, 1], "baseFret": 6, "barres": [1] },
+          { "frets": [4, 2, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 8, "barres": [] }
+        ]
+      },
+      {
+        "key": "Eb",
+        "suffix": "maj7",
+        "positions": [
+          { "frets": [-1, 4, 3, 1], "fingers": [0, 3, 2, 1], "baseFret": 3, "barres": [] },
+          { "frets": [-1, -1, 1, 0], "fingers": [0, 0, 1, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 2, 1, 3], "fingers": [0, 2, 1, 3], "baseFret": 5, "barres": [] },
+          { "frets": [-1, 1, 3, 2], "fingers": [0, 1, 3, 2], "baseFret": 6, "barres": [] }
+        ]
+      },
+      {
+        "key": "Eb",
+        "suffix": "dim",
+        "positions": [
+          { "frets": [2, 0, 1, -1], "fingers": [2, 0, 1, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, -1, 1, 2], "fingers": [0, 0, 1, 2], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 1, 2, 3], "fingers": [0, 1, 2, 3], "baseFret": 6, "barres": [] },
+          { "frets": [-1, 1, 2, -1], "fingers": [0, 1, 2, 0], "baseFret": 6, "barres": [] }
+        ]
+      },
+      {
+        "key": "Eb",
+        "suffix": "aug",
+        "positions": [
+          { "frets": [-1, 3, 2, 1], "fingers": [0, 3, 2, 1], "baseFret": 4, "barres": [] },
+          { "frets": [-1, -1, 1, 0], "fingers": [0, 0, 1, 0], "baseFret": 1, "barres": [] },
+          { "frets": [3, 2, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 9, "barres": [] },
+          { "frets": [4, 3, 2, 1], "fingers": [4, 3, 2, 1], "baseFret": 8, "barres": [] }
+        ]
+      },
+      {
+        "key": "Eb",
+        "suffix": "sus4",
+        "positions": [
+          { "frets": [-1, 4, 4, 1], "fingers": [0, 2, 3, 1], "baseFret": 3, "barres": [] },
+          { "frets": [-1, -1, 1, 1], "fingers": [0, 0, 1, 1], "baseFret": 1, "barres": [1] },
+          { "frets": [4, 4, 1, -1], "fingers": [2, 3, 1, 0], "baseFret": 8, "barres": [] },
+          { "frets": [4, 4, 1, 1], "fingers": [2, 3, 1, 1], "baseFret": 8, "barres": [1] }
+        ]
+      },
+      {
+        "key": "Eb",
+        "suffix": "sus2",
+        "positions": [
+          { "frets": [-1, 4, 1, 1], "fingers": [0, 2, 1, 1], "baseFret": 3, "barres": [1] },
+          { "frets": [4, 1, 1, -1], "fingers": [2, 1, 1, 0], "baseFret": 8, "barres": [1] },
+          { "frets": [4, 1, 1, 1], "fingers": [2, 1, 1, 1], "baseFret": 8, "barres": [1] },
+          { "frets": [-1, -1, 1, 3], "fingers": [0, 0, 1, 2], "baseFret": 1, "barres": [] }
+        ]
+      }
+    ],
+    "E": [
+      {
+        "key": "E",
+        "suffix": "6",
+        "positions": [
+          { "frets": [0, 2, 2, 1], "fingers": [0, 2, 3, 1], "baseFret": 1, "barres": [] },
+          { "frets": [0, 4, 2, 1], "fingers": [0, 3, 2, 1], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 2, 1, 1], "fingers": [0, 2, 1, 1], "baseFret": 6, "barres": [1] },
+          { "frets": [-1, 2, 4, 1], "fingers": [0, 2, 3, 1], "baseFret": 6, "barres": [] }
+        ]
+      },
+      {
+        "key": "E",
+        "suffix": "7",
+        "positions": [
+          { "frets": [0, 2, 0, 1], "fingers": [0, 2, 0, 1], "baseFret": 1, "barres": [] },
+          { "frets": [0, 2, 0, -1], "fingers": [0, 1, 0, 0], "baseFret": 1, "barres": [] },
+          { "frets": [0, 1, 0, -1], "fingers": [0, 1, 0, 0], "baseFret": 5, "barres": [] },
+          { "frets": [-1, 1, 3, 1], "fingers": [0, 1, 2, 1], "baseFret": 7, "barres": [1] }
+        ]
+      },
+      {
+        "key": "E",
+        "suffix": "major",
+        "positions": [
+          { "frets": [0, 2, 2, 1], "fingers": [0, 2, 3, 1], "baseFret": 1, "barres": [] },
+          { "frets": [0, 2, 2, -1], "fingers": [0, 1, 1, 0], "baseFret": 1, "barres": [2] },
+          { "frets": [4, 3, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 9, "barres": [] },
+          { "frets": [4, 3, 1, 1], "fingers": [3, 2, 1, 1], "baseFret": 9, "barres": [1] }
+        ]
+      },
+      {
+        "key": "E",
+        "suffix": "minor",
+        "positions": [
+          { "frets": [0, 2, 2, 0], "fingers": [0, 1, 1, 0], "baseFret": 1, "barres": [2] },
+          { "frets": [0, 1, 4, 0], "fingers": [0, 1, 2, 0], "baseFret": 2, "barres": [] },
+          { "frets": [4, 2, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 9, "barres": [] },
+          { "frets": [4, 2, 1, 1], "fingers": [3, 2, 1, 1], "baseFret": 9, "barres": [1] }
+        ]
+      },
+      {
+        "key": "E",
+        "suffix": "m7",
+        "positions": [
+          { "frets": [0, 2, 0, 0], "fingers": [0, 1, 0, 0], "baseFret": 1, "barres": [] },
+          { "frets": [0, 2, 0, -1], "fingers": [0, 1, 0, 0], "baseFret": 1, "barres": [] },
+          { "frets": [0, 1, 0, 0], "fingers": [0, 1, 0, 0], "baseFret": 5, "barres": [] },
+          { "frets": [0, 1, 1, 0], "fingers": [0, 1, 1, 0], "baseFret": 5, "barres": [1] }
+        ]
+      },
+      {
+        "key": "E",
+        "suffix": "maj7",
+        "positions": [
+          { "frets": [0, 2, 1, 1], "fingers": [0, 2, 1, 1], "baseFret": 1, "barres": [1] },
+          { "frets": [0, 2, 1, -1], "fingers": [0, 2, 1, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 2, 1, 3], "fingers": [0, 2, 1, 3], "baseFret": 6, "barres": [] },
+          { "frets": [-1, 1, 3, 2], "fingers": [0, 1, 3, 2], "baseFret": 7, "barres": [] }
+        ]
+      },
+      {
+        "key": "E",
+        "suffix": "dim",
+        "positions": [
+          { "frets": [0, 1, 2, 0], "fingers": [0, 1, 2, 0], "baseFret": 1, "barres": [] },
+          { "frets": [0, 1, 2, -1], "fingers": [0, 1, 2, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 1, 2, 3], "fingers": [0, 1, 2, 3], "baseFret": 7, "barres": [] },
+          { "frets": [-1, 3, 1, -1], "fingers": [0, 2, 1, 0], "baseFret": 5, "barres": [] }
+        ]
+      },
+      {
+        "key": "E",
+        "suffix": "aug",
+        "positions": [
+          { "frets": [0, 3, 2, 1], "fingers": [0, 3, 2, 1], "baseFret": 1, "barres": [] },
+          { "frets": [0, 3, 2, -1], "fingers": [0, 2, 1, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 3, 2, 1], "fingers": [0, 3, 2, 1], "baseFret": 5, "barres": [] },
+          { "frets": [3, 2, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 10, "barres": [] }
+        ]
+      },
+      {
+        "key": "E",
+        "suffix": "sus4",
+        "positions": [
+          { "frets": [0, 0, 2, 4], "fingers": [0, 0, 1, 2], "baseFret": 1, "barres": [] },
+          { "frets": [0, 2, 2, 2], "fingers": [0, 1, 1, 1], "baseFret": 1, "barres": [2] },
+          { "frets": [4, 4, 1, -1], "fingers": [2, 3, 1, 0], "baseFret": 9, "barres": [] },
+          { "frets": [4, 4, 1, 1], "fingers": [2, 3, 1, 1], "baseFret": 9, "barres": [1] }
+        ]
+      },
+      {
+        "key": "E",
+        "suffix": "sus2",
+        "positions": [
+          { "frets": [0, 2, 4, -1], "fingers": [0, 1, 2, 0], "baseFret": 1, "barres": [] },
+          { "frets": [0, 2, 4, 4], "fingers": [0, 1, 2, 3], "baseFret": 1, "barres": [] },
+          { "frets": [4, 1, 1, -1], "fingers": [2, 1, 1, 0], "baseFret": 9, "barres": [1] },
+          { "frets": [4, 1, 1, 1], "fingers": [2, 1, 1, 1], "baseFret": 9, "barres": [1] }
+        ]
+      }
+    ],
+    "F": [
+      {
+        "key": "F",
+        "suffix": "6",
+        "positions": [
+          { "frets": [1, 3, 0, 2], "fingers": [1, 3, 0, 2], "baseFret": 1, "barres": [] },
+          { "frets": [1, 0, 0, -1], "fingers": [1, 0, 0, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 4, 3, 1], "fingers": [0, 3, 2, 1], "baseFret": 5, "barres": [] },
+          { "frets": [-1, 2, 1, 1], "fingers": [0, 2, 1, 1], "baseFret": 7, "barres": [1] }
+        ]
+      },
+      {
+        "key": "F",
+        "suffix": "7",
+        "positions": [
+          { "frets": [1, 3, 1, 2], "fingers": [1, 3, 1, 2], "baseFret": 1, "barres": [1] },
+          { "frets": [1, 0, 1, -1], "fingers": [1, 0, 2, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 4, 3, 1], "fingers": [0, 3, 2, 1], "baseFret": 5, "barres": [] },
+          { "frets": [-1, 1, 3, 1], "fingers": [0, 1, 2, 1], "baseFret": 8, "barres": [1] }
+        ]
+      },
+      {
+        "key": "F",
+        "suffix": "major",
+        "positions": [
+          { "frets": [1, 3, 3, 2], "fingers": [1, 3, 4, 2], "baseFret": 1, "barres": [] },
+          { "frets": [1, 0, 3, -1], "fingers": [1, 0, 2, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 4, 3, 1], "fingers": [0, 3, 2, 1], "baseFret": 5, "barres": [] },
+          { "frets": [-1, 2, 1, 4], "fingers": [0, 2, 1, 3], "baseFret": 7, "barres": [] }
+        ]
+      },
+      {
+        "key": "F",
+        "suffix": "minor",
+        "positions": [
+          { "frets": [1, 3, 3, 1], "fingers": [1, 2, 3, 1], "baseFret": 1, "barres": [1] },
+          { "frets": [-1, 4, 2, 1], "fingers": [0, 3, 2, 1], "baseFret": 5, "barres": [] },
+          { "frets": [1, 3, 3, -1], "fingers": [1, 2, 3, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 1, 3, 3], "fingers": [0, 1, 2, 3], "baseFret": 8, "barres": [] }
+        ]
+      },
+      {
+        "key": "F",
+        "suffix": "m7",
+        "positions": [
+          { "frets": [1, 3, 1, 1], "fingers": [1, 2, 1, 1], "baseFret": 1, "barres": [1] },
+          { "frets": [1, 3, 1, -1], "fingers": [1, 2, 1, 0], "baseFret": 1, "barres": [1] },
+          { "frets": [-1, 4, 2, 1], "fingers": [0, 3, 2, 1], "baseFret": 5, "barres": [] },
+          { "frets": [-1, 3, 1, 3], "fingers": [0, 2, 1, 3], "baseFret": 6, "barres": [] }
+        ]
+      },
+      {
+        "key": "F",
+        "suffix": "maj7",
+        "positions": [
+          { "frets": [1, 3, 2, 2], "fingers": [1, 4, 2, 3], "baseFret": 1, "barres": [] },
+          { "frets": [1, 0, 2, -1], "fingers": [1, 0, 2, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 4, 3, 1], "fingers": [0, 3, 2, 1], "baseFret": 5, "barres": [] },
+          { "frets": [-1, 2, 1, 3], "fingers": [0, 2, 1, 3], "baseFret": 7, "barres": [] }
+        ]
+      },
+      {
+        "key": "F",
+        "suffix": "dim",
+        "positions": [
+          { "frets": [1, 2, 3, 1], "fingers": [1, 2, 3, 1], "baseFret": 1, "barres": [1] },
+          { "frets": [1, 2, 3, -1], "fingers": [1, 2, 3, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 1, 2, 3], "fingers": [0, 1, 2, 3], "baseFret": 8, "barres": [] },
+          { "frets": [-1, 3, 1, -1], "fingers": [0, 2, 1, 0], "baseFret": 6, "barres": [] }
+        ]
+      },
+      {
+        "key": "F",
+        "suffix": "aug",
+        "positions": [
+          { "frets": [1, 4, 3, 2], "fingers": [1, 4, 3, 2], "baseFret": 1, "barres": [] },
+          { "frets": [1, 0, 3, -1], "fingers": [1, 0, 2, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 3, 2, 1], "fingers": [0, 3, 2, 1], "baseFret": 6, "barres": [] },
+          { "frets": [-1, 2, 1, 4], "fingers": [0, 2, 1, 3], "baseFret": 7, "barres": [] }
+        ]
+      },
+      {
+        "key": "F",
+        "suffix": "sus4",
+        "positions": [
+          { "frets": [1, 3, 3, 3], "fingers": [1, 2, 3, 4], "baseFret": 1, "barres": [] },
+          { "frets": [1, 1, 3, -1], "fingers": [1, 1, 2, 0], "baseFret": 1, "barres": [1] },
+          { "frets": [-1, 4, 4, 1], "fingers": [0, 2, 3, 1], "baseFret": 5, "barres": [] },
+          { "frets": [-1, 1, 1, 3], "fingers": [0, 1, 1, 2], "baseFret": 8, "barres": [1] }
+        ]
+      },
+      {
+        "key": "F",
+        "suffix": "sus2",
+        "positions": [
+          { "frets": [1, 3, 3, 0], "fingers": [1, 2, 3, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 4, 1, 1], "fingers": [0, 2, 1, 1], "baseFret": 5, "barres": [1] },
+          { "frets": [1, 3, 3, -1], "fingers": [1, 2, 3, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 4, 1, -1], "fingers": [0, 2, 1, 0], "baseFret": 5, "barres": [] }
+        ]
+      }
+    ],
+    "Fsharp": [
+      {
+        "key": "Fsharp",
+        "suffix": "6",
+        "positions": [
+          { "frets": [2, 4, 1, 3], "fingers": [2, 4, 1, 3], "baseFret": 1, "barres": [] },
+          { "frets": [2, 1, 1, -1], "fingers": [2, 1, 1, 0], "baseFret": 1, "barres": [1] },
+          { "frets": [-1, 4, 3, 1], "fingers": [0, 3, 2, 1], "baseFret": 6, "barres": [] },
+          { "frets": [-1, 2, 1, 1], "fingers": [0, 2, 1, 1], "baseFret": 8, "barres": [1] }
+        ]
+      },
+      {
+        "key": "Fsharp",
+        "suffix": "7",
+        "positions": [
+          { "frets": [2, 4, 2, 3], "fingers": [1, 3, 1, 2], "baseFret": 1, "barres": [2] },
+          { "frets": [2, 4, 2, -1], "fingers": [1, 2, 1, 0], "baseFret": 1, "barres": [2] },
+          { "frets": [-1, 4, 3, 1], "fingers": [0, 3, 2, 1], "baseFret": 6, "barres": [] },
+          { "frets": [-1, 1, 3, 1], "fingers": [0, 1, 2, 1], "baseFret": 9, "barres": [1] }
+        ]
+      },
+      {
+        "key": "Fsharp",
+        "suffix": "major",
+        "positions": [
+          { "frets": [2, 4, 4, 3], "fingers": [1, 3, 4, 2], "baseFret": 1, "barres": [] },
+          { "frets": [2, 1, 4, -1], "fingers": [2, 1, 3, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 4, 3, 1], "fingers": [0, 3, 2, 1], "baseFret": 6, "barres": [] },
+          { "frets": [-1, 2, 1, 4], "fingers": [0, 2, 1, 3], "baseFret": 8, "barres": [] }
+        ]
+      },
+      {
+        "key": "Fsharp",
+        "suffix": "minor",
+        "positions": [
+          { "frets": [2, 4, 4, 2], "fingers": [1, 2, 3, 1], "baseFret": 1, "barres": [2] },
+          { "frets": [2, 0, 4, -1], "fingers": [1, 0, 2, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 4, 2, 1], "fingers": [0, 3, 2, 1], "baseFret": 6, "barres": [] },
+          { "frets": [-1, 1, 3, 3], "fingers": [0, 1, 2, 3], "baseFret": 9, "barres": [] }
+        ]
+      },
+      {
+        "key": "Fsharp",
+        "suffix": "m7",
+        "positions": [
+          { "frets": [2, 4, 2, 2], "fingers": [1, 2, 1, 1], "baseFret": 1, "barres": [2] },
+          { "frets": [2, 0, 2, -1], "fingers": [1, 0, 2, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 4, 2, 1], "fingers": [0, 3, 2, 1], "baseFret": 6, "barres": [] },
+          { "frets": [-1, 3, 1, 3], "fingers": [0, 2, 1, 3], "baseFret": 7, "barres": [] }
+        ]
+      },
+      {
+        "key": "Fsharp",
+        "suffix": "maj7",
+        "positions": [
+          { "frets": [2, 4, 3, 3], "fingers": [1, 4, 2, 3], "baseFret": 1, "barres": [] },
+          { "frets": [2, 1, 3, -1], "fingers": [2, 1, 3, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 4, 3, 1], "fingers": [0, 3, 2, 1], "baseFret": 6, "barres": [] },
+          { "frets": [-1, 2, 1, 3], "fingers": [0, 2, 1, 3], "baseFret": 8, "barres": [] }
+        ]
+      },
+      {
+        "key": "Fsharp",
+        "suffix": "dim",
+        "positions": [
+          { "frets": [1, 0, 3, 4], "fingers": [1, 0, 2, 3], "baseFret": 2, "barres": [] },
+          { "frets": [2, 3, 4, 2], "fingers": [1, 2, 3, 1], "baseFret": 1, "barres": [2] },
+          { "frets": [-1, 1, 2, 3], "fingers": [0, 1, 2, 3], "baseFret": 9, "barres": [] },
+          { "frets": [-1, 3, 1, -1], "fingers": [0, 2, 1, 0], "baseFret": 7, "barres": [] }
+        ]
+      },
+      {
+        "key": "Fsharp",
+        "suffix": "aug",
+        "positions": [
+          { "frets": [2, 1, 0, -1], "fingers": [2, 1, 0, 0], "baseFret": 1, "barres": [] },
+          { "frets": [2, 1, 0, 3], "fingers": [2, 1, 0, 3], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 3, 2, 1], "fingers": [0, 3, 2, 1], "baseFret": 7, "barres": [] },
+          { "frets": [-1, 2, 1, 4], "fingers": [0, 2, 1, 3], "baseFret": 8, "barres": [] }
+        ]
+      },
+      {
+        "key": "Fsharp",
+        "suffix": "sus4",
+        "positions": [
+          { "frets": [2, 4, 4, 4], "fingers": [1, 2, 3, 4], "baseFret": 1, "barres": [] },
+          { "frets": [2, 2, 4, -1], "fingers": [1, 1, 2, 0], "baseFret": 1, "barres": [2] },
+          { "frets": [-1, 4, 4, 1], "fingers": [0, 2, 3, 1], "baseFret": 6, "barres": [] },
+          { "frets": [-1, 1, 1, 3], "fingers": [0, 1, 1, 2], "baseFret": 9, "barres": [1] }
+        ]
+      },
+      {
+        "key": "Fsharp",
+        "suffix": "sus2",
+        "positions": [
+          { "frets": [2, 4, 4, 1], "fingers": [2, 3, 4, 1], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 4, 1, 1], "fingers": [0, 2, 1, 1], "baseFret": 6, "barres": [1] },
+          { "frets": [2, 4, 4, -1], "fingers": [1, 2, 3, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 4, 1, -1], "fingers": [0, 2, 1, 0], "baseFret": 6, "barres": [] }
+        ]
+      }
+    ],
+    "G": [
+      {
+        "key": "G",
+        "suffix": "6",
+        "positions": [
+          { "frets": [3, 2, 0, 0], "fingers": [2, 1, 0, 0], "baseFret": 1, "barres": [] },
+          { "frets": [2, 4, 1, 3], "fingers": [2, 4, 1, 3], "baseFret": 2, "barres": [] },
+          { "frets": [0, 1, 0, 0], "fingers": [0, 1, 0, 0], "baseFret": 5, "barres": [] },
+          { "frets": [-1, 4, 3, 1], "fingers": [0, 3, 2, 1], "baseFret": 7, "barres": [] }
+        ]
+      },
+      {
+        "key": "G",
+        "suffix": "7",
+        "positions": [
+          { "frets": [3, 2, 0, 0], "fingers": [2, 1, 0, 0], "baseFret": 1, "barres": [] },
+          { "frets": [1, 3, 1, 2], "fingers": [1, 3, 1, 2], "baseFret": 3, "barres": [1] },
+          { "frets": [-1, 4, 3, 1], "fingers": [0, 3, 2, 1], "baseFret": 7, "barres": [] },
+          { "frets": [-1, 1, 3, 1], "fingers": [0, 1, 2, 1], "baseFret": 10, "barres": [1] }
+        ]
+      },
+      {
+        "key": "G",
+        "suffix": "major",
+        "positions": [
+          { "frets": [3, 2, 0, 0], "fingers": [2, 1, 0, 0], "baseFret": 1, "barres": [] },
+          { "frets": [3, 2, 0, -1], "fingers": [2, 1, 0, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 4, 3, 1], "fingers": [0, 3, 2, 1], "baseFret": 7, "barres": [] },
+          { "frets": [-1, -1, 1, 3], "fingers": [0, 0, 1, 2], "baseFret": 5, "barres": [] }
+        ]
+      },
+      {
+        "key": "G",
+        "suffix": "minor",
+        "positions": [
+          { "frets": [3, 1, 0, 0], "fingers": [2, 1, 0, 0], "baseFret": 1, "barres": [] },
+          { "frets": [3, 1, 0, -1], "fingers": [2, 1, 0, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 4, 2, 1], "fingers": [0, 3, 2, 1], "baseFret": 7, "barres": [] },
+          { "frets": [-1, -1, 1, 3], "fingers": [0, 0, 1, 2], "baseFret": 5, "barres": [] }
+        ]
+      },
+      {
+        "key": "G",
+        "suffix": "m7",
+        "positions": [
+          { "frets": [3, 1, 0, 0], "fingers": [2, 1, 0, 0], "baseFret": 1, "barres": [] },
+          { "frets": [1, 3, 1, 1], "fingers": [1, 2, 1, 1], "baseFret": 3, "barres": [1] },
+          { "frets": [-1, 4, 2, 1], "fingers": [0, 3, 2, 1], "baseFret": 7, "barres": [] },
+          { "frets": [-1, 3, 1, 3], "fingers": [0, 2, 1, 3], "baseFret": 8, "barres": [] }
+        ]
+      },
+      {
+        "key": "G",
+        "suffix": "maj7",
+        "positions": [
+          { "frets": [3, 2, 0, 0], "fingers": [2, 1, 0, 0], "baseFret": 1, "barres": [] },
+          { "frets": [3, 2, 0, -1], "fingers": [2, 1, 0, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 4, 3, 1], "fingers": [0, 3, 2, 1], "baseFret": 7, "barres": [] },
+          { "frets": [-1, 2, 1, 3], "fingers": [0, 2, 1, 3], "baseFret": 9, "barres": [] }
+        ]
+      },
+      {
+        "key": "G",
+        "suffix": "dim",
+        "positions": [
+          { "frets": [1, 2, 3, 1], "fingers": [1, 2, 3, 1], "baseFret": 3, "barres": [1] },
+          { "frets": [1, 2, 3, 0], "fingers": [1, 2, 3, 0], "baseFret": 3, "barres": [] },
+          { "frets": [-1, -1, 1, 2], "fingers": [0, 0, 1, 2], "baseFret": 5, "barres": [] },
+          { "frets": [-1, -1, 1, 0], "fingers": [0, 0, 1, 0], "baseFret": 5, "barres": [] }
+        ]
+      },
+      {
+        "key": "G",
+        "suffix": "aug",
+        "positions": [
+          { "frets": [3, 2, 1, 0], "fingers": [3, 2, 1, 0], "baseFret": 1, "barres": [] },
+          { "frets": [3, 2, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 3, 2, 1], "fingers": [0, 3, 2, 1], "baseFret": 8, "barres": [] },
+          { "frets": [-1, -1, 1, 4], "fingers": [0, 0, 1, 2], "baseFret": 5, "barres": [] }
+        ]
+      },
+      {
+        "key": "G",
+        "suffix": "sus4",
+        "positions": [
+          { "frets": [3, 3, 0, 0], "fingers": [1, 1, 0, 0], "baseFret": 1, "barres": [3] },
+          { "frets": [3, 3, 0, -1], "fingers": [1, 1, 0, 0], "baseFret": 1, "barres": [3] },
+          { "frets": [-1, 4, 4, 1], "fingers": [0, 2, 3, 1], "baseFret": 7, "barres": [] },
+          { "frets": [-1, -1, 1, 1], "fingers": [0, 0, 1, 1], "baseFret": 5, "barres": [1] }
+        ]
+      },
+      {
+        "key": "G",
+        "suffix": "sus2",
+        "positions": [
+          { "frets": [3, 0, 0, 0], "fingers": [1, 0, 0, 0], "baseFret": 1, "barres": [] },
+          { "frets": [3, 0, 0, -1], "fingers": [1, 0, 0, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 4, 1, 1], "fingers": [0, 2, 1, 1], "baseFret": 7, "barres": [1] },
+          { "frets": [1, 0, 0, 0], "fingers": [1, 0, 0, 0], "baseFret": 5, "barres": [] }
+        ]
+      }
+    ],
+    "Ab": [
+      {
+        "key": "Ab",
+        "suffix": "6",
+        "positions": [
+          { "frets": [2, 4, 1, 3], "fingers": [2, 4, 1, 3], "baseFret": 3, "barres": [] },
+          { "frets": [4, 3, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 4, 3, 1], "fingers": [0, 3, 2, 1], "baseFret": 8, "barres": [] },
+          { "frets": [-1, 2, 1, 1], "fingers": [0, 2, 1, 1], "baseFret": 10, "barres": [1] }
+        ]
+      },
+      {
+        "key": "Ab",
+        "suffix": "7",
+        "positions": [
+          { "frets": [1, 3, 1, 2], "fingers": [1, 3, 1, 2], "baseFret": 4, "barres": [1] },
+          { "frets": [4, 3, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 4, 3, 1], "fingers": [0, 3, 2, 1], "baseFret": 8, "barres": [] },
+          { "frets": [-1, 2, 1, 2], "fingers": [0, 2, 1, 3], "baseFret": 10, "barres": [] }
+        ]
+      },
+      {
+        "key": "Ab",
+        "suffix": "major",
+        "positions": [
+          { "frets": [4, 3, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 1, "barres": [] },
+          { "frets": [4, 3, 1, 1], "fingers": [3, 2, 1, 1], "baseFret": 1, "barres": [1] },
+          { "frets": [-1, 4, 3, 1], "fingers": [0, 3, 2, 1], "baseFret": 8, "barres": [] },
+          { "frets": [-1, -1, 2, 1], "fingers": [0, 0, 2, 1], "baseFret": 5, "barres": [] }
+        ]
+      },
+      {
+        "key": "Ab",
+        "suffix": "minor",
+        "positions": [
+          { "frets": [4, 2, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 1, "barres": [] },
+          { "frets": [4, 2, 1, 1], "fingers": [3, 2, 1, 1], "baseFret": 1, "barres": [1] },
+          { "frets": [-1, 4, 2, 1], "fingers": [0, 3, 2, 1], "baseFret": 8, "barres": [] },
+          { "frets": [-1, -1, 1, 3], "fingers": [0, 0, 1, 2], "baseFret": 6, "barres": [] }
+        ]
+      },
+      {
+        "key": "Ab",
+        "suffix": "m7",
+        "positions": [
+          { "frets": [1, 3, 1, 1], "fingers": [1, 2, 1, 1], "baseFret": 4, "barres": [1] },
+          { "frets": [4, 2, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 4, 2, 1], "fingers": [0, 3, 2, 1], "baseFret": 8, "barres": [] },
+          { "frets": [-1, 3, 1, 3], "fingers": [0, 2, 1, 3], "baseFret": 9, "barres": [] }
+        ]
+      },
+      {
+        "key": "Ab",
+        "suffix": "maj7",
+        "positions": [
+          { "frets": [4, 3, 1, 0], "fingers": [3, 2, 1, 0], "baseFret": 1, "barres": [] },
+          { "frets": [1, 3, 2, 2], "fingers": [1, 4, 2, 3], "baseFret": 4, "barres": [] },
+          { "frets": [-1, 4, 3, 1], "fingers": [0, 3, 2, 1], "baseFret": 8, "barres": [] },
+          { "frets": [-1, 2, 1, 3], "fingers": [0, 2, 1, 3], "baseFret": 10, "barres": [] }
+        ]
+      },
+      {
+        "key": "Ab",
+        "suffix": "dim",
+        "positions": [
+          { "frets": [4, 2, 0, -1], "fingers": [2, 1, 0, 0], "baseFret": 1, "barres": [] },
+          { "frets": [4, 2, 0, 1], "fingers": [3, 2, 0, 1], "baseFret": 1, "barres": [] },
+          { "frets": [-1, -1, 1, 2], "fingers": [0, 0, 1, 2], "baseFret": 6, "barres": [] },
+          { "frets": [3, 1, 2, -1], "fingers": [3, 1, 2, 0], "baseFret": 5, "barres": [] }
+        ]
+      },
+      {
+        "key": "Ab",
+        "suffix": "aug",
+        "positions": [
+          { "frets": [4, 3, 2, -1], "fingers": [3, 2, 1, 0], "baseFret": 1, "barres": [] },
+          { "frets": [4, 3, 2, 1], "fingers": [4, 3, 2, 1], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 3, 2, 1], "fingers": [0, 3, 2, 1], "baseFret": 9, "barres": [] },
+          { "frets": [-1, -1, 2, 1], "fingers": [0, 0, 2, 1], "baseFret": 5, "barres": [] }
+        ]
+      },
+      {
+        "key": "Ab",
+        "suffix": "sus4",
+        "positions": [
+          { "frets": [4, 4, 1, -1], "fingers": [2, 3, 1, 0], "baseFret": 1, "barres": [] },
+          { "frets": [4, 4, 1, 1], "fingers": [2, 3, 1, 1], "baseFret": 1, "barres": [1] },
+          { "frets": [-1, 4, 4, 1], "fingers": [0, 2, 3, 1], "baseFret": 8, "barres": [] },
+          { "frets": [-1, -1, 1, 1], "fingers": [0, 0, 1, 1], "baseFret": 6, "barres": [1] }
+        ]
+      },
+      {
+        "key": "Ab",
+        "suffix": "sus2",
+        "positions": [
+          { "frets": [4, 1, 1, -1], "fingers": [2, 1, 1, 0], "baseFret": 1, "barres": [1] },
+          { "frets": [4, 1, 1, 1], "fingers": [2, 1, 1, 1], "baseFret": 1, "barres": [1] },
+          { "frets": [-1, 4, 1, 1], "fingers": [0, 2, 1, 1], "baseFret": 8, "barres": [1] },
+          { "frets": [-1, -1, 1, 3], "fingers": [0, 0, 1, 2], "baseFret": 6, "barres": [] }
+        ]
+      }
+    ],
+    "A": [
+      {
+        "key": "A",
+        "suffix": "6",
+        "positions": [
+          { "frets": [2, 4, 1, 3], "fingers": [2, 4, 1, 3], "baseFret": 4, "barres": [] },
+          { "frets": [4, 3, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 2, "barres": [] },
+          { "frets": [1, 3, 3, 2], "fingers": [1, 3, 4, 2], "baseFret": 5, "barres": [] },
+          { "frets": [-1, 4, 3, 1], "fingers": [0, 3, 2, 1], "baseFret": 9, "barres": [] }
+        ]
+      },
+      {
+        "key": "A",
+        "suffix": "7",
+        "positions": [
+          { "frets": [4, 3, 1, 0], "fingers": [3, 2, 1, 0], "baseFret": 2, "barres": [] },
+          { "frets": [-1, 0, 2, 0], "fingers": [0, 0, 1, 0], "baseFret": 1, "barres": [] },
+          { "frets": [1, 3, 1, 2], "fingers": [1, 3, 1, 2], "baseFret": 5, "barres": [1] },
+          { "frets": [-1, 0, 1, 0], "fingers": [0, 0, 1, 0], "baseFret": 5, "barres": [] }
+        ]
+      },
+      {
+        "key": "A",
+        "suffix": "major",
+        "positions": [
+          { "frets": [4, 3, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 2, "barres": [] },
+          { "frets": [4, 3, 1, 1], "fingers": [3, 2, 1, 1], "baseFret": 2, "barres": [1] },
+          { "frets": [1, 3, 3, 2], "fingers": [1, 3, 4, 2], "baseFret": 5, "barres": [] },
+          { "frets": [-1, 4, 3, 1], "fingers": [0, 3, 2, 1], "baseFret": 9, "barres": [] }
+        ]
+      },
+      {
+        "key": "A",
+        "suffix": "minor",
+        "positions": [
+          { "frets": [-1, 0, 1, 4], "fingers": [0, 0, 1, 2], "baseFret": 2, "barres": [] },
+          { "frets": [4, 0, 1, 4], "fingers": [2, 0, 1, 3], "baseFret": 2, "barres": [] },
+          { "frets": [1, 3, 3, 1], "fingers": [1, 2, 3, 1], "baseFret": 5, "barres": [1] },
+          { "frets": [-1, 4, 2, 1], "fingers": [0, 3, 2, 1], "baseFret": 9, "barres": [] }
+        ]
+      },
+      {
+        "key": "A",
+        "suffix": "m7",
+        "positions": [
+          { "frets": [4, 2, 1, 0], "fingers": [3, 2, 1, 0], "baseFret": 2, "barres": [] },
+          { "frets": [-1, 0, 2, 0], "fingers": [0, 0, 1, 0], "baseFret": 1, "barres": [] },
+          { "frets": [1, 3, 1, 1], "fingers": [1, 2, 1, 1], "baseFret": 5, "barres": [1] },
+          { "frets": [-1, 0, 1, 1], "fingers": [0, 0, 1, 1], "baseFret": 5, "barres": [1] }
+        ]
+      },
+      {
+        "key": "A",
+        "suffix": "maj7",
+        "positions": [
+          { "frets": [-1, 0, 2, 1], "fingers": [0, 0, 2, 1], "baseFret": 1, "barres": [] },
+          { "frets": [1, 3, 2, 2], "fingers": [1, 4, 2, 3], "baseFret": 5, "barres": [] },
+          { "frets": [4, 3, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 2, "barres": [] },
+          { "frets": [1, 3, 2, -1], "fingers": [1, 3, 2, 0], "baseFret": 5, "barres": [] }
+        ]
+      },
+      {
+        "key": "A",
+        "suffix": "dim",
+        "positions": [
+          { "frets": [-1, 0, 1, 2], "fingers": [0, 0, 1, 2], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 0, 1, -1], "fingers": [0, 0, 1, 0], "baseFret": 1, "barres": [] },
+          { "frets": [1, 2, 3, 1], "fingers": [1, 2, 3, 1], "baseFret": 5, "barres": [1] },
+          { "frets": [1, 2, 3, -1], "fingers": [1, 2, 3, 0], "baseFret": 5, "barres": [] }
+        ]
+      },
+      {
+        "key": "A",
+        "suffix": "aug",
+        "positions": [
+          { "frets": [3, 2, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 3, "barres": [] },
+          { "frets": [4, 3, 2, 1], "fingers": [4, 3, 2, 1], "baseFret": 2, "barres": [] },
+          { "frets": [1, 4, 3, 2], "fingers": [1, 4, 3, 2], "baseFret": 5, "barres": [] },
+          { "frets": [1, 4, 3, -1], "fingers": [1, 3, 2, 0], "baseFret": 5, "barres": [] }
+        ]
+      },
+      {
+        "key": "A",
+        "suffix": "sus4",
+        "positions": [
+          { "frets": [0, 0, 0, -1], "fingers": [0, 0, 0, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 0, 0, 2], "fingers": [0, 0, 0, 1], "baseFret": 1, "barres": [] },
+          { "frets": [1, 0, 0, -1], "fingers": [1, 0, 0, 0], "baseFret": 5, "barres": [] },
+          { "frets": [1, 1, 0, -1], "fingers": [1, 1, 0, 0], "baseFret": 5, "barres": [1] }
+        ]
+      },
+      {
+        "key": "A",
+        "suffix": "sus2",
+        "positions": [
+          { "frets": [-1, 0, 2, 4], "fingers": [0, 0, 1, 2], "baseFret": 1, "barres": [] },
+          { "frets": [4, 0, 1, 3], "fingers": [3, 0, 1, 2], "baseFret": 2, "barres": [] },
+          { "frets": [-1, 4, 1, 1], "fingers": [0, 2, 1, 1], "baseFret": 9, "barres": [1] },
+          { "frets": [1, 3, 3, -1], "fingers": [1, 2, 3, 0], "baseFret": 5, "barres": [] }
+        ]
+      }
+    ],
+    "Bb": [
+      {
+        "key": "Bb",
+        "suffix": "6",
+        "positions": [
+          { "frets": [-1, 1, 0, 0], "fingers": [0, 1, 0, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 1, 3, 0], "fingers": [0, 1, 2, 0], "baseFret": 1, "barres": [] },
+          { "frets": [2, 4, 1, 3], "fingers": [2, 4, 1, 3], "baseFret": 5, "barres": [] },
+          { "frets": [2, 1, 1, -1], "fingers": [2, 1, 1, 0], "baseFret": 5, "barres": [1] }
+        ]
+      },
+      {
+        "key": "Bb",
+        "suffix": "7",
+        "positions": [
+          { "frets": [-1, 1, 0, 1], "fingers": [0, 1, 0, 2], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 1, 3, 1], "fingers": [0, 1, 2, 1], "baseFret": 1, "barres": [1] },
+          { "frets": [1, 3, 1, 2], "fingers": [1, 3, 1, 2], "baseFret": 6, "barres": [1] },
+          { "frets": [1, 3, 1, -1], "fingers": [1, 2, 1, 0], "baseFret": 6, "barres": [1] }
+        ]
+      },
+      {
+        "key": "Bb",
+        "suffix": "major",
+        "positions": [
+          { "frets": [-1, 1, 0, 3], "fingers": [0, 1, 0, 2], "baseFret": 1, "barres": [] },
+          { "frets": [4, 3, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 3, "barres": [] },
+          { "frets": [1, 3, 3, 2], "fingers": [1, 3, 4, 2], "baseFret": 6, "barres": [] },
+          { "frets": [2, 1, 4, -1], "fingers": [2, 1, 3, 0], "baseFret": 5, "barres": [] }
+        ]
+      },
+      {
+        "key": "Bb",
+        "suffix": "minor",
+        "positions": [
+          { "frets": [4, 2, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 3, "barres": [] },
+          { "frets": [4, 2, 1, 1], "fingers": [3, 2, 1, 1], "baseFret": 3, "barres": [1] },
+          { "frets": [1, 3, 3, 1], "fingers": [1, 2, 3, 1], "baseFret": 6, "barres": [1] },
+          { "frets": [1, 3, 3, -1], "fingers": [1, 2, 3, 0], "baseFret": 6, "barres": [] }
+        ]
+      },
+      {
+        "key": "Bb",
+        "suffix": "m7",
+        "positions": [
+          { "frets": [-1, 1, 3, 1], "fingers": [0, 1, 2, 1], "baseFret": 1, "barres": [1] },
+          { "frets": [1, 3, 1, 1], "fingers": [1, 2, 1, 1], "baseFret": 6, "barres": [1] },
+          { "frets": [4, 2, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 3, "barres": [] },
+          { "frets": [1, 3, 1, -1], "fingers": [1, 2, 1, 0], "baseFret": 6, "barres": [1] }
+        ]
+      },
+      {
+        "key": "Bb",
+        "suffix": "maj7",
+        "positions": [
+          { "frets": [-1, 1, 0, 2], "fingers": [0, 1, 0, 2], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 1, 3, 2], "fingers": [0, 1, 3, 2], "baseFret": 1, "barres": [] },
+          { "frets": [1, 3, 2, 2], "fingers": [1, 4, 2, 3], "baseFret": 6, "barres": [] },
+          { "frets": [2, 1, 3, -1], "fingers": [2, 1, 3, 0], "baseFret": 5, "barres": [] }
+        ]
+      },
+      {
+        "key": "Bb",
+        "suffix": "dim",
+        "positions": [
+          { "frets": [-1, 1, 2, 3], "fingers": [0, 1, 2, 3], "baseFret": 1, "barres": [] },
+          { "frets": [1, 2, 3, 1], "fingers": [1, 2, 3, 1], "baseFret": 6, "barres": [1] },
+          { "frets": [-1, 1, 2, -1], "fingers": [0, 1, 2, 0], "baseFret": 1, "barres": [] },
+          { "frets": [1, 2, 3, -1], "fingers": [1, 2, 3, 0], "baseFret": 6, "barres": [] }
+        ]
+      },
+      {
+        "key": "Bb",
+        "suffix": "aug",
+        "positions": [
+          { "frets": [-1, 1, 0, 3], "fingers": [0, 1, 0, 2], "baseFret": 1, "barres": [] },
+          { "frets": [3, 2, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 4, "barres": [] },
+          { "frets": [1, 4, 3, 2], "fingers": [1, 4, 3, 2], "baseFret": 6, "barres": [] },
+          { "frets": [2, 1, 4, -1], "fingers": [2, 1, 3, 0], "baseFret": 5, "barres": [] }
+        ]
+      },
+      {
+        "key": "Bb",
+        "suffix": "sus4",
+        "positions": [
+          { "frets": [4, 4, 1, -1], "fingers": [2, 3, 1, 0], "baseFret": 3, "barres": [] },
+          { "frets": [4, 4, 1, 1], "fingers": [2, 3, 1, 1], "baseFret": 3, "barres": [1] },
+          { "frets": [1, 3, 3, 3], "fingers": [1, 2, 3, 4], "baseFret": 6, "barres": [] },
+          { "frets": [1, 1, 3, -1], "fingers": [1, 1, 2, 0], "baseFret": 6, "barres": [1] }
+        ]
+      },
+      {
+        "key": "Bb",
+        "suffix": "sus2",
+        "positions": [
+          { "frets": [4, 1, 1, -1], "fingers": [2, 1, 1, 0], "baseFret": 3, "barres": [1] },
+          { "frets": [4, 1, 1, 1], "fingers": [2, 1, 1, 1], "baseFret": 3, "barres": [1] },
+          { "frets": [2, 4, 4, 1], "fingers": [2, 3, 4, 1], "baseFret": 5, "barres": [] },
+          { "frets": [1, 3, 3, -1], "fingers": [1, 2, 3, 0], "baseFret": 6, "barres": [] }
+        ]
+      }
+    ],
+    "B": [
+      {
+        "key": "B",
+        "suffix": "6",
+        "positions": [
+          { "frets": [-1, 2, 1, 1], "fingers": [0, 2, 1, 1], "baseFret": 1, "barres": [1] },
+          { "frets": [-1, 2, 4, 1], "fingers": [0, 2, 3, 1], "baseFret": 1, "barres": [] },
+          { "frets": [2, 4, 1, 3], "fingers": [2, 4, 1, 3], "baseFret": 6, "barres": [] },
+          { "frets": [2, 1, 1, -1], "fingers": [2, 1, 1, 0], "baseFret": 6, "barres": [1] }
+        ]
+      },
+      {
+        "key": "B",
+        "suffix": "7",
+        "positions": [
+          { "frets": [-1, 2, 4, 2], "fingers": [0, 1, 2, 1], "baseFret": 1, "barres": [2] },
+          { "frets": [-1, 2, 1, 2], "fingers": [0, 2, 1, 3], "baseFret": 1, "barres": [] },
+          { "frets": [1, 3, 1, 2], "fingers": [1, 3, 1, 2], "baseFret": 7, "barres": [1] },
+          { "frets": [1, 3, 1, -1], "fingers": [1, 2, 1, 0], "baseFret": 7, "barres": [1] }
+        ]
+      },
+      {
+        "key": "B",
+        "suffix": "major",
+        "positions": [
+          { "frets": [4, 3, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 4, "barres": [] },
+          { "frets": [4, 3, 1, 1], "fingers": [3, 2, 1, 1], "baseFret": 4, "barres": [1] },
+          { "frets": [1, 3, 3, 2], "fingers": [1, 3, 4, 2], "baseFret": 7, "barres": [] },
+          { "frets": [2, 1, 4, -1], "fingers": [2, 1, 3, 0], "baseFret": 6, "barres": [] }
+        ]
+      },
+      {
+        "key": "B",
+        "suffix": "minor",
+        "positions": [
+          { "frets": [-1, 2, 0, 4], "fingers": [0, 1, 0, 2], "baseFret": 1, "barres": [] },
+          { "frets": [4, 2, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 4, "barres": [] },
+          { "frets": [1, 3, 3, 1], "fingers": [1, 2, 3, 1], "baseFret": 7, "barres": [1] },
+          { "frets": [1, 3, 3, -1], "fingers": [1, 2, 3, 0], "baseFret": 7, "barres": [] }
+        ]
+      },
+      {
+        "key": "B",
+        "suffix": "m7",
+        "positions": [
+          { "frets": [-1, 2, 0, 2], "fingers": [0, 1, 0, 2], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 2, 4, 2], "fingers": [0, 1, 2, 1], "baseFret": 1, "barres": [2] },
+          { "frets": [1, 3, 1, 1], "fingers": [1, 2, 1, 1], "baseFret": 7, "barres": [1] },
+          { "frets": [3, 1, 3, -1], "fingers": [2, 1, 3, 0], "baseFret": 5, "barres": [] }
+        ]
+      },
+      {
+        "key": "B",
+        "suffix": "maj7",
+        "positions": [
+          { "frets": [-1, 2, 1, 3], "fingers": [0, 2, 1, 3], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 2, 4, 3], "fingers": [0, 1, 3, 2], "baseFret": 1, "barres": [] },
+          { "frets": [1, 3, 2, 2], "fingers": [1, 4, 2, 3], "baseFret": 7, "barres": [] },
+          { "frets": [2, 1, 3, -1], "fingers": [2, 1, 3, 0], "baseFret": 6, "barres": [] }
+        ]
+      },
+      {
+        "key": "B",
+        "suffix": "dim",
+        "positions": [
+          { "frets": [-1, 2, 0, 4], "fingers": [0, 1, 0, 2], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 2, 0, -1], "fingers": [0, 1, 0, 0], "baseFret": 1, "barres": [] },
+          { "frets": [1, 2, 3, 1], "fingers": [1, 2, 3, 1], "baseFret": 7, "barres": [1] },
+          { "frets": [1, 2, 3, -1], "fingers": [1, 2, 3, 0], "baseFret": 7, "barres": [] }
+        ]
+      },
+      {
+        "key": "B",
+        "suffix": "aug",
+        "positions": [
+          { "frets": [-1, 2, 1, 0], "fingers": [0, 2, 1, 0], "baseFret": 1, "barres": [] },
+          { "frets": [-1, 1, 4, 0], "fingers": [0, 1, 2, 0], "baseFret": 2, "barres": [] },
+          { "frets": [3, 2, 1, -1], "fingers": [3, 2, 1, 0], "baseFret": 5, "barres": [] },
+          { "frets": [3, 2, 1, 4], "fingers": [3, 2, 1, 4], "baseFret": 5, "barres": [] }
+        ]
+      },
+      {
+        "key": "B",
+        "suffix": "sus4",
+        "positions": [
+          { "frets": [4, 4, 1, -1], "fingers": [2, 3, 1, 0], "baseFret": 4, "barres": [] },
+          { "frets": [4, 4, 1, 1], "fingers": [2, 3, 1, 1], "baseFret": 4, "barres": [1] },
+          { "frets": [1, 3, 3, 3], "fingers": [1, 2, 3, 4], "baseFret": 7, "barres": [] },
+          { "frets": [1, 1, 3, -1], "fingers": [1, 1, 2, 0], "baseFret": 7, "barres": [1] }
+        ]
+      },
+      {
+        "key": "B",
+        "suffix": "sus2",
+        "positions": [
+          { "frets": [4, 1, 1, -1], "fingers": [2, 1, 1, 0], "baseFret": 4, "barres": [1] },
+          { "frets": [4, 1, 1, 1], "fingers": [2, 1, 1, 1], "baseFret": 4, "barres": [1] },
+          { "frets": [2, 4, 4, 1], "fingers": [2, 3, 4, 1], "baseFret": 6, "barres": [] },
+          { "frets": [1, 3, 3, -1], "fingers": [1, 2, 3, 0], "baseFret": 7, "barres": [] }
+        ]
+      }
+    ]
+  }
+}

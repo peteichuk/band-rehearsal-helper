@@ -1,8 +1,12 @@
 import { useEffect, useState } from 'react';
-import { loadFretboardDb, type FretboardDb } from '@/lib/chords/chordDiagrams';
+import {
+  loadFretboardDb,
+  type ChordInstrument,
+  type FretboardDb,
+} from '@/lib/chords/chordDiagrams';
 
-/** The chord database for a guitar/ukulele (null while loading, or for piano). */
-export function useFretboardDb(instrument: 'guitar' | 'ukulele' | 'piano'): FretboardDb | null {
+/** The chord database for a fretted instrument (null while loading, or for piano). */
+export function useFretboardDb(instrument: ChordInstrument): FretboardDb | null {
   const [db, setDb] = useState<{ instrument: string; value: FretboardDb } | null>(null);
   useEffect(() => {
     if (instrument === 'piano') return;

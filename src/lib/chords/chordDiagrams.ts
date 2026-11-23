@@ -1,10 +1,29 @@
 import { get as getTonalChord } from '@tonaljs/chord';
 
 /** Which diagram a chord is drawn as. 'off' disables tap-to-open and the bottom strip altogether. */
-export type ChordInstrument = 'guitar' | 'ukulele' | 'piano';
+export type ChordInstrument =
+  | 'guitar'
+  | 'guitarDropD'
+  | 'guitarDadgad'
+  | 'ukulele'
+  | 'mandolin'
+  | 'banjo'
+  | 'bass'
+  | 'bass5'
+  | 'piano';
 export type ChordDiagramSetting = 'off' | ChordInstrument;
 
-export const CHORD_INSTRUMENTS: ChordInstrument[] = ['guitar', 'ukulele', 'piano'];
+export const CHORD_INSTRUMENTS: ChordInstrument[] = [
+  'guitar',
+  'guitarDropD',
+  'guitarDadgad',
+  'ukulele',
+  'mandolin',
+  'banjo',
+  'bass',
+  'bass5',
+  'piano',
+];
 
 /** One fingering from @tombatossals/chords-db — `frets` are relative to `baseFret` (0 open, -1 muted). */
 export interface FretboardPosition {
@@ -21,25 +40,34 @@ interface FretboardDbChord {
 }
 
 export interface FretboardDb {
-  main: { strings: number; fretsOnChord: number };
+  /** `name` tells apart databases with the same string count (ukulele / mandolin). */
+  main: { strings: number; fretsOnChord: number; name: string };
   keys: string[];
   chords: Record<string, FretboardDbChord[]>;
 }
 
 type FretboardInstrument = Exclude<ChordInstrument, 'piano'>;
 
-// The chord databases are ~230 KB of JSON each — loaded on first use only,
+// The chord databases are up to ~230 KB of JSON each — loaded on first use only,
 // one dynamic chunk per instrument, never part of the main bundle.
+// Alternate guitar tunings, mandolin, banjo and basses are our own (chords-db has none): see scripts/generate-chord-dbs.mjs.
 const dbCache = new Map<FretboardInstrument, Promise<FretboardDb>>();
 
 export function loadFretboardDb(instrument: FretboardInstrument): Promise<FretboardDb> {
   let promise = dbCache.get(instrument);
   if (!promise) {
-    promise = (
-      instrument === 'guitar'
-        ? import('@tombatossals/chords-db/lib/guitar.json')
-        : import('@tombatossals/chords-db/lib/ukulele.json')
-    ).then(module => (module.default ?? module) as unknown as FretboardDb);
+    const sources = {
+      guitar: () => import('@tombatossals/chords-db/lib/guitar.json'),
+      guitarDropD: () => import('./guitarDropDChords.json'),
+      guitarDadgad: () => import('./guitarDadgadChords.json'),
+      ukulele: () => import('@tombatossals/chords-db/lib/ukulele.json'),
+      mandolin: () => import('./mandolinChords.json'),
+      banjo: () => import('./banjoChords.json'),
+      bass: () => import('./bassChords.json'),
+      bass5: () => import('./bass5Chords.json'),
+    };
+    const source = sources[instrument]();
+    promise = source.then(module => (module.default ?? module) as unknown as FretboardDb);
     dbCache.set(instrument, promise);
   }
   return promise;

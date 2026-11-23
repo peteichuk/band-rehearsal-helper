@@ -15,7 +15,7 @@ interface ChordDiagramProps {
   /** The chord as displayed (already transposed). */
   chord: string;
   instrument: ChordInstrument;
-  /** Width in px of a guitar/ukulele diagram — the piano is drawn proportionally wider. */
+  /** Width in px of a fretboard diagram — the piano is drawn proportionally wider. */
   width: number;
   /** Forces a specific fingering (the popover's preview) instead of the saved choice. */
   positionIndex?: number;
@@ -49,10 +49,9 @@ export function ChordDiagram({ chord, instrument, width, positionIndex }: ChordD
     );
   }
 
-  // `db` can briefly belong to the previously-selected instrument — its
-  // string count tells the two apart, so wait for the matching one.
-  const expectedStrings = instrument === 'guitar' ? 6 : 4;
-  if (!db || db.main.strings !== expectedStrings) {
+  // `db` can briefly belong to the previously-selected instrument — wait
+  // for the matching one (ukulele and mandolin both have 4 strings).
+  if (!db || db.main.name !== instrument) {
     return <div style={{ width, height: width * 1.1 }} aria-hidden="true" />;
   }
   const position = findFretboardPosition(db, chord, positionIndex ?? saved.index);

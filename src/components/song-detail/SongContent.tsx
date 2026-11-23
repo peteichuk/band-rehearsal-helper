@@ -66,6 +66,7 @@ export function SongContent({
   const [editingKey, setEditingKey] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
   const [openChord, setOpenChord] = useState<OpenChord | null>(null);
+  const openChordPopover = (chord: string, anchor: HTMLElement) => setOpenChord({ chord, anchor });
 
   // Every distinct chord of the song as it's displayed (transposed), in
   // order of first appearance — what the bottom strip lists.
@@ -160,7 +161,7 @@ export function SongContent({
                         onChordClick={
                           chordInstrument === 'off' || !chordTapEnabled
                             ? undefined
-                            : (chord, element) => setOpenChord({ chord, anchor: element })
+                            : openChordPopover
                         }
                       />
                     );
@@ -180,6 +181,7 @@ export function SongContent({
               instrument={chordInstrument}
               scale={chordDiagramScale / 100}
               chordNotation={chordNotation}
+              onChordClick={chordTapEnabled ? openChordPopover : undefined}
             />
           )}
           <ChordPopover
