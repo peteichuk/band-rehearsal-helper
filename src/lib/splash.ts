@@ -4,7 +4,7 @@
  * The band itself is pure CSS and starts playing before any JS loads; this
  * module only decides WHEN it ends and plays the ending:
  *
- * - at least MIN_PLAY_MS after launch, on every launch — one bar at
+ * - at least MIN_SHOW_MS after launch, on every launch — five beats at
  *   100 BPM, so the animation is always actually seen;
  * - otherwise as soon as the app says its content is ready
  *   (`markSplashReady`), however long that takes, up to MAX_WAIT_MS;
@@ -21,7 +21,7 @@
  */
 
 const BEAT_MS = 600; // 100 BPM — the tempo the CSS band plays at
-const MIN_PLAY_MS = 2400; // one bar
+const MIN_SHOW_MS = 3000; // from launch, on every launch: five beats
 const MAX_WAIT_MS = 12000; // safety cap: never hold the app back longer
 const WIND_UP_MS = 260; // throw animation: release at the top of the swing
 const FLIGHT_MS = 950;
@@ -54,8 +54,9 @@ export function markSplashReady() {
     fadeOut();
     return;
   }
+  // The band started with the page (CSS), so its beats count from launch.
   const now = performance.now();
-  const earliest = Math.max(now, MIN_PLAY_MS);
+  const earliest = Math.max(now, MIN_SHOW_MS);
   const onBeat = Math.ceil(earliest / BEAT_MS) * BEAT_MS;
   window.setTimeout(endWithThrow, onBeat - now);
 }
@@ -74,6 +75,8 @@ function cleanUp() {
 }
 
 function fadeOut() {
+  if (finished) return;
+  finished = true;
   const splash = document.getElementById('splash');
   splash?.classList.add('splash-fade');
   // The header logo only shows again once the splash is gone.
@@ -93,6 +96,7 @@ function mix(a: number[], b: number[], k: number) {
 }
 
 function endWithThrow() {
+  if (finished) return;
   const splash = document.getElementById('splash');
   const flier = document.getElementById('splash-flier');
   const scene = splash?.querySelector('.scene');
