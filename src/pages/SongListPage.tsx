@@ -1,7 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useOutletContext, useSearchParams } from 'react-router-dom';
-import { Filter } from 'lucide-react';
+import { Filter, PlayCircle, RotateCw } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { SongListSkeleton } from '@/components/song-list/SongListSkeleton';
+import {
+  ACTIVE_ICON_BUTTON_CLASS,
+  NEUTRAL_ICON_BUTTON_CLASS,
+} from '@/components/shared/iconButtonStyles';
 import { TableIdPrompt } from '@/components/song-list/TableIdPrompt';
 import { TableIdHelp } from '@/components/song-list/TableIdHelp';
 import { SearchBar } from '@/components/song-list/SearchBar';
@@ -20,6 +26,9 @@ import { cn } from '@/lib/utils';
 import type { RootOutletContext } from '@/App';
 import type { Song } from '@/types/song';
 
+/** The public example sheet (also linked from README, the landing page and TableIdHelp). */
+const DEMO_TABLE_ID = '1v3vPgo1TT92YsecQx-cXwYsEqV-uAmItvrdmZLZqVTQ';
+
 export function SongListPage() {
   const { t } = useTranslation();
   const {
@@ -27,6 +36,7 @@ export function SongListPage() {
     isLoading,
     isError,
     error,
+    retry,
     tableId,
     setTableId,
     setPageActions,
@@ -72,6 +82,31 @@ export function SongListPage() {
     });
   };
 
+  // A cold load that failed with nothing cached to fall back on. Says what
+  // most likely went wrong in plain words (the raw error is kept, small, for
+  // bug reports) and offers the obvious next step.
+  const isOffline = typeof navigator !== 'undefined' && !navigator.onLine;
+  const loadError = (
+    <EmptyState
+      title={t("Couldn't load the songs")}
+      message={
+        isOffline
+          ? t("You're offline. Connect to the internet and try again.")
+          : t(
+              'Check that the link is right and the sheet is shared as "Anyone with the link can view".'
+            )
+      }
+    >
+      <Button variant="outline" onClick={retry}>
+        <RotateCw />
+        {t('Try again')}
+      </Button>
+      <p className="basis-full text-xs text-gray-400 dark:text-gray-500 break-words">
+        {t('Error: {{message}}', { message: String(error) })}
+      </p>
+    </EmptyState>
+  );
+
   if (!tableId) {
     return (
       <div className="p-4 pb-24">
@@ -81,7 +116,13 @@ export function SongListPage() {
         <EmptyState
           title={t('No table ID provided')}
           message={t('Please enter a Google Sheets ID or URL to load songs.')}
-        />
+        >
+          {/* First-run shortcut: see the app working before setting up a sheet. */}
+          <Button variant="outline" onClick={() => setTableId(DEMO_TABLE_ID)}>
+            <PlayCircle />
+            {t('Open the demo songbook')}
+          </Button>
+        </EmptyState>
         <TableIdHelp />
       </div>
     );
@@ -104,12 +145,8 @@ export function SongListPage() {
       >
         {catalogViewMode === 'setlists' ? (
           <>
-            {isLoading && <p className="text-center py-4">{t('Loading…')}</p>}
-            {isError && (
-              <p className="text-center py-4 text-destructive">
-                {t('Error: {{message}}', { message: String(error) })}
-              </p>
-            )}
+            {isLoading && <SongListSkeleton />}
+            {isError && loadError}
             {!isLoading && !isError && <SetlistsView allSongs={allSongs} />}
           </>
         ) : (
@@ -142,11 +179,13 @@ export function SongListPage() {
                   type="button"
                   title={isFiltersOpen ? t('Hide filters') : t('Show filters')}
                   onClick={() => setIsFiltersOpen(!isFiltersOpen)}
+                  aria-label={isFiltersOpen ? t('Hide filters') : t('Show filters')}
+                  aria-expanded={isFiltersOpen}
                   className={cn(
-                    'p-2.5 shrink-0 flex items-center justify-center rounded border',
+                    'p-2.5',
                     isFiltersOpen || hasActiveFilters
-                      ? 'bg-blue-700 dark:bg-blue-600 text-white border-transparent hover:bg-blue-800 dark:hover:bg-blue-700'
-                      : 'bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 hover:bg-muted dark:hover:bg-input/50'
+                      ? ACTIVE_ICON_BUTTON_CLASS
+                      : NEUTRAL_ICON_BUTTON_CLASS
                   )}
                 >
                   <Filter className="w-5 h-5" />
@@ -189,12 +228,8 @@ export function SongListPage() {
               </CollapsiblePanel>
             </div>
 
-            {isLoading && <p className="text-center py-4">{t('Loading…')}</p>}
-            {isError && (
-              <p className="text-center py-4 text-destructive">
-                {t('Error: {{message}}', { message: String(error) })}
-              </p>
-            )}
+            {isLoading && <SongListSkeleton />}
+            {isError && loadError}
 
             {!isLoading && !isError && (
               <SongList

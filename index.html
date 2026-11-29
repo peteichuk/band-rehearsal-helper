@@ -1,34 +1,255 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>BandHelper</title>
-    <meta name="description" content="A simple songs app with metronome functionality." />
-    <meta name="keywords" content="songs, metronome, music" />
+    <meta
+      name="description"
+      content="Lyrics with chords, setlists, transposition and a metronome for your band — straight from a shared Google Sheet."
+    />
+    <meta name="keywords" content="songs, chords, setlist, metronome, band, rehearsal" />
     <meta name="author" content="Michael Peteichuk" />
 
+    <!-- Link previews (Telegram, Viber, WhatsApp, Slack…) — sharing an app
+         link with ?tableId= is the main way bands pass the app around. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Band Rehearsal Helper" />
+    <meta property="og:title" content="Band Rehearsal Helper" />
+    <meta
+      property="og:description"
+      content="Lyrics with chords, setlists, transposition and a metronome for your band — straight from a shared Google Sheet."
+    />
+    <meta
+      property="og:image"
+      content="https://peteichuk.github.io/band-rehearsal-helper/images/icon-512.png"
+    />
+    <meta name="twitter:card" content="summary" />
+
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
     <meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1e40af" media="(prefers-color-scheme: dark)" />
-    <meta
-      name="apple-mobile-web-app-status-bar-style"
-      content="#2563eb"
-      media="(prefers-color-scheme: light)"
-    />
-    <meta
-      name="apple-mobile-web-app-status-bar-style"
-      content="#1e40af"
-      media="(prefers-color-scheme: dark)"
-    />
+    <!-- Only default / black / black-translucent are valid here — a hex
+         color is silently ignored by iOS. -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="mobile-web-app-capable" content="yes" />
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+
+    <!--
+      Applies the saved theme BEFORE the first paint. useDarkMode() only runs
+      once the JS bundle has loaded, so without this a dark-theme user gets a
+      white flash on every launch. Mirrors useDarkMode's logic: the
+      `appPreferences.theme` override, else the OS preference.
+    -->
+    <script>
+      (function () {
+        try {
+          var theme = (JSON.parse(localStorage.getItem('appPreferences') || '{}') || {}).theme;
+          var dark =
+            theme === 'dark' ||
+            (theme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (dark) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+
+    <!--
+      Launch splash. Lives outside #root and is removed by main.tsx right
+      after the first React render — so it never adds any delay of its own,
+      it only covers the time the bundle + locale really take to load. It
+      also fades in only after 200ms, so on a warm/fast start nobody ever
+      sees it at all. Plain inline CSS: the app stylesheet isn't loaded yet.
+    -->
+    <style>
+      html {
+        background: #ffffff;
+      }
+      html.dark {
+        background: #111827;
+        color-scheme: dark;
+      }
+      #splash {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        background: #ffffff;
+        color: #6b7280;
+        font:
+          500 14px/1.4 system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+        letter-spacing: 0.02em;
+        transition: opacity 220ms ease-out;
+      }
+      /* The backdrop is the page's own color, so it's shown at once; only
+         the logo/title fade in, after the delay. */
+      #splash > * {
+        opacity: 0;
+        animation: splash-in 240ms ease-out 200ms forwards;
+      }
+      html.dark #splash {
+        background: #111827;
+        color: #9ca3af;
+      }
+      #splash.splash-hide {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #splash svg {
+        width: 96px;
+        height: 96px;
+        border-radius: 21px;
+        box-shadow: 0 10px 30px -8px rgba(37, 99, 235, 0.55);
+      }
+      /* Strum: the pick sweeps down and up across a string, which rings and
+         dies out after each stroke — one 1.6s loop for as long as the splash
+         is up. Transforms only (no layout), so it stays smooth while the
+         bundle is still parsing. */
+      #splash .pick {
+        transform-origin: 256px 150px;
+        animation: splash-strum 1.6s cubic-bezier(0.55, 0, 0.35, 1) infinite;
+      }
+      #splash .string {
+        transform-origin: 256px 360px;
+        animation: splash-ring 1.6s linear infinite;
+      }
+      #splash .still {
+        display: none;
+      }
+      @keyframes splash-in {
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes splash-strum {
+        0%,
+        8% {
+          transform: translateX(-118px) rotate(-14deg);
+        }
+        26%,
+        50% {
+          transform: translateX(118px) rotate(14deg);
+        }
+        68%,
+        100% {
+          transform: translateX(-118px) rotate(-14deg);
+        }
+      }
+      /* scaleY on a gentle sine curve = the string's vibration; flips sign to
+         oscillate and shrinks to decay. Starts as each stroke crosses it.
+         Rest is 0.04, not 0: a fully flattened path isn't painted at all, and
+         the string should stay visible as a straight line between strokes.
+         Its stroke-width is in screen px (vector-effect: non-scaling-stroke). */
+      @keyframes splash-ring {
+        0%,
+        15% {
+          transform: scaleY(0.04);
+        }
+        18% {
+          transform: scaleY(1);
+        }
+        21% {
+          transform: scaleY(-0.75);
+        }
+        24% {
+          transform: scaleY(0.55);
+        }
+        27% {
+          transform: scaleY(-0.38);
+        }
+        30% {
+          transform: scaleY(0.24);
+        }
+        33% {
+          transform: scaleY(-0.12);
+        }
+        37%,
+        57% {
+          transform: scaleY(0.04);
+        }
+        60% {
+          transform: scaleY(-1);
+        }
+        63% {
+          transform: scaleY(0.75);
+        }
+        66% {
+          transform: scaleY(-0.55);
+        }
+        69% {
+          transform: scaleY(0.38);
+        }
+        72% {
+          transform: scaleY(-0.24);
+        }
+        75% {
+          transform: scaleY(0.12);
+        }
+        79%,
+        100% {
+          transform: scaleY(0.04);
+        }
+      }
+      /* Less motion asked for: just the static mark, no strumming. */
+      @media (prefers-reduced-motion: reduce) {
+        #splash .strum {
+          display: none;
+        }
+        #splash .still {
+          display: inline;
+        }
+      }
+    </style>
   </head>
-  <body class="font-sans bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors">
+  <body
+    class="font-sans bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors"
+  >
+    <div id="splash" aria-hidden="true">
+      <svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <path
+            id="splash-pick"
+            d="M256 84C352 84 432 110 432 182C432 288 322 398 256 436C190 398 80 288 80 182C80 110 160 84 256 84ZM176 176H336A20 20 0 0 1 336 216H176A20 20 0 0 1 176 176ZM204 260H308A20 20 0 0 1 308 300H204A20 20 0 0 1 204 260Z"
+            fill-rule="evenodd"
+          />
+          <clipPath id="splash-tile"><rect width="512" height="512" rx="112" /></clipPath>
+        </defs>
+        <rect width="512" height="512" rx="112" fill="#2563eb" />
+        <g class="strum" clip-path="url(#splash-tile)">
+          <path
+            class="string"
+            d="M40 360C96 330 152 330 208 360S320 390 376 360S448 338 472 360"
+            stroke="#fff"
+            stroke-opacity="0.75"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            vector-effect="non-scaling-stroke"
+          />
+          <g class="pick">
+            <use
+              href="#splash-pick"
+              fill="#fff"
+              transform="translate(256 150) scale(0.56) translate(-256 -84)"
+            />
+          </g>
+        </g>
+        <use class="still" href="#splash-pick" fill="#fff" />
+      </svg>
+      <span>Band Rehearsal Helper</span>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

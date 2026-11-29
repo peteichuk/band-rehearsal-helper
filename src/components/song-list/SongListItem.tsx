@@ -1,6 +1,16 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FileCheck2, Pin, Star, Tag } from 'lucide-react';
+import { Pin, Star, Tag } from 'lucide-react';
+import {
+  BPM_TEXT_CLASS,
+  FAVORITE_ON_CLASS,
+  GROUP_CHIP_CLASS,
+  LABEL_CHIP_CLASS,
+  PIN_ON_CLASS,
+  ROW_ICON_TOGGLE_CLASS,
+  TOGGLE_OFF_CLASS,
+  TONALITY_TEXT_CLASS,
+} from '@/components/shared/chipStyles';
 import { cn } from '@/lib/utils';
 import { useLocalFavorites } from '@/hooks/useLocalFavorites';
 import { usePinOverrides } from '@/hooks/useEffectivePins';
@@ -67,7 +77,7 @@ export function SongListItem({
       >
         <div className="flex items-start gap-1">
           <div className="flex-1 min-w-0">
-            <div className="flex items-start gap-1 mb-1">
+            <div className="flex items-start gap-2 mb-1">
               <div className="flex items-center gap-1 shrink-0">
                 <button
                   type="button"
@@ -76,12 +86,11 @@ export function SongListItem({
                     togglePinOverride(song.Name, isPinned);
                   }}
                   title={isPinned ? t('Unpin') : t('Pin to top')}
-                  className="shrink-0 text-gray-400 hover:text-yellow-500 dark:hover:text-yellow-400"
+                  aria-label={isPinned ? t('Unpin') : t('Pin to top')}
+                  aria-pressed={isPinned}
+                  className={cn(ROW_ICON_TOGGLE_CLASS, isPinned ? PIN_ON_CLASS : TOGGLE_OFF_CLASS)}
                 >
-                  <Pin
-                    className={cn('w-4 h-4', isPinned && 'text-yellow-500 dark:text-yellow-400')}
-                    fill={isPinned ? 'currentColor' : 'none'}
-                  />
+                  <Pin className="w-4 h-4" fill={isPinned ? 'currentColor' : 'none'} />
                 </button>
 
                 <button
@@ -91,23 +100,27 @@ export function SongListItem({
                     toggleFavorite(song.Name);
                   }}
                   title={isLocalFavorite ? t('Remove from my favorites') : t('Add to my favorites')}
-                  className="shrink-0 text-gray-400 hover:text-yellow-500 dark:hover:text-yellow-400"
+                  aria-label={
+                    isLocalFavorite ? t('Remove from my favorites') : t('Add to my favorites')
+                  }
+                  aria-pressed={isLocalFavorite}
+                  className={cn(
+                    ROW_ICON_TOGGLE_CLASS,
+                    isLocalFavorite ? FAVORITE_ON_CLASS : TOGGLE_OFF_CLASS
+                  )}
                 >
-                  <Star
-                    className={cn(
-                      'w-5 h-5',
-                      isLocalFavorite && 'text-yellow-500 dark:text-yellow-400'
-                    )}
-                    fill={isLocalFavorite ? 'currentColor' : 'none'}
-                  />
+                  <Star className="w-5 h-5" fill={isLocalFavorite ? 'currentColor' : 'none'} />
                 </button>
               </div>
 
-              <div className="flex-1 min-w-0 font-medium flex w-full gap-2 items-start">
+              {/* Only the exception is flagged (no text yet: red wavy
+                  underline) — a "has text" tick on every other row was
+                  noise. Key + tempo sit together as one quiet meta run. */}
+              <div className="flex-1 min-w-0 font-medium flex flex-wrap w-full gap-x-2 items-baseline">
                 <span
                   className={cn(
-                    'flex flex-nowrap items-center gap-1',
-                    !hasText && 'text-red-900 dark:text-red-300 underline decoration-wavy'
+                    'break-words',
+                    !hasText && 'text-red-700 dark:text-red-300 underline decoration-wavy'
                   )}
                 >
                   {song.Name ? (
@@ -116,18 +129,14 @@ export function SongListItem({
                     t('Untitled')
                   )}
                 </span>
-                {hasText && (
-                  <span className="text-xs text-green-600 dark:text-green-700 mt-1">
-                    <FileCheck2 className="w-4 h-4" />
+                {(song.Tonality || song.BPM != null) && (
+                  <span className="text-xs font-normal whitespace-nowrap">
+                    {song.Tonality && <span className={TONALITY_TEXT_CLASS}>{song.Tonality}</span>}
+                    {song.Tonality && song.BPM != null && (
+                      <span className="text-gray-400 dark:text-gray-500"> · </span>
+                    )}
+                    {song.BPM != null && <span className={BPM_TEXT_CLASS}>{song.BPM}</span>}
                   </span>
-                )}
-                {song.Tonality && (
-                  <span className="text-xs text-blue-600 dark:text-blue-400 mt-1">
-                    {song.Tonality}
-                  </span>
-                )}
-                {song.BPM != null && (
-                  <span className="text-xs text-orange-600 mt-1">{song.BPM}</span>
                 )}
               </div>
             </div>
@@ -139,30 +148,29 @@ export function SongListItem({
                   setIsGroupEditorOpen(true);
                 }}
                 title={myGroups.length > 0 ? t('Edit labels') : t('Add a label')}
+                aria-label={myGroups.length > 0 ? t('Edit labels') : t('Add a label')}
                 className={cn(
-                  'inline-flex items-center gap-1 flex-wrap text-left text-xs px-0.5',
-                  myGroups.length === 0 &&
-                    'text-gray-400 hover:text-teal-600 dark:hover:text-teal-400'
+                  'inline-flex items-center gap-1 flex-wrap text-left text-xs p-1 -m-1 rounded-md',
+                  myGroups.length === 0
+                    ? 'text-gray-400 dark:text-gray-500 hover:text-teal-600 dark:hover:text-teal-400'
+                    : 'hover:bg-gray-100 dark:hover:bg-gray-800'
                 )}
               >
                 <Tag
                   className={cn(
                     'w-3.5 h-3.5 shrink-0',
-                    myGroups.length > 0 && 'text-teal-500 dark:text-teal-700'
+                    myGroups.length > 0 && 'text-teal-600 dark:text-teal-400'
                   )}
                   fill={myGroups.length > 0 ? 'currentColor' : 'none'}
                 />
                 {myGroups.map(group => (
-                  <span
-                    key={group}
-                    className="px-2 py-1 rounded-lg text-white bg-teal-500 dark:bg-teal-700"
-                  >
+                  <span key={group} className={LABEL_CHIP_CLASS}>
                     <HighlightedText text={group} query={highlightQuery ?? ''} />
                   </span>
                 ))}
               </button>
               {song.GroupBy && (
-                <span className="inline-block w-fit px-2 py-1 text-xs text-white bg-purple-600 dark:bg-purple-900 rounded-lg">
+                <span className={cn('inline-block w-fit', GROUP_CHIP_CLASS)}>
                   <HighlightedText text={song.GroupBy} query={highlightQuery ?? ''} />
                 </span>
               )}

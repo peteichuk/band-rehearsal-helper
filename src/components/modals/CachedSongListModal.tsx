@@ -2,6 +2,7 @@ import { Pencil, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
+import { confirmAction } from '@/lib/confirm';
 
 interface CachedSongListModalProps {
   open: boolean;
@@ -32,13 +33,14 @@ export function CachedSongListModal({
   removeConfirmText,
 }: CachedSongListModalProps) {
   const { t } = useTranslation();
-  const handleRemove = (songName: string) => {
-    if (window.confirm(removeConfirmText(songName))) onRemove(songName);
+  const handleRemove = async (songName: string) => {
+    if (await confirmAction(removeConfirmText(songName), { confirmLabel: t('Remove') }))
+      onRemove(songName);
   };
 
   return (
     <Dialog open={open} onOpenChange={next => !next && onClose()}>
-      <DialogContent className="max-w-[calc(100%-20px)] sm:max-w-sm max-h-[70vh] flex flex-col overflow-hidden">
+      <DialogContent className="max-h-[80vh] flex flex-col overflow-hidden">
         <DialogTitle>{title}</DialogTitle>
 
         {songNames.length === 0 ? (

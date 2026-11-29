@@ -22,6 +22,8 @@ import {
 } from '@/lib/songSettingsTransfer';
 import { showToast } from '@/lib/toast';
 import type { Song } from '@/types/song';
+import { NEUTRAL_ICON_BUTTON_CLASS } from '@/components/shared/iconButtonStyles';
+import { cn } from '@/lib/utils';
 
 interface SongOverflowMenuProps {
   song: Song;
@@ -99,7 +101,11 @@ export function SongOverflowMenu({ song, canEdit, onEdit }: SongOverflowMenuProp
           <button
             type="button"
             title={t('More options')}
-            className="p-2.5 shrink-0 flex items-center justify-center rounded bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 hover:bg-muted dark:hover:bg-input/50"
+            aria-label={t('More options')}
+            className={cn(
+              NEUTRAL_ICON_BUTTON_CLASS,
+              'p-2.5 aria-expanded:bg-blue-100 dark:aria-expanded:bg-input/50'
+            )}
           >
             <MoreVertical className="w-5 h-5" />
           </button>

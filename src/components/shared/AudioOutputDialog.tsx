@@ -112,7 +112,7 @@ export function AudioOutputDialog({ open, onClose }: AudioOutputDialogProps) {
 
   return (
     <Dialog open={open} onOpenChange={next => !next && onClose()}>
-      <DialogContent className="max-w-[calc(100%-20px)] sm:max-w-sm">
+      <DialogContent>
         <DialogTitle>{t('Audio Output')}</DialogTitle>
 
         {supported ? (

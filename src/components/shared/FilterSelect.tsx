@@ -34,7 +34,7 @@ export function FilterSelect({ label, disabled, children, className }: FilterSel
           variant="outline"
           disabled={disabled}
           className={cn(
-            'w-full sm:w-48 justify-between font-normal bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600',
+            'w-full sm:w-48 justify-between font-normal bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 hover:bg-blue-100 aria-expanded:bg-blue-100 dark:hover:bg-input/50 dark:aria-expanded:bg-input/50',
             className
           )}
         >

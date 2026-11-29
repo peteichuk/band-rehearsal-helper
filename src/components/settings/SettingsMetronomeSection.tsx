@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { SettingsCheckboxRow } from '@/components/modals/SettingsCheckboxRow';
+import { SettingsCheckboxRow } from '@/components/settings/SettingsCheckboxRow';
 import { SoundSelect } from '@/components/metronome/SoundSelect';
 import { TimeSignatureSelect } from '@/components/metronome/TimeSignatureSelect';
 import { previewClickSound } from '@/components/metronome/sounds';

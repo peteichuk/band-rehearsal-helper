@@ -23,6 +23,9 @@ import { showToast } from '@/lib/toast';
 import { getSetlistSongsScrollTop, saveSetlistSongsScrollTop } from '@/lib/scrollMemory';
 import { DEFAULT_PAGE_ACTIONS } from '@/types/pageActions';
 import type { RootOutletContext } from '@/App';
+import { NEUTRAL_ICON_BUTTON_CLASS } from '@/components/shared/iconButtonStyles';
+import { cn } from '@/lib/utils';
+import { confirmAction } from '@/lib/confirm';
 
 export function SetlistDetailPage() {
   const { t } = useTranslation();
@@ -73,11 +76,12 @@ export function SetlistDetailPage() {
     reorderSetlistSongs(setlistId, current);
   };
 
-  const handleDeleteSetlist = () => {
+  const handleDeleteSetlist = async () => {
     if (!setlist) return;
     if (
-      window.confirm(
-        t('Delete "{{name}}"? This only removes it from this device.', { name: setlist.name })
+      await confirmAction(
+        t('Delete "{{name}}"? This only removes it from this device.', { name: setlist.name }),
+        { confirmLabel: t('Delete') }
       )
     ) {
       deleteSetlist(setlistId);
@@ -128,7 +132,11 @@ export function SetlistDetailPage() {
               <button
                 type="button"
                 title={t('More options')}
-                className="shrink-0 p-2.5 flex items-center justify-center rounded bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 hover:bg-muted dark:hover:bg-input/50"
+                aria-label={t('More options')}
+                className={cn(
+                  NEUTRAL_ICON_BUTTON_CLASS,
+                  'p-2.5 aria-expanded:bg-blue-100 dark:aria-expanded:bg-input/50'
+                )}
               >
                 <MoreVertical className="w-5 h-5" />
               </button>

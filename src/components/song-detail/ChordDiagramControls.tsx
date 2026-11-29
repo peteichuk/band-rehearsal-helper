@@ -18,6 +18,10 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import type { ChordDiagramSetting } from '@/lib/chords/chordDiagrams';
+import {
+  ACTIVE_ICON_BUTTON_CLASS,
+  NEUTRAL_ICON_BUTTON_CLASS,
+} from '@/components/shared/iconButtonStyles';
 
 // Each option carries its own icon — the dropdown lists them all at once, so
 // an icon derived from the current value would repaint every row the same.
@@ -100,12 +104,8 @@ function ToggleButton({
       title={title}
       aria-pressed={active}
       onClick={onClick}
-      className={cn(
-        'p-2.5 shrink-0 flex items-center justify-center rounded border',
-        active
-          ? 'bg-blue-700 dark:bg-blue-600 text-white border-transparent hover:bg-blue-800 dark:hover:bg-blue-700'
-          : 'bg-gray-200 dark:bg-gray-700 border-gray-300 dark:border-gray-600 hover:bg-blue-100 dark:hover:bg-input/50'
-      )}
+      aria-label={title}
+      className={cn('p-2.5', active ? ACTIVE_ICON_BUTTON_CLASS : NEUTRAL_ICON_BUTTON_CLASS)}
     >
       {children}
     </button>

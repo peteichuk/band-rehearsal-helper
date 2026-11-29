@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { SettingsCheckboxRow } from '@/components/modals/SettingsCheckboxRow';
+import { SettingsCheckboxRow } from '@/components/settings/SettingsCheckboxRow';
 import {
   Select,
   SelectContent,

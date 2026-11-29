@@ -32,7 +32,7 @@ If you change `src/` without rebuilding `docs/`, the live site silently keeps se
 
 - `src/lib/sheets` + `src/lib/google` — Google Sheets data fetching and Google Sign-In (Admin Mode: users with sheet edit access get an in-app Add/Edit UI).
 - `src/lib/*` (non-sheets) — mostly local-only, per-device state persisted via `localStorage`: favorites, pins, groups/tags, setlists, line notes, tonality/capo prefs, metronome presets, appearance defaults. None of this is written back to the Google Sheet.
-- `src/components/modals/SettingsModal.tsx` — Settings screen, including per-category cache viewers (`CachedSongListModal`) and the destructive "Reset ..." actions for each local cache category.
+- `src/pages/SettingsPage.tsx` (+ sections in `src/components/settings/`) — Settings page (`#/settings/:section`), including per-category cache viewers (`CachedSongListModal`) and the destructive "Reset ..." actions for each local cache category.
 - `src/hooks/` — one hook per concern (metronome, wake lock, swipe gestures, drag reorder, audio output device, etc.) — check for an existing hook before adding new cross-cutting state logic.
 - `src/lib/chords` — chord parsing/transposition engine.
 - i18n: `react-i18next`, locale files under `src/locales`, lazy-loaded per language. New user-facing strings must go through `t(...)` with an English source string, not be hardcoded.
@@ -45,7 +45,7 @@ If you change `src/` without rebuilding `docs/`, the live site silently keeps se
 - No test suite exists, and none is expected — don't add one or write tests unless the user explicitly asks.
 - **Locale files must stay line-for-line in sync:** all 7 `src/locales/*.json` have the exact same keys (same order) and therefore the same line count — the owner checks `wc -l` to spot missing strings. Always add every new `t('…')` string to all 7 files, even when no translation is needed (same text), and give every plural key the full `_one/_few/_many/_other` + base set in every locale, even for languages that don't use all categories. Details and a check script: `.claude/CLAUDE.md` → i18n.
 - Prettier formatting is enforced via `lint-staged`/Husky on commit; run `npm run format` if unsure.
-- Match existing patterns for new local-cache categories (type in `SongListCategory`, a `reset*` function in `src/lib/*`, wiring in `SettingsModal.tsx`) rather than inventing a new shape.
+- Match existing patterns for new local-cache categories (type in `SongListCategory`, a `reset*` function in `src/lib/*`, wiring in `src/components/settings/SettingsMyDataSection.tsx`) rather than inventing a new shape.
 
 ## Git commits
 

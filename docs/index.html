@@ -1,36 +1,111 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>BandHelper</title>
-    <meta name="description" content="A simple songs app with metronome functionality." />
-    <meta name="keywords" content="songs, metronome, music" />
+    <meta
+      name="description"
+      content="Lyrics with chords, setlists, transposition and a metronome for your band — straight from a shared Google Sheet."
+    />
+    <meta name="keywords" content="songs, chords, setlist, metronome, band, rehearsal" />
     <meta name="author" content="Michael Peteichuk" />
 
+    <!-- Link previews (Telegram, Viber, WhatsApp, Slack…) — sharing an app
+         link with ?tableId= is the main way bands pass the app around. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Band Rehearsal Helper" />
+    <meta property="og:title" content="Band Rehearsal Helper" />
+    <meta
+      property="og:description"
+      content="Lyrics with chords, setlists, transposition and a metronome for your band — straight from a shared Google Sheet."
+    />
+    <meta
+      property="og:image"
+      content="https://peteichuk.github.io/band-rehearsal-helper/images/icon-512.png"
+    />
+    <meta name="twitter:card" content="summary" />
+
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
     <meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1e40af" media="(prefers-color-scheme: dark)" />
-    <meta
-      name="apple-mobile-web-app-status-bar-style"
-      content="#2563eb"
-      media="(prefers-color-scheme: light)"
-    />
-    <meta
-      name="apple-mobile-web-app-status-bar-style"
-      content="#1e40af"
-      media="(prefers-color-scheme: dark)"
-    />
+    <!-- Only default / black / black-translucent are valid here — a hex
+         color is silently ignored by iOS. -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="mobile-web-app-capable" content="yes" />
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
-    <script type="module" crossorigin src="/band-rehearsal-helper/assets/index-Bzq3Deb9.js"></script>
-    <link rel="stylesheet" crossorigin href="/band-rehearsal-helper/assets/index-C6BYToa9.css">
+
+    <!--
+      Applies the saved theme BEFORE the first paint. useDarkMode() only runs
+      once the JS bundle has loaded, so without this a dark-theme user gets a
+      white flash on every launch. Mirrors useDarkMode's logic: the
+      `appPreferences.theme` override, else the OS preference.
+    -->
+    <script>
+      (function () {
+        try {
+          var theme = (JSON.parse(localStorage.getItem('appPreferences') || '{}') || {}).theme;
+          var dark =
+            theme === 'dark' ||
+            (theme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (dark) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+
+    <!--
+      Launch splash. Lives outside #root and is removed by main.tsx right
+      after the first React render — so it never adds any delay of its own,
+      it only covers the time the bundle + locale really take to load. It
+      also fades in only after 200ms, so on a warm/fast start nobody ever
+      sees it at all. Plain inline CSS: the app stylesheet isn't loaded yet.
+    -->
+    <style>html{background:#fff}html.dark{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;background:#111827}#splash{z-index:100;color:#6b7280;letter-spacing:.02em;background:#fff;flex-direction:column;justify-content:center;align-items:center;gap:20px;font:500 14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;transition:opacity .22s ease-out;display:flex;position:fixed;inset:0}#splash>*{opacity:0;animation:.24s ease-out .2s forwards splash-in}html.dark #splash{color:#9ca3af;background:#111827}#splash.splash-hide{opacity:0;pointer-events:none}#splash svg{border-radius:21px;width:96px;height:96px;box-shadow:0 10px 30px -8px #2563eb8c}#splash .pick{transform-origin:256px 150px;animation:1.6s cubic-bezier(.55,0,.35,1) infinite splash-strum}#splash .string{transform-origin:256px 360px;animation:1.6s linear infinite splash-ring}#splash .still{display:none}@keyframes splash-in{to{opacity:1}}@keyframes splash-strum{0%,8%{transform:translate(-118px)rotate(-14deg)}26%,50%{transform:translate(118px)rotate(14deg)}68%,to{transform:translate(-118px)rotate(-14deg)}}@keyframes splash-ring{0%,15%{transform:scaleY(.04)}18%{transform:scaleY(1)}21%{transform:scaleY(-.75)}24%{transform:scaleY(.55)}27%{transform:scaleY(-.38)}30%{transform:scaleY(.24)}33%{transform:scaleY(-.12)}37%,57%{transform:scaleY(.04)}60%{transform:scaleY(-1)}63%{transform:scaleY(.75)}66%{transform:scaleY(-.55)}69%{transform:scaleY(.38)}72%{transform:scaleY(-.24)}75%{transform:scaleY(.12)}79%,to{transform:scaleY(.04)}}@media (prefers-reduced-motion:reduce){#splash .strum{display:none}#splash .still{display:inline}}</style>
+    <script type="module" crossorigin src="/band-rehearsal-helper/assets/index-CWjFDR5j.js"></script>
+    <link rel="stylesheet" crossorigin href="/band-rehearsal-helper/assets/index-gcH94u-k.css">
   <link rel="manifest" href="/band-rehearsal-helper/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/band-rehearsal-helper/registerSW.js"></script></head>
-  <body class="font-sans bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors">
+  <body
+    class="font-sans bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors"
+  >
+    <div id="splash" aria-hidden="true">
+      <svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <path
+            id="splash-pick"
+            d="M256 84C352 84 432 110 432 182C432 288 322 398 256 436C190 398 80 288 80 182C80 110 160 84 256 84ZM176 176H336A20 20 0 0 1 336 216H176A20 20 0 0 1 176 176ZM204 260H308A20 20 0 0 1 308 300H204A20 20 0 0 1 204 260Z"
+            fill-rule="evenodd"
+          />
+          <clipPath id="splash-tile"><rect width="512" height="512" rx="112" /></clipPath>
+        </defs>
+        <rect width="512" height="512" rx="112" fill="#2563eb" />
+        <g class="strum" clip-path="url(#splash-tile)">
+          <path
+            class="string"
+            d="M40 360C96 330 152 330 208 360S320 390 376 360S448 338 472 360"
+            stroke="#fff"
+            stroke-opacity="0.75"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            vector-effect="non-scaling-stroke"
+          />
+          <g class="pick">
+            <use
+              href="#splash-pick"
+              fill="#fff"
+              transform="translate(256 150) scale(0.56) translate(-256 -84)"
+            />
+          </g>
+        </g>
+        <use class="still" href="#splash-pick" fill="#fff" />
+      </svg>
+      <span>Band Rehearsal Helper</span>
+    </div>
     <div id="root"></div>
   </body>
 </html>

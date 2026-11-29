@@ -14,6 +14,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { SongListPage } from '@/pages/SongListPage';
 import { SongDetailPage } from '@/pages/SongDetailPage';
 import { SetlistDetailPage } from '@/pages/SetlistDetailPage';
+import { SettingsPage } from '@/pages/SettingsPage';
 import { Header } from '@/components/layout/Header';
 import { BottomTabBar } from '@/components/layout/BottomTabBar';
 import { Loader } from '@/components/layout/Loader';
@@ -21,10 +22,10 @@ import { PullToRefreshIndicator } from '@/components/layout/PullToRefreshIndicat
 import { usePullToRefresh } from '@/hooks/usePullToRefresh';
 import { MetronomeModal } from '@/components/metronome/MetronomeModal';
 import { ShareModal } from '@/components/modals/ShareModal';
-import { SettingsModal } from '@/components/modals/SettingsModal';
 import { LocalePromptModal } from '@/components/modals/LocalePromptModal';
 import { SongFormDialog } from '@/components/song-form/SongFormDialog';
 import { Toaster } from '@/components/shared/Toaster';
+import { ConfirmDialogHost } from '@/components/shared/ConfirmDialogHost';
 import { useSongsQuery } from '@/hooks/useSongsQuery';
 import { useMetronome } from '@/hooks/useMetronome';
 import { stopMetronome } from '@/lib/metronomeControl';
@@ -48,8 +49,11 @@ import type { Song } from '@/types/song';
 export interface RootOutletContext {
   allSongs: Song[];
   isLoading: boolean;
+  /** True only when loading failed with no songs at all to show (see isBlockingError). */
   isError: boolean;
   error: unknown;
+  /** Re-runs the songs fetch (the error state's "Try again"). */
+  retry: () => void;
   tableId: string | null;
   setTableId: (tableId: string) => void;
   setPageActions: (actions: PageActions) => void;
@@ -73,9 +77,14 @@ function RootLayout() {
   const tableId = searchParams.get('tableId');
   const queryClient = useQueryClient();
 
-  const { data, isLoading, isFetching, isSuccess, isError, error, refetch } =
+  const { data, isLoading, isFetching, isSuccess, isError, error, errorUpdatedAt, refetch } =
     useSongsQuery(tableId);
   const rawSongs = data?.songs ?? [];
+  // Only a failure with nothing to show is a page-level error. A failed
+  // background refresh (cached/previous songs still on screen) stays out of
+  // the way — the list keeps working, and a toast says it's not fresh.
+  const hasData = data !== undefined;
+  const isBlockingError = isError && !hasData;
   const effectivePinnedNames = useEffectivePinsSet(rawSongs);
   const allSongs = useMemo(
     () => sortForDisplay(rawSongs, effectivePinnedNames),
@@ -104,7 +113,6 @@ function RootLayout() {
   const [isMetronomePlaying, setIsMetronomePlaying] = useState(false);
   const [isPlayModeOn, setIsPlayModeOn] = useState(false);
   const [isShareOpen, setIsShareOpen] = useState(false);
-  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [editingSong, setEditingSong] = useState<Song | 'new' | null>(null);
   const setMenuOpen = useSetMenuOpen();
 
@@ -134,18 +142,19 @@ function RootLayout() {
   useLocale();
   useWakeLock();
 
-  const handlePullToRefresh = useCallback(() => {
-    // refetch() resolves either way (React Query doesn't reject here) — a
-    // failed refetch otherwise fails silently when there's already-loaded
-    // data on screen to keep showing, since that path never touches the
-    // page's own inline "Error: ..." state (that one's for a cold load with
-    // no data at all).
-    return refetch().then(result => {
-      if (result.isError) {
-        showToast(t("Couldn't refresh — check your connection."), 'error');
-      }
-    });
-  }, [refetch]);
+  // Any refresh that fails while songs are already on screen (pull-to-refresh,
+  // the header's refresh button, or React Query's own background refetch of
+  // a cached list on launch) would otherwise fail silently — the page's
+  // inline error state is only for a cold load with no data at all.
+  useEffect(() => {
+    if (isError && hasData) {
+      showToast(t("Couldn't refresh — check your connection."), 'error');
+    }
+    // Keyed on errorUpdatedAt so each new failure toasts exactly once.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [errorUpdatedAt]);
+
+  const handlePullToRefresh = useCallback(() => refetch().then(() => undefined), [refetch]);
   // Drag-reorder/swipe-to-delete suppression lives inside usePullToRefresh
   // itself (a synchronous check against the interaction lock on every touch
   // event) rather than as a `disabled` prop here — see its comment for why.
@@ -207,8 +216,9 @@ function RootLayout() {
   const context: RootOutletContext = {
     allSongs,
     isLoading,
-    isError,
+    isError: isBlockingError,
     error,
+    retry: () => void refetch(),
     tableId,
     setTableId,
     setPageActions,
@@ -231,11 +241,11 @@ function RootLayout() {
           tableId={tableId}
           onTableIdChange={setTableId}
           onOpenShare={() => setIsShareOpen(true)}
-          onOpenSettings={() => setIsSettingsOpen(true)}
           // While it's running, the header button doubles as a Stop button; once
           // stopped, the next press opens the dialog as usual.
           onOpenMetronome={() => (isMetronomePlaying ? stopMetronome() : metronome.open())}
           isMetronomePlaying={isMetronomePlaying}
+          onRefresh={() => void refetch()}
           canPlayMode={songRouteMatch !== null}
           onEnterPlayMode={enterPlayMode}
           isTableFetching={isFetching}
@@ -282,7 +292,10 @@ function RootLayout() {
         visible={!pageActions.showBack}
       />
 
-      <Loader visible={isLoading} />
+      {/* The catalog shows its own skeleton list while loading; the blocking
+          overlay is only for the detail pages, which have nothing to show
+          until their song arrives. */}
+      <Loader visible={isLoading && location.pathname !== '/'} />
       <MetronomeModal
         open={metronome.isOpen}
         onClose={metronome.close}
@@ -294,7 +307,6 @@ function RootLayout() {
         onPlayingChange={setIsMetronomePlaying}
       />
       <ShareModal open={isShareOpen} onOpenChange={setIsShareOpen} title={pageActions.shareTitle} />
-      <SettingsModal open={isSettingsOpen} onOpenChange={setIsSettingsOpen} allSongs={allSongs} />
       <SongFormDialog
         open={editingSong !== null}
         onOpenChange={open => !open && setEditingSong(null)}
@@ -302,6 +314,8 @@ function RootLayout() {
         initialSong={editingSong === 'new' ? null : editingSong}
         onSubmit={handleFormSubmit}
       />
+      {/* After every other dialog, so a confirm opened from one stacks on top of it. */}
+      <ConfirmDialogHost />
       <Toaster raised={isPlayMode} />
       <LocalePromptModal open={!localePromptSeen && isAmbiguousSystemLocale()} />
     </div>
@@ -317,6 +331,8 @@ function App() {
             <Route path="/" element={<SongListPage />} />
             <Route path="/song/:songName" element={<SongDetailPage />} />
             <Route path="/setlists/:setlistId" element={<SetlistDetailPage />} />
+            <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/settings/:section" element={<SettingsPage />} />
           </Route>
         </Routes>
       </HashRouter>

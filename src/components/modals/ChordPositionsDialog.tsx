@@ -12,6 +12,7 @@ import {
   resetChordPositionsForInstrument,
   subscribeChordPositions,
 } from '@/lib/chordPositions';
+import { confirmAction } from '@/lib/confirm';
 
 const DIAGRAM_WIDTH = 64;
 
@@ -39,13 +40,14 @@ export function ChordPositionsDialog({ open, onClose }: ChordPositionsDialogProp
       piano: t('Piano'),
     })[instrument] ?? instrument;
 
-  const handleResetInstrument = (instrument: ChordInstrument) => {
+  const handleResetInstrument = async (instrument: ChordInstrument) => {
     const name = instrumentLabel(instrument);
     if (
-      window.confirm(
+      await confirmAction(
         t('Reset all chord positions ({{instrument}})? This cannot be undone.', {
           instrument: name,
-        })
+        }),
+        { confirmLabel: t('Reset') }
       )
     ) {
       resetChordPositionsForInstrument(instrument);
@@ -54,7 +56,7 @@ export function ChordPositionsDialog({ open, onClose }: ChordPositionsDialogProp
 
   return (
     <Dialog open={open} onOpenChange={next => !next && onClose()}>
-      <DialogContent className="max-w-[calc(100%-20px)] sm:max-w-lg max-h-[80vh] flex flex-col overflow-hidden">
+      <DialogContent className="max-w-lg max-h-[80vh] flex flex-col overflow-hidden">
         <DialogTitle>{t('Chord positions')}</DialogTitle>
 
         {rows.length === 0 ? (

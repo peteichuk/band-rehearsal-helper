@@ -81,7 +81,11 @@ export default defineConfig({
             purpose: 'any',
           },
           {
-            src: 'images/icon-512.png',
+            // Full-bleed square (no rounded/transparent corners): Android crops
+            // maskable icons to its own shape and fills any transparency, so
+            // the rounded icon-512.png would show light corners there. The
+            // pick sits inside the central 80% safe zone.
+            src: 'images/icon-maskable-512.png',
             type: 'image/png',
             sizes: '512x512',
             purpose: 'maskable',

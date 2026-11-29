@@ -196,7 +196,7 @@ export function SongContent({
       )}
 
       <Dialog open={editingKey !== null} onOpenChange={open => !open && closeEditor()}>
-        <DialogContent className="max-w-[calc(100%-20px)]">
+        <DialogContent>
           <DialogHeader>
             <DialogTitle>{t('Note')}</DialogTitle>
           </DialogHeader>

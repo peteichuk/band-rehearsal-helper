@@ -4,6 +4,8 @@ export interface PageActions {
   showBack: boolean;
   /** Where the header's back arrow goes instead of the catalog root — e.g. the setlist a song was opened from. */
   backTo: string | null;
+  /** Location state to navigate to `backTo` with — e.g. Settings returning to a song opened from a setlist. */
+  backState?: unknown;
   showPrint: boolean;
   shareTitle: string | null;
 }

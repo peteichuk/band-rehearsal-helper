@@ -22,4 +22,21 @@ void loadLocale(i18n.language as Locale).then(() => {
       </QueryClientProvider>
     </StrictMode>
   );
+  hideSplash();
 });
+
+/**
+ * Fades out index.html's launch splash once React has painted its first
+ * frame. The splash never waits on anything itself — it only ever covers
+ * the bundle/locale load that already had to happen.
+ */
+function hideSplash() {
+  const splash = document.getElementById('splash');
+  if (!splash) return;
+  requestAnimationFrame(() => {
+    splash.classList.add('splash-hide');
+    // transitionend never fires if the splash was still invisible (fast
+    // start, before its 200ms fade-in) — so a timer, not the event.
+    setTimeout(() => splash.remove(), 300);
+  });
+}

@@ -100,6 +100,31 @@
   [role='menuitemradio']:not([aria-disabled='true']) {
     cursor: pointer;
   }
+  /* Visible keyboard focus for every ad-hoc control (most icon buttons
+     here are plain <button>s with no focus style of their own, so Tab
+     navigation was invisible). :focus-visible only — mouse/touch clicks
+     never show it. Lives in the base layer, so components that style their
+     own focus (ui/button.tsx: outline-none + ring) still win. */
+  button:focus-visible,
+  a:focus-visible,
+  [role='button']:focus-visible,
+  [role='tab']:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Users who asked their OS for less motion: keep state changes, drop the
+   decorative movement (tab-switch slide, dialog zoom, skeleton pulse).
+   Functional, beat-synced motion (metronome needle/flash) is untouched —
+   it's opt-in and it's the information itself. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-in,
+  .animate-out,
+  .animate-pulse {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
 
 html {

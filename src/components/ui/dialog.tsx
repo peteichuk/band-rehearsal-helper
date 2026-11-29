@@ -6,6 +6,7 @@ import { Dialog as DialogPrimitive } from 'radix-ui';
 
 import { Button } from '@/components/ui/button';
 import { XIcon } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 function Dialog({ ...props }: React.ComponentProps<typeof DialogPrimitive.Root>) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />;
@@ -34,9 +35,19 @@ export const dialogOverlayClassName =
  * gray in dark mode) so every dialog's surface matches the rest of the
  * app's own content background (see e.g. SongContent.tsx), not a separate
  * "elevated popover" shade.
+ *
+ * Sizing rule — one mobile gutter for every dialog: the 1rem side margin
+ * (matching the app's p-4 page gutter) lives in the WIDTH,
+ * `w-[calc(100%-2rem)]`, which callers never override; callers only pass a
+ * `max-w-*` for how wide it may get on bigger screens (default `max-w-sm`).
+ * It used to live in max-w, so every caller's own `max-w-sm`/`max-w-md`
+ * silently replaced it — those dialogs ran edge-to-edge (3px) on a phone,
+ * while others hand-rolled a 10px gutter. Don't put a gutter calc in a
+ * caller's className; a shrink-to-content (`w-auto`) dialog is the one
+ * exception and must cap itself with `max-w-[min(<size>,calc(100%-2rem))]`.
  */
 export const dialogContentClassName =
-  'fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl bg-white dark:bg-gray-900 p-4 text-sm text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95';
+  'fixed top-1/2 left-1/2 z-50 grid w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl bg-white dark:bg-gray-900 p-4 text-sm text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95';
 
 function DialogOverlay({
   className,
@@ -60,6 +71,7 @@ function DialogContent({
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   showCloseButton?: boolean;
 }) {
+  const { t } = useTranslation();
   return (
     // forceMount must also reach Portal: Radix's Dialog.Portal gates every
     // child behind `Presence present={forceMount || open}` on its own, so
@@ -78,7 +90,7 @@ function DialogContent({
           <DialogPrimitive.Close data-slot="dialog-close" asChild>
             <Button variant="ghost" className="absolute top-2 right-2" size="icon-sm">
               <XIcon />
-              <span className="sr-only">Close</span>
+              <span className="sr-only">{t('Close')}</span>
             </Button>
           </DialogPrimitive.Close>
         )}

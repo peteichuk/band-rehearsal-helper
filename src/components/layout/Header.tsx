@@ -1,6 +1,6 @@
 import { useEffect, useState, type MouseEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ChevronLeft,
   Theater,
@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { TableIdPrompt } from '@/components/song-list/TableIdPrompt';
 import { ThemeSelect } from '@/components/layout/ThemeSelect';
-import { SettingsLanguageSection } from '@/components/modals/SettingsLanguageSection';
+import { SettingsLanguageSection } from '@/components/settings/SettingsLanguageSection';
 import { MetronomeIcon } from '@/components/metronome/MetronomeIcon';
 import { useMenuOpen, useSetMenuOpen } from '@/contexts/MenuContext';
 import { extractSheetId } from '@/lib/google/sheetId';
@@ -112,9 +112,10 @@ interface HeaderProps {
   tableId: string | null;
   onTableIdChange: (tableId: string) => void;
   onOpenShare: () => void;
-  onOpenSettings: () => void;
   onOpenMetronome: () => void;
   isMetronomePlaying: boolean;
+  /** Re-fetches the sheet's songs in place (no full page reload — that would drop app state). */
+  onRefresh: () => void;
   /** Play mode is a per-song view — its button is disabled anywhere else. */
   canPlayMode: boolean;
   onEnterPlayMode: () => void;
@@ -139,9 +140,9 @@ export function Header({
   tableId,
   onTableIdChange,
   onOpenShare,
-  onOpenSettings,
   onOpenMetronome,
   isMetronomePlaying,
+  onRefresh,
   canPlayMode,
   onEnterPlayMode,
   isTableFetching,
@@ -152,7 +153,17 @@ export function Header({
 }: HeaderProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const location = useLocation();
   const [searchParams] = useSearchParams();
+
+  // Settings is a page now (SettingsPage) — remember where it was opened
+  // from (with that page's own state), so its back arrow returns right there.
+  const openSettings = () => {
+    if (location.pathname.startsWith('/settings')) return;
+    navigate(`/settings${location.search}`, {
+      state: { returnTo: { to: location.pathname + location.search, state: location.state } },
+    });
+  };
   const menuOpen = useMenuOpen();
   const setMenuOpen = useSetMenuOpen();
 
@@ -176,9 +187,11 @@ export function Header({
             <button
               type="button"
               className={PRIMARY_BUTTON_CLASS}
+              title={t('Back')}
+              aria-label={t('Back')}
               onClick={() => {
                 if (pageActions.backTo) {
-                  navigate(pageActions.backTo);
+                  navigate(pageActions.backTo, { state: pageActions.backState });
                   return;
                 }
                 const next = new URLSearchParams(searchParams);
@@ -189,23 +202,37 @@ export function Header({
               <ChevronLeft className="w-5 h-5" />
             </button>
           )}
-          <div className="w-10 h-10 shrink-0">
-            <FaviconWhite className="w-full h-full" />
-          </div>
+          {/* Logo only on the catalog (Library/Setlists) — deeper pages
+              have the back arrow in this spot instead. Purely decorative:
+              it'd only ever link to the page it's already on. */}
+          {!pageActions.showBack && (
+            <div className="w-10 h-10 shrink-0" aria-hidden="true">
+              <FaviconWhite className="w-full h-full" />
+            </div>
+          )}
         </div>
 
         <div className="flex items-center gap-2">
           <button
             type="button"
-            className={PRIMARY_BUTTON_CLASS}
-            onClick={() => window.location.reload()}
+            title={t('Refresh songs')}
+            aria-label={t('Refresh songs')}
+            disabled={!tableId || isTableFetching}
+            className={cn(PRIMARY_BUTTON_CLASS, 'disabled:opacity-70 disabled:cursor-default')}
+            onClick={onRefresh}
           >
-            <ReloadIcon className="w-5 h-5" />
+            <ReloadIcon
+              className={cn(
+                'w-5 h-5',
+                isTableFetching && 'animate-spin motion-reduce:animate-none'
+              )}
+            />
           </button>
 
           <button
             type="button"
             title={isMetronomePlaying ? t('Stop metronome') : t('Metronome')}
+            aria-label={isMetronomePlaying ? t('Stop metronome') : t('Metronome')}
             data-metronome-trigger
             className={METRONOME_BUTTON_CLASS}
             onClick={onOpenMetronome}
@@ -231,7 +258,12 @@ export function Header({
         <div className="flex items-center justify-end gap-2">
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger asChild>
-              <button type="button" title={t('Menu')} className={PRIMARY_BUTTON_CLASS}>
+              <button
+                type="button"
+                title={t('Menu')}
+                aria-label={t('Menu')}
+                className={PRIMARY_BUTTON_CLASS}
+              >
                 <MenuToggleIcon open={menuOpen} />
               </button>
             </SheetTrigger>
@@ -309,7 +341,7 @@ export function Header({
                 </div>
 
                 <SheetClose asChild>
-                  <button type="button" className={MENU_ITEM_CLASS} onClick={onOpenSettings}>
+                  <button type="button" className={MENU_ITEM_CLASS} onClick={openSettings}>
                     <Settings className="w-4 h-4 shrink-0" />
                     {t('Settings')}
                   </button>

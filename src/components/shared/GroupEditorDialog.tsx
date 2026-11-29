@@ -37,7 +37,7 @@ export function GroupEditorDialog({ open, onOpenChange, songName }: GroupEditorD
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-[calc(100%-20px)] sm:max-w-sm">
+      <DialogContent>
         <DialogTitle>
           {songName ? t('Labels — {{songName}}', { songName }) : t('Labels')}
         </DialogTitle>

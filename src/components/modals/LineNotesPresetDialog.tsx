@@ -23,7 +23,7 @@ export function LineNotesPresetDialog({ open, onClose, songName }: LineNotesPres
 
   return (
     <Dialog open={open} onOpenChange={next => !next && onClose()}>
-      <DialogContent className="max-w-[calc(100%-20px)] sm:max-w-sm max-h-[70vh] flex flex-col overflow-hidden">
+      <DialogContent className="max-h-[80vh] flex flex-col overflow-hidden">
         <DialogTitle>{t('Line notes — {{songName}}', { songName })}</DialogTitle>
 
         {lineKeys.length === 0 ? (

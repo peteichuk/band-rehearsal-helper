@@ -139,11 +139,9 @@ export function SongFormDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         className={cn(
-          // Caps at 800px on larger screens, but never gives up the 1rem
-          // gutter the base dialog has on narrow ones — a flat max-w-[800px]
-          // would span edge-to-edge with no margin once the viewport drops
-          // below ~832px.
-          'max-w-[min(800px,calc(100%-2rem))] sm:max-w-[min(800px,calc(100%-2rem))]',
+          // Up to 800px wide; the mobile gutter comes from the base
+          // dialog's own width (see dialogContentClassName).
+          'max-w-[800px]',
           'max-h-[85vh] flex flex-col overflow-hidden'
         )}
         onOpenAutoFocus={event => {
@@ -241,7 +239,8 @@ function FieldRow({
             <Pin
               className={cn(
                 'w-3.5 h-3.5',
-                values.PinedByDefault === true && 'text-yellow-500 dark:text-yellow-400'
+                // Same filled-neutral "pinned" look as the song list (chipStyles.ts).
+                values.PinedByDefault === true && 'text-gray-800 dark:text-gray-100'
               )}
               fill={values.PinedByDefault === true ? 'currentColor' : 'none'}
             />

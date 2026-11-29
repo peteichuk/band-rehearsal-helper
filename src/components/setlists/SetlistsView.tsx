@@ -51,6 +51,8 @@ import { getSongTonalityPrefsSnapshot, mergeSongTonalityPrefs } from '@/lib/song
 import { getMetronomePresetsSnapshot, mergeMetronomePresets } from '@/lib/metronomePresets';
 import type { Setlist } from '@/lib/localSetlists';
 import type { Song } from '@/types/song';
+import { NEUTRAL_ICON_BUTTON_CLASS } from '@/components/shared/iconButtonStyles';
+import { confirmAction } from '@/lib/confirm';
 
 /** Narrows a song-keyed store down to just the given song names. */
 function pickBySongNames<T>(store: Record<string, T>, songNames: Set<string>): Record<string, T> {
@@ -126,10 +128,11 @@ export function SetlistsView({ allSongs }: SetlistsViewProps) {
     return setlist.songs.filter(entry => presentNames.has(entry.songName)).length;
   };
 
-  const confirmDeleteSetlist = (setlist: Setlist) => {
+  const confirmDeleteSetlist = async (setlist: Setlist) => {
     if (
-      window.confirm(
-        t('Delete "{{name}}"? This only removes it from this device.', { name: setlist.name })
+      await confirmAction(
+        t('Delete "{{name}}"? This only removes it from this device.', { name: setlist.name }),
+        { confirmLabel: t('Delete') }
       )
     ) {
       deleteSetlist(setlist.id);
@@ -328,7 +331,11 @@ export function SetlistsView({ allSongs }: SetlistsViewProps) {
                     <button
                       type="button"
                       title={t('More options')}
-                      className="p-[9px] flex items-center justify-center rounded bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 hover:bg-muted dark:hover:bg-input/50"
+                      aria-label={t('More options')}
+                      className={cn(
+                        NEUTRAL_ICON_BUTTON_CLASS,
+                        'p-[9px] aria-expanded:bg-blue-100 dark:aria-expanded:bg-input/50'
+                      )}
                     >
                       <MoreVertical className="w-5 h-5" />
                     </button>

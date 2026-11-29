@@ -34,12 +34,11 @@ function SelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        // bg-white dark:bg-gray-700 (not transparent/bg-input) + hover:bg-muted
-        // — matches FilterSelect's own trigger (a plain Button
-        // variant="outline"), so every select-like picker in the app
-        // (CapoSelect, FilterSelect's dropdown, …) looks and highlights the
-        // same way.
-        "flex w-fit items-center justify-between gap-1.5 rounded-lg border border-input bg-white pr-3 pl-3 text-sm whitespace-nowrap transition-colors outline-none select-none hover:bg-muted focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-placeholder:text-muted-foreground *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 dark:bg-gray-700 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        // bg-white dark:bg-gray-700 (not transparent/bg-input) + hover:bg-blue-100
+        // — the same surface/hover as the ad-hoc icon buttons it sits next to
+        // (shared/iconButtonStyles.ts). Not hover:bg-muted: in the light
+        // theme muted (oklch 0.97) is all but invisible against white.
+        "flex w-fit items-center justify-between gap-1.5 rounded-lg border border-input bg-white pr-3 pl-3 text-sm whitespace-nowrap transition-colors outline-none select-none hover:bg-blue-100 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-placeholder:text-muted-foreground *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 dark:bg-gray-700 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         // Plain classes (not data-[size=]: variants) so a caller's own
         // className can actually override the padding via cn()/tailwind-merge
         // — a `data-[size=default]:py-2` selector has higher CSS specificity
