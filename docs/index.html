@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="splash-active">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -60,51 +60,354 @@
     </script>
 
     <!--
-      Launch splash. Lives outside #root and is removed by main.tsx right
-      after the first React render — so it never adds any delay of its own,
-      it only covers the time the bundle + locale really take to load. It
-      also fades in only after 200ms, so on a warm/fast start nobody ever
-      sees it at all. Plain inline CSS: the app stylesheet isn't loaded yet.
+      Launch splash: the band plays (pure CSS, so it starts before any JS),
+      then the guitarist throws the pick into the header logo. When it ends
+      is decided by src/lib/splash.ts — min 2.4s (one bar at 100 BPM) every
+      launch, longer while the songs are still loading, the throw on the
+      next beat, a 12s safety cap.
     -->
-    <style>html{background:#fff}html.dark{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;background:#111827}#splash{z-index:100;color:#6b7280;letter-spacing:.02em;background:#fff;flex-direction:column;justify-content:center;align-items:center;gap:20px;font:500 14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;transition:opacity .22s ease-out;display:flex;position:fixed;inset:0}#splash>*{opacity:0;animation:.24s ease-out .2s forwards splash-in}html.dark #splash{color:#9ca3af;background:#111827}#splash.splash-hide{opacity:0;pointer-events:none}#splash svg{border-radius:21px;width:96px;height:96px;box-shadow:0 10px 30px -8px #2563eb8c}#splash .pick{transform-origin:256px 150px;animation:1.6s cubic-bezier(.55,0,.35,1) infinite splash-strum}#splash .string{transform-origin:256px 360px;animation:1.6s linear infinite splash-ring}#splash .still{display:none}@keyframes splash-in{to{opacity:1}}@keyframes splash-strum{0%,8%{transform:translate(-118px)rotate(-14deg)}26%,50%{transform:translate(118px)rotate(14deg)}68%,to{transform:translate(-118px)rotate(-14deg)}}@keyframes splash-ring{0%,15%{transform:scaleY(.04)}18%{transform:scaleY(1)}21%{transform:scaleY(-.75)}24%{transform:scaleY(.55)}27%{transform:scaleY(-.38)}30%{transform:scaleY(.24)}33%{transform:scaleY(-.12)}37%,57%{transform:scaleY(.04)}60%{transform:scaleY(-1)}63%{transform:scaleY(.75)}66%{transform:scaleY(-.55)}69%{transform:scaleY(.38)}72%{transform:scaleY(-.24)}75%{transform:scaleY(.12)}79%,to{transform:scaleY(.04)}}@media (prefers-reduced-motion:reduce){#splash .strum{display:none}#splash .still{display:inline}}</style>
-    <script type="module" crossorigin src="/band-rehearsal-helper/assets/index-CWjFDR5j.js"></script>
-    <link rel="stylesheet" crossorigin href="/band-rehearsal-helper/assets/index-gcH94u-k.css">
+    <style>html{background:#fff}html.dark{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;background:#111827}#splash{--sp-bg:#fff;--sp-text:#6b7280;--sp-spot:#e8efff;--sp-floor:#e5e9f2;--sp-note:#2563eb;--sp-hair-black:#1f2937;--sp-gear:#111827;--sp-gear-2:#1f2937;z-index:100;background:var(--sp-bg);color:var(--sp-text);letter-spacing:.02em;flex-direction:column;justify-content:center;align-items:center;gap:14px;font:500 14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;transition:opacity .45s .12s;display:flex;position:fixed;inset:0}html.dark #splash{--sp-bg:#111827;--sp-text:#9ca3af;--sp-spot:#26365a;--sp-floor:#1f2937;--sp-hair-black:#4b5263;--sp-gear:#2c3648;--sp-gear-2:#1a2232}#splash>*{animation:.24s ease-out both sp-appear}@keyframes sp-appear{0%{opacity:0}}#splash.splash-fade{opacity:0;pointer-events:none}#splash .scene{width:min(100% - 32px,480px);height:auto;display:block}#splash-flier{z-index:101;color:#2563eb;pointer-events:none;filter:drop-shadow(0 6px 8px #0f172a4d);will-change:transform;width:40px;height:40px;display:none;position:fixed;top:0;left:0}#splash-flier svg{width:100%;height:100%;display:block}html.splash-active [data-splash-target]{opacity:0}#splash .scene *{transform-box:view-box}#splash .kp-arm-l{transform-origin:38px 128px;animation:.5s ease-in-out infinite alternate sp-kpL}#splash .kp-arm-r{transform-origin:62px 128px;animation:.42s ease-in-out -.2s infinite alternate sp-kpR}#splash .kp-head{transform-origin:50px 118px;animation:1.2s ease-in-out infinite sp-nod}#splash .led{animation:.6s step-end infinite sp-blink}@keyframes sp-kpL{0%{transform:rotate(-5deg)}to{transform:rotate(3deg)}}@keyframes sp-kpR{0%{transform:rotate(4deg)}to{transform:rotate(-5deg)}}@keyframes sp-nod{0%,to{transform:rotate(0)}50%{transform:rotate(5deg)}}@keyframes sp-blink{0%{opacity:1}50%{opacity:.2}}#splash .dr-arm-l{transform-origin:128px 136px;animation:1.2s linear infinite sp-stickL}#splash .dr-arm-r{transform-origin:152px 136px;animation:.3s ease-in-out infinite sp-stickR}#splash .snare-head{transform-origin:110px 176px;animation:1.2s linear infinite sp-snare}#splash .cymbal{transform-origin:180px 150px;animation:.3s ease-out infinite sp-ride}#splash .sp-kick{transform-origin:140px 214px;animation:1.2s ease-out infinite sp-kick}#splash .dr-head{transform-origin:140px 124px;animation:.6s ease-in-out infinite sp-bob}@keyframes sp-stickL{0%,30%{transform:rotate(-24deg)}48%{transform:rotate(3deg)}58%,to{transform:rotate(-24deg)}}@keyframes sp-stickR{0%{transform:rotate(3deg)}50%{transform:rotate(-18deg)}to{transform:rotate(3deg)}}@keyframes sp-snare{0%,44%,60%,to{transform:scaleY(1)}49%{transform:scaleY(.55)}}@keyframes sp-ride{0%{transform:rotate(8deg)}45%{transform:rotate(-3deg)}75%{transform:rotate(1deg)}to{transform:rotate(8deg)}}@keyframes sp-kick{0%{transform:scale(1.06)}16%,to{transform:scale(1)}}@keyframes sp-bob{0%,to{transform:translateY(1.5px)}50%{transform:translateY(0)}}#splash .mouth{transform-origin:234px 110px;animation:1.3s ease-in-out infinite sp-sing}#splash .voc-head{transform-origin:234px 118px;animation:2.4s ease-in-out infinite sp-tilt}#splash .voc-arm{transform-origin:244px 125px;animation:2s ease-in-out infinite alternate sp-gesture}#splash .note{opacity:0;animation:2.4s ease-out infinite sp-float}#splash .note.n2{animation-delay:.8s}.note.n3{animation-delay:1.6s}@keyframes sp-sing{0%{transform:scaleY(.35)}20%{transform:scaleY(1.15)}35%{transform:scaleY(.6)}55%{transform:scaleY(1.25)}70%{transform:scaleY(.4)}85%{transform:scaleY(1)}to{transform:scaleY(.35)}}@keyframes sp-tilt{0%,to{transform:rotate(-4deg)}50%{transform:rotate(2deg)}}@keyframes sp-gesture{0%{transform:rotate(-6deg)}to{transform:rotate(14deg)}}@keyframes sp-float{0%{opacity:0;transform:translate(0)scale(.6)}15%{opacity:1}to{opacity:0;transform:translate(-22px,-48px)scale(1)}}#splash .gt-strum{transform-origin:286px 126px;animation:.3s ease-in-out infinite alternate sp-strum}#splash .gt-fret{animation:1.2s step-end infinite sp-fret}#splash .gt-head{transform-origin:299px 118px;animation:.6s ease-in-out infinite sp-nod}@keyframes sp-strum{0%{transform:rotate(-7deg)}to{transform:rotate(8deg)}}@keyframes sp-fret{0%{transform:translate(0)}50%{transform:translate(-4px,2.1px)}}#splash .outro .gt-strum{animation:.38s cubic-bezier(.35,0,.25,1) forwards sp-throw}@keyframes sp-throw{0%{transform:rotate(0)}55%{transform:rotate(-150deg)}to{transform:rotate(-205deg)}}#splash .outro .notes{opacity:0;transition:opacity .2s}@media (prefers-reduced-motion:reduce){#splash .scene *{animation:none!important}}</style>
+    <script type="module" crossorigin src="/band-rehearsal-helper/assets/index-DBxqHj4M.js"></script>
+    <link rel="stylesheet" crossorigin href="/band-rehearsal-helper/assets/index-CccH8Wvd.css">
   <link rel="manifest" href="/band-rehearsal-helper/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/band-rehearsal-helper/registerSW.js"></script></head>
   <body
     class="font-sans bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors"
   >
     <div id="splash" aria-hidden="true">
-      <svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg class="scene" viewBox="0 0 360 240" aria-hidden="true">
         <defs>
           <path
             id="splash-pick"
-            d="M256 84C352 84 432 110 432 182C432 288 322 398 256 436C190 398 80 288 80 182C80 110 160 84 256 84ZM176 176H336A20 20 0 0 1 336 216H176A20 20 0 0 1 176 176ZM204 260H308A20 20 0 0 1 308 300H204A20 20 0 0 1 204 260Z"
             fill-rule="evenodd"
+            d="M256 84C352 84 432 110 432 182C432 288 322 398 256 436C190 398 80 288 80 182C80 110 160 84 256 84ZM176 176H336A20 20 0 0 1 336 216H176A20 20 0 0 1 176 176ZM204 260H308A20 20 0 0 1 308 300H204A20 20 0 0 1 204 260Z"
           />
-          <clipPath id="splash-tile"><rect width="512" height="512" rx="112" /></clipPath>
+          <radialGradient id="splash-spot" cx="50%" cy="55%" r="50%">
+            <stop offset="0" style="stop-color: var(--sp-spot)" />
+            <stop offset="1" style="stop-color: var(--sp-spot); stop-opacity: 0" />
+          </radialGradient>
         </defs>
-        <rect width="512" height="512" rx="112" fill="#2563eb" />
-        <g class="strum" clip-path="url(#splash-tile)">
-          <path
-            class="string"
-            d="M40 360C96 330 152 330 208 360S320 390 376 360S448 338 472 360"
-            stroke="#fff"
-            stroke-opacity="0.75"
-            stroke-width="2.5"
-            stroke-linecap="round"
-            vector-effect="non-scaling-stroke"
-          />
-          <g class="pick">
-            <use
-              href="#splash-pick"
-              fill="#fff"
-              transform="translate(256 150) scale(0.56) translate(-256 -84)"
+        <!-- stage -->
+        <ellipse cx="180" cy="140" rx="172" ry="96" fill="url(#splash-spot)" />
+        <ellipse cx="180" cy="216" rx="172" ry="10" style="fill: var(--sp-floor)" />
+
+        <!-- KEYS (left edge) -->
+        <g>
+          <rect x="46" y="114" width="8" height="8" fill="#8d5524" />
+          <path d="M34 162V132Q34 120 50 120Q66 120 66 132V162Z" fill="#0d9488" />
+          <g class="kp-head">
+            <circle cx="50" cy="104" r="13" fill="#8d5524" />
+            <path
+              d="M37 102Q38 88 50 88Q63 88 63 102Q58 94 50 95Q42 94 37 102Z"
+              style="fill: var(--sp-hair-black)"
+            />
+            <circle cx="45.5" cy="105" r="1.4" fill="#1f2937" />
+            <circle cx="54.5" cy="105" r="1.4" fill="#1f2937" />
+            <path
+              d="M46 110q4 3 8 0"
+              stroke="#3b1d0e"
+              stroke-width="1.2"
+              fill="none"
+              stroke-linecap="round"
             />
           </g>
+          <path
+            d="M26 214L74 172M74 214L26 172"
+            stroke="#4b5563"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+          <!-- seen from the audience: the back panel, keys facing the player (only their far edge shows on top) -->
+          <rect x="10" y="157.5" width="82" height="3.5" rx="1" fill="#f9fafb" />
+          <g fill="#9ca3af">
+            <rect x="20" y="157.5" width="1" height="3.5" />
+            <rect x="31" y="157.5" width="1" height="3.5" />
+            <rect x="42" y="157.5" width="1" height="3.5" />
+            <rect x="53" y="157.5" width="1" height="3.5" />
+            <rect x="64" y="157.5" width="1" height="3.5" />
+            <rect x="75" y="157.5" width="1" height="3.5" />
+          </g>
+          <rect x="8" y="160" width="86" height="14" rx="3" style="fill: var(--sp-gear)" />
+          <g fill="#4b5563">
+            <circle cx="18" cy="168" r="2" />
+            <circle cx="25" cy="168" r="2" />
+            <circle cx="32" cy="168" r="2" />
+          </g>
+          <rect x="56" y="165" width="26" height="5" rx="1.5" style="fill: var(--sp-gear-2)" />
+          <circle class="led" cx="88" cy="167.5" r="1.6" fill="#22c55e" />
+          <g class="kp-arm-l">
+            <path
+              d="M38 128L30 148L36 158"
+              stroke="#0d9488"
+              stroke-width="7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+            />
+            <circle cx="36" cy="160" r="3.6" fill="#8d5524" />
+          </g>
+          <g class="kp-arm-r">
+            <path
+              d="M62 128L72 148L66 158"
+              stroke="#0d9488"
+              stroke-width="7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+            />
+            <circle cx="66" cy="160" r="3.6" fill="#8d5524" />
+          </g>
         </g>
-        <use class="still" href="#splash-pick" fill="#fff" />
+
+        <!-- DRUMS (back, centre-left) -->
+        <g>
+          <rect x="136" y="122" width="8" height="8" fill="#f5cfae" />
+          <path d="M124 172V140Q124 128 140 128Q156 128 156 140V172Z" fill="#ea580c" />
+          <g class="dr-head">
+            <circle cx="140" cy="112" r="13" fill="#f5cfae" />
+            <path
+              d="M127 108Q127 97 140 97Q153 97 153 108Q149 102 140 102Q131 102 127 108Z"
+              fill="#4a3426"
+            />
+            <g stroke="#ea580c" stroke-width="1.8" fill="none">
+              <circle cx="135" cy="113" r="3.8" />
+              <circle cx="145" cy="113" r="3.8" />
+              <path d="M138.8 113H141.2" />
+            </g>
+            <circle cx="135" cy="113" r="1.2" fill="#1f2937" />
+            <circle cx="145" cy="113" r="1.2" fill="#1f2937" />
+            <path
+              d="M136 118q4 3 8 0"
+              stroke="#3b1d0e"
+              stroke-width="1.2"
+              fill="none"
+              stroke-linecap="round"
+            />
+          </g>
+          <g class="dr-arm-l">
+            <path
+              d="M128 136L118 154L114 162"
+              stroke="#f5cfae"
+              stroke-width="6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+            />
+            <path d="M114 162L104 175" stroke="#f5deb3" stroke-width="2.5" stroke-linecap="round" />
+          </g>
+          <g class="dr-arm-r">
+            <path
+              d="M152 136L162 152L166 158"
+              stroke="#f5cfae"
+              stroke-width="6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+            />
+            <path d="M166 158L181 151" stroke="#f5deb3" stroke-width="2.5" stroke-linecap="round" />
+          </g>
+          <!-- hi-hat -->
+          <path d="M92 214V160" stroke="#6b7280" stroke-width="2" />
+          <ellipse cx="92" cy="158" rx="11" ry="2.4" fill="#eab308" />
+          <ellipse cx="92" cy="161" rx="11" ry="2.4" fill="#ca8a04" />
+          <!-- snare -->
+          <path d="M110 186L104 214M110 186L116 214" stroke="#6b7280" stroke-width="2" />
+          <rect x="96" y="176" width="28" height="10" rx="2" fill="#e5e7eb" />
+          <ellipse
+            class="snare-head"
+            cx="110"
+            cy="176"
+            rx="14"
+            ry="3.5"
+            fill="#f9fafb"
+            stroke="#9ca3af"
+          />
+          <!-- tom -->
+          <rect x="130" y="160" width="20" height="9" rx="2" fill="#1e3a8a" />
+          <ellipse cx="140" cy="160" rx="10" ry="2.8" fill="#e5e7eb" />
+          <!-- kick, with the band's own pick on the head -->
+          <g class="kick">
+            <circle cx="140" cy="190" r="24" fill="#1e3a8a" />
+            <circle cx="140" cy="190" r="19" fill="#f8fafc" />
+            <use
+              href="#splash-pick"
+              fill="#2563eb"
+              transform="translate(140 191) scale(.055) translate(-256 -260)"
+            />
+          </g>
+          <!-- ride -->
+          <path d="M180 214V152" stroke="#6b7280" stroke-width="2" />
+          <ellipse class="cymbal" cx="180" cy="150" rx="18" ry="3.4" fill="#eab308" />
+        </g>
+
+        <!-- VOCALS (front, centre-right) -->
+        <g>
+          <g class="voc-head">
+            <path
+              d="M219 104Q218 86 234 86Q250 86 249 104L252 136Q234 142 216 136Z"
+              fill="#b45309"
+            />
+          </g>
+          <rect x="230" y="114" width="8" height="8" fill="#f1c27d" />
+          <path d="M222 122Q234 116 246 122L254 184Q234 190 214 184Z" fill="#7c3aed" />
+          <path
+            d="M228 186L226 213M240 186L242 213"
+            stroke="#f1c27d"
+            stroke-width="4"
+            stroke-linecap="round"
+          />
+          <g class="voc-head">
+            <circle cx="234" cy="104" r="12.5" fill="#f1c27d" />
+            <path
+              d="M221 102Q224 89 236 89Q247 90 247 100Q238 94 228 98Q224 100 221 102Z"
+              fill="#b45309"
+            />
+            <path
+              d="M228 103q2 2 4 0M237 103q2 2 4 0"
+              stroke="#7c2d12"
+              stroke-width="1.2"
+              fill="none"
+              stroke-linecap="round"
+            />
+            <ellipse class="mouth" cx="234" cy="110.5" rx="2.6" ry="2.2" fill="#9f1239" />
+          </g>
+          <!-- mic stand + mic -->
+          <path
+            d="M206 214H222M214 214V142L221 116"
+            stroke="#4b5563"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            fill="none"
+          />
+          <rect
+            x="218"
+            y="104"
+            width="6.5"
+            height="13"
+            rx="3.2"
+            style="fill: var(--sp-gear)"
+            transform="rotate(-18 221 110)"
+          />
+          <path
+            d="M226 125Q214 128 220 118"
+            stroke="#f1c27d"
+            stroke-width="4"
+            stroke-linecap="round"
+            fill="none"
+          />
+          <g class="voc-arm">
+            <path
+              d="M244 125Q256 140 252 154"
+              stroke="#f1c27d"
+              stroke-width="4"
+              stroke-linecap="round"
+              fill="none"
+            />
+          </g>
+          <g class="notes" style="fill: var(--sp-note); stroke: var(--sp-note)">
+            <g transform="translate(214 100)">
+              <g class="note">
+                <ellipse rx="3.2" ry="2.4" transform="rotate(-20)" />
+                <path d="M2.9 -1V-12Q6 -10 7 -6" stroke-width="1.4" fill="none" />
+              </g>
+            </g>
+            <g transform="translate(222 94)">
+              <g class="note n2">
+                <ellipse rx="3.2" ry="2.4" transform="rotate(-20)" />
+                <path d="M2.9 -1V-12Q6 -10 7 -6" stroke-width="1.4" fill="none" />
+              </g>
+            </g>
+            <g transform="translate(208 106)">
+              <g class="note n3">
+                <ellipse rx="3.2" ry="2.4" transform="rotate(-20)" />
+                <path d="M2.9 -1V-12" stroke-width="1.4" fill="none" />
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <!-- GUITAR (right, acoustic) -->
+        <g>
+          <path
+            d="M292 172L289 213M306 172L309 213"
+            stroke="#1e3a8a"
+            stroke-width="6"
+            stroke-linecap="round"
+          />
+          <rect x="295" y="114" width="8" height="8" fill="#e8b896" />
+          <path d="M284 174V132Q284 120 299 120Q314 120 314 132V174Z" fill="#2563eb" />
+          <path d="M299 122V174" stroke="#1e40af" stroke-width="2" />
+          <g class="gt-head">
+            <circle cx="299" cy="104" r="13" fill="#e8b896" />
+            <ellipse
+              cx="294"
+              cy="96"
+              rx="4"
+              ry="2.2"
+              fill="#fff"
+              opacity=".45"
+              transform="rotate(-25 294 96)"
+            />
+            <path
+              d="M287 105Q288 124 299 125Q310 124 311 105Q309 112 304 113Q299 111 294 113Q289 112 287 105Z"
+              fill="#3f2818"
+            />
+            <path
+              d="M295 115.5q4 2 8 0"
+              stroke="#e8b896"
+              stroke-width="1.2"
+              fill="none"
+              stroke-linecap="round"
+            />
+            <circle cx="294" cy="103" r="1.4" fill="#1f2937" />
+            <circle cx="304" cy="103" r="1.4" fill="#1f2937" />
+          </g>
+          <!-- left (fretting) arm goes BEHIND the guitar; only its hand is drawn on top, below -->
+          <g class="gt-fret">
+            <path
+              d="M312 126L324 146L332 140"
+              stroke="#2563eb"
+              stroke-width="7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+            />
+          </g>
+          <g transform="translate(290 162) rotate(-28)">
+            <circle cx="0" cy="0" r="17" fill="#c98a4b" />
+            <rect x="2" y="-11" width="14" height="22" fill="#c98a4b" />
+            <circle cx="19" cy="0" r="12.5" fill="#c98a4b" />
+            <circle cx="12" cy="0" r="4.5" fill="#3f2a14" />
+            <rect x="-8" y="-4" width="3" height="8" rx="1" fill="#5b3a1e" />
+            <rect x="30" y="-2.6" width="32" height="5.2" fill="#7c4a1e" />
+            <rect x="60" y="-4" width="10" height="8" rx="2" fill="#5b3a1e" />
+            <path d="M-6 -1.2H66M-6 1.2H66" stroke="#fde68a" stroke-width=".5" />
+          </g>
+          <!-- fretting hand only: the hand sits over the strings on the neck -->
+          <g class="gt-fret"><circle cx="332" cy="139.5" r="3.6" fill="#e8b896" /></g>
+          <g class="gt-strum">
+            <path
+              d="M286 126L280 146L294 158"
+              stroke="#2563eb"
+              stroke-width="7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+            />
+            <circle cx="295" cy="159" r="3.8" fill="#e8b896" />
+            <g class="sp-hand-pick">
+              <use
+                href="#splash-pick"
+                fill="#1e40af"
+                transform="translate(298 163) rotate(24) scale(.026) translate(-256 -260)"
+              />
+            </g>
+          </g>
+        </g>
       </svg>
       <span>Band Rehearsal Helper</span>
+    </div>
+    <div id="splash-flier" aria-hidden="true">
+      <svg viewBox="0 0 512 512"><use href="#splash-pick" fill="currentColor" /></svg>
     </div>
     <div id="root"></div>
   </body>

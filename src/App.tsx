@@ -43,6 +43,7 @@ import { setCatalogViewMode, useAppPreferences } from '@/lib/appPreferences';
 import { MenuProvider, useSetMenuOpen } from '@/contexts/MenuContext';
 import { sortForDisplay } from '@/lib/songs/sortAndFilter';
 import { showToast } from '@/lib/toast';
+import { markSplashReady } from '@/lib/splash';
 import { DEFAULT_PAGE_ACTIONS, type CatalogViewMode, type PageActions } from '@/types/pageActions';
 import type { Song } from '@/types/song';
 
@@ -153,6 +154,16 @@ function RootLayout() {
     // Keyed on errorUpdatedAt so each new failure toasts exactly once.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [errorUpdatedAt]);
+
+  // Ends the launch splash (src/lib/splash.ts) once there's something real to
+  // show: the songs are in (from the local cache or the network), there's no
+  // sheet to load yet, or loading failed and the page shows its error state.
+  // Effects run after the frame is committed, so the app is already painted
+  // under the splash by then.
+  const isContentReady = !tableId || isSuccess || isError;
+  useEffect(() => {
+    if (isContentReady) markSplashReady();
+  }, [isContentReady]);
 
   const handlePullToRefresh = useCallback(() => refetch().then(() => undefined), [refetch]);
   // Drag-reorder/swipe-to-delete suppression lives inside usePullToRefresh

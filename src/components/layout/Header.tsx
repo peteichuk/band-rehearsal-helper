@@ -206,7 +206,8 @@ export function Header({
               have the back arrow in this spot instead. Purely decorative:
               it'd only ever link to the page it's already on. */}
           {!pageActions.showBack && (
-            <div className="w-10 h-10 shrink-0" aria-hidden="true">
+            // data-splash-target: where the launch splash's thrown pick lands (src/lib/splash.ts).
+            <div className="w-10 h-10 shrink-0" aria-hidden="true" data-splash-target>
               <FaviconWhite className="w-full h-full" />
             </div>
           )}
