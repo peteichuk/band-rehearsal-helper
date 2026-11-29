@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ExternalLink, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { getSplashSceneMarkup } from '@/lib/splash';
 
 const FAQ_URL = 'https://peteichuk.github.io/band-rehearsal-helper/faq.html';
 const GITHUB_URL = 'https://github.com/peteichuk/band-rehearsal-helper';
@@ -27,6 +28,7 @@ async function forceRefreshApp() {
 export function SettingsAboutSection() {
   const { t } = useTranslation();
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const sceneMarkup = getSplashSceneMarkup();
 
   const handleRefresh = () => {
     setIsRefreshing(true);
@@ -35,6 +37,15 @@ export function SettingsAboutSection() {
 
   return (
     <div className="space-y-3">
+      {sceneMarkup && (
+        // The launch splash's band, looping (its CSS animations are infinite).
+        // Static markup from our own index.html — see getSplashSceneMarkup().
+        <div
+          aria-hidden="true"
+          className="w-full max-w-xs [&>svg]:block [&>svg]:h-auto [&>svg]:w-full"
+          dangerouslySetInnerHTML={{ __html: sceneMarkup }}
+        />
+      )}
       <p className="text-sm">
         Band Rehearsal Helper <span className="text-muted-foreground">v{__APP_VERSION__}</span>
       </p>

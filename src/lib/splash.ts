@@ -35,6 +35,18 @@ const WHITE: [number, number, number] = [255, 255, 255];
 
 let ready = false;
 let finished = false;
+/** Pristine copy of the band scene, taken before the splash plays its outro and is removed. */
+let sceneMarkup: string | null = null;
+
+/**
+ * The band scene's SVG markup (index.html is its only source), for showing
+ * it again, looping, in Settings → About. Its look and motion come from the
+ * `.splash-scene` rules in index.html's <style>, which stay after the splash
+ * is gone. `null` if the page had no splash.
+ */
+export function getSplashSceneMarkup() {
+  return sceneMarkup;
+}
 
 function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -63,6 +75,7 @@ export function markSplashReady() {
 
 /** Starts the safety cap. Called once, from main.tsx. */
 export function initSplash() {
+  sceneMarkup = document.querySelector('#splash .splash-scene')?.outerHTML ?? null;
   if (!document.getElementById('splash')) return;
   window.setTimeout(markSplashReady, Math.max(0, MAX_WAIT_MS - performance.now()));
 }
@@ -99,7 +112,7 @@ function endWithThrow() {
   if (finished) return;
   const splash = document.getElementById('splash');
   const flier = document.getElementById('splash-flier');
-  const scene = splash?.querySelector('.scene');
+  const scene = splash?.querySelector('.splash-scene');
   const handPick = scene?.querySelector('.sp-hand-pick');
   if (!splash || !flier || !scene || !handPick || !findTarget()) {
     fadeOut();
@@ -127,6 +140,8 @@ function endWithThrow() {
     const startScale = Math.max(hand.width, hand.height) / FLIER_PICK_WIDTH;
     const endScale = target.width / 40;
 
+    // In the dark theme the pick in the hand is white, so it flies white all the way.
+    const startColor = document.documentElement.classList.contains('dark') ? WHITE : BLUE;
     const frames: Keyframe[] = [];
     const steps = 36;
     for (let i = 0; i <= steps; i++) {
@@ -140,7 +155,7 @@ function endWithThrow() {
       const whiten = Math.min(1, Math.max(0, (t - 0.72) / 0.22));
       frames.push({
         transform: `translate(${x - 20}px, ${y - 20}px) rotate(${-40 + 760 * t}deg) scale(${scale})`,
-        color: mix(BLUE, WHITE, whiten),
+        color: mix(startColor, WHITE, whiten),
       });
     }
 
