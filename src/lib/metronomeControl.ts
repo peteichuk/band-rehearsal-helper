@@ -3,7 +3,7 @@ import type { BeatLevel } from '@/components/metronome/timeSignatures';
 
 /**
  * A read/control handle on the one metronome engine, published by
- * `LocalMetronomePanel` (where the engine lives) so UI *outside* it — the
+ * `MetronomePanel` (where the engine lives) so UI *outside* it — the
  * Play-mode bar — can show its state and toggle it, without the engine
  * having to be lifted out of the panel.
  *

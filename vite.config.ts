@@ -160,19 +160,6 @@ export default defineConfig({
               cacheableResponse: { statuses: [0, 200] },
             },
           },
-          {
-            // Metronome iframe document (guitarapp.com). Note: this only
-            // caches the top-level page we embed — its own JS/audio assets
-            // are fetched by that iframe's own browsing context, which our
-            // service worker (scoped to our origin) can't see or cache.
-            urlPattern: ({ url }) => url.hostname === 'guitarapp.com',
-            handler: 'NetworkFirst',
-            options: {
-              cacheName: 'metronome-cache',
-              expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 30 },
-              cacheableResponse: { statuses: [0, 200] },
-            },
-          },
         ],
       },
     }),

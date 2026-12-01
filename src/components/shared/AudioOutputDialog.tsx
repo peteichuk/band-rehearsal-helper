@@ -26,7 +26,7 @@ interface AudioOutputDialogProps {
 }
 
 /**
- * Lets the user send this app's audio (currently just the local metronome
+ * Lets the user send this app's audio (currently just the metronome
  * engine) to a specific output device — e.g. a USB audio interface or a
  * Bluetooth speaker — instead of the system default. Chromium-only
  * (desktop or Android) — see src/lib/audioOutputDevice.ts.

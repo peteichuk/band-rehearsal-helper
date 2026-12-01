@@ -34,7 +34,7 @@ import { PlayPauseButton } from '@/components/metronome/PlayPauseButton';
 import { BeatCounter } from '@/components/metronome/BeatCounter';
 import { BeatFlashOverlay } from '@/components/metronome/BeatFlashOverlay';
 
-interface LocalMetronomePanelProps {
+interface MetronomePanelProps {
   bpm: number;
   /** Seeded from the song's `TimeSignature` sheet column — overridden by that song's saved preset, if any. */
   timeSignatureId: string;
@@ -46,13 +46,13 @@ interface LocalMetronomePanelProps {
   onPlayingChange?: (isPlaying: boolean) => void;
 }
 
-export function LocalMetronomePanel({
+export function MetronomePanel({
   bpm: initialBpm,
   timeSignatureId: initialTimeSignatureId,
   sheetHasBpm,
   songName,
   onPlayingChange,
-}: LocalMetronomePanelProps) {
+}: MetronomePanelProps) {
   const { t } = useTranslation();
   // Picks up an external write to this song's preset — a Settings →
   // Backup reset/Import, editing the same song's preset from Settings'

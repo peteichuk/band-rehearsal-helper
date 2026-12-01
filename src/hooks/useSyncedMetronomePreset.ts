@@ -76,7 +76,7 @@ export function useSyncedMetronomePreset({
     setSynced(prev => ({ ...prev, ...patch }));
   };
 
-  /** Writes the current local edits to the song's saved preset. `extra` lets a caller fold in a field this hook doesn't itself track (e.g. LocalMetronomePanel's soundId) into the same write. The only place `synced` ever reaches the store. */
+  /** Writes the current local edits to the song's saved preset. `extra` lets a caller fold in a field this hook doesn't itself track (e.g. MetronomePanel's soundId) into the same write. The only place `synced` ever reaches the store. */
   const save = (extra?: Partial<MetronomePreset>) => {
     if (songName) setMetronomePreset(songName, { ...synced, ...extra });
   };
@@ -92,7 +92,7 @@ export function useSyncedMetronomePreset({
   };
 
   // Exposed too — callers that manage a field outside SyncedPresetFields
-  // (LocalMetronomePanel's soundId, see the MetronomePreset interface
+  // (MetronomePanel's soundId, see the MetronomePreset interface
   // comment) still need the raw preset to read it from and to know when it
   // changed, without subscribing to the store a second time themselves.
   return { synced, updateSynced, preset, save, isDirty, reset };

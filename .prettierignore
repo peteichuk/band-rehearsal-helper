@@ -15,6 +15,10 @@
 /dist
 /docs
 
+# hand-maintained static pages (copied as-is into docs/); the Google
+# site-verification file must stay byte-exact
+public/*.html
+
 # misc
 .DS_Store
 *.pem

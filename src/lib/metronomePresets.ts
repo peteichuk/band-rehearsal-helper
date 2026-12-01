@@ -10,13 +10,13 @@ import { deepMerge } from '@/lib/deepMerge';
  * Adding a new field here that should behave like `bpm`/`timeSignatureId`/
  * `accentPatternId`/`customAccentPatterns` (saved per song, falls back to
  * some per-song default when unset, and should live-update an already-open
- * LocalMetronomePanel when changed from outside it — e.g. a settings
+ * MetronomePanel when changed from outside it — e.g. a settings
  * Import) only needs one more line in `resolveSyncedPresetFields` below —
  * that's the single place both the "did this change externally" check and
- * the "apply it" step in LocalMetronomePanel read from, so nothing can
+ * the "apply it" step in MetronomePanel read from, so nothing can
  * silently fall out of sync again. `soundId` is the one exception: it
  * doesn't have a per-song sheet default to fall back to, so it keeps its
- * own separate global-rolling-default handling in LocalMetronomePanel
+ * own separate global-rolling-default handling in MetronomePanel
  * instead of going through `resolveSyncedPresetFields`.
  */
 export interface MetronomePreset {
@@ -34,7 +34,7 @@ export interface MetronomePreset {
 
 /**
  * The subset of `MetronomePreset` that's kept in sync with an already-open
- * LocalMetronomePanel (everything except `soundId` — see the interface
+ * MetronomePanel (everything except `soundId` — see the interface
  * comment above). `bpm`/`timeSignatureId` are always resolved to a concrete
  * value (the song's own sheet default when the preset doesn't override
  * them); `customAccentPatterns` always resolved to `{}` rather than
@@ -49,7 +49,7 @@ export interface SyncedPresetFields {
 }
 
 /**
- * Resolves the synced fields a LocalMetronomePanel should actually show,
+ * Resolves the synced fields a MetronomePanel should actually show,
  * given the song's saved preset (if any) and the per-song defaults that
  * apply when the preset doesn't override a given field. The one place that
  * enumerates "which fields sync this way" — see the `MetronomePreset`

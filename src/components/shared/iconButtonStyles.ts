@@ -1,7 +1,7 @@
 /**
  * The one look for ad-hoc icon buttons outside ui/button.tsx (print, zoom,
- * filter/controls toggles, "⋮" menu triggers) — see .claude/CLAUDE.md →
- * "Нейтральні icon-кнопки". Import these instead of retyping the classes,
+ * filter/controls toggles, "⋮" menu triggers) — see ARCHITECTURE.md →
+ * "Neutral icon buttons". Import these instead of retyping the classes,
  * so the convention can't drift again (it had: 8 call sites used a
  * near-invisible `hover:bg-muted`, one used a gray fill).
  *

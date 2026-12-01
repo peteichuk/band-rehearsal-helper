@@ -97,7 +97,7 @@ function playClave(audioCtx: AudioContext, time: number, strength: ClickStrength
   oscillator.stop(time + duration);
 }
 
-/** Plain sine "tick" — the same oscillator frequencies (1000 Hz normal, 2000 Hz accent) and linear fade-in/out envelope as guitarapp.com's own metronome click. */
+/** Plain sine "tick": 1000 Hz normal, 2000 Hz accent, with a short linear fade-in/out envelope. */
 function playTick(audioCtx: AudioContext, time: number, strength: ClickStrength) {
   const attack = 0.001;
   const noteLength = 0.04;

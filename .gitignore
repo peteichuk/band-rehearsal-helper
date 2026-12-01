@@ -37,7 +37,7 @@ yarn-error.log*
 # vercel
 .vercel
 
-# AI asistants
+# AI assistants (personal settings; shared agent docs are AGENTS.md / ARCHITECTURE.md)
 .claude
 
 # typescript

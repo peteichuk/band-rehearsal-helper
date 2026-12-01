@@ -46,7 +46,7 @@ To ensure the application works correctly, your Google Sheet should include the 
 | **PinedByDefault**  | `boolean` | Mark as TRUE to pin the song to the top of the list by default for everyone. Anyone can still locally override this (pin/unpin for themselves) without changing the sheet.                                                                                                             |
 | **Language**        | `string`  | The language of the lyrics.                                                                                                                                                                                                                                                            |
 | **Tonality**        | `string`  | The original key of the song.                                                                                                                                                                                                                                                          |
-| **BPM**             | `number`  | Temp BPM.                                                                                                                                                                                                                                                                              |
+| **BPM**             | `number`  | Tempo in beats per minute.                                                                                                                                                                                                                                                             |
 | **TimeSignature**   | `string`  | Time signature as a musician would write it: `2/4`, `3/4`, `4/4`, `5/4`, `5/8`, `6/8`, `6/8 ♩.`, `7/8`, `8/8`, `9/8`, `9/8 ♩.`, `10/8`, `11/8`, `12/8`, `12/8 ♩.`, or `13/8`. Preselects the metronome's time signature for the song; defaults to `4/4` if left blank or unrecognized. |
 | **Text**            | `string`  | Lyrics with chords (use spaces between chords for proper parsing). **Required.**                                                                                                                                                                                                       |
 | **Holychords**      | `url`     | Link to the song on Holychords.                                                                                                                                                                                                                                                        |
@@ -130,13 +130,24 @@ Contributions are welcome! If you have ideas for new features or improvements:
 
 ## Available Scripts
 
-| Script                 | Description                                                                 |
-| :--------------------- | :-------------------------------------------------------------------------- |
-| `npm run dev`          | Starts the Vite development server with hot reload.                         |
-| `npm run build`        | Type-checks the project and builds the production bundle into `docs/`.      |
-| `npm run preview`      | Serves the production build from `docs/` locally, for a final sanity check. |
-| `npm run format`       | Formats the codebase with Prettier.                                         |
-| `npm run format:check` | Checks formatting without writing changes.                                  |
+| Script                                         | Description                                                                                                          |
+| :--------------------------------------------- | :------------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`                                  | Starts the Vite development server with hot reload.                                                                  |
+| `npm run build`                                | Type-checks the project and builds the production bundle into `docs/`.                                               |
+| `npm run preview`                              | Serves the production build from `docs/` locally, for a final sanity check.                                          |
+| `npm run format`                               | Formats the codebase with Prettier.                                                                                  |
+| `npm run format:check`                         | Checks formatting without writing changes.                                                                           |
+| `npm run check:locales`                        | Checks that all `src/locales/*.json` files have the same keys in the same order.                                     |
+| `npm run generate:chords`                      | Regenerates the experimental chord-diagram databases (`src/lib/chords/*Chords.json`).                                |
+| `npm run release`                              | Cuts a release: bumps the version from the commit types, rebuilds `docs/`, updates `CHANGELOG.md`, commits and tags. |
+| `npm run release:patch` / `:minor` / `:major`  | Same, forcing that bump.                                                                                             |
+| `npm run release:alpha` / `release:prerelease` | Same, as a prerelease (`x.y.z-alpha.N` / `x.y.z-N`).                                                                 |
+
+## 🏷 Releases & Changelog
+
+Releases are cut with [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) (config: `.versionrc.cjs`), which builds `CHANGELOG.md` from [Conventional Commits](https://www.conventionalcommits.org/) — `type(scope): subject`, e.g. `feat(Metronome): add tap tempo`. Known types (`feat`, `fix`, `hotfix`, `perf`, `refactor`, `docs`, `style`, `test`, `build`, `ci`) get their own sections; anything else still shows up under **Other**.
+
+`npm run release` (or `release:patch` / `:minor` / `:major` / `:alpha` / `:prerelease`) bumps the version, rebuilds `docs/`, writes the changelog and makes the release commit + `vX.Y.Z` tag locally. Push with `git push --follow-tags origin main`. Add `-- --dry-run` to preview without changing anything.
 
 ## 📄 License
 

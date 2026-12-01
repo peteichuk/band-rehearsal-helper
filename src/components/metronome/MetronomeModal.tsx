@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { cn } from 'cn';
 import { Dialog, DialogContent, DialogTitle, dialogOverlayClassName } from '@/components/ui/dialog';
-import { LocalMetronomePanel } from '@/components/metronome/LocalMetronomePanel';
+import { MetronomePanel } from '@/components/metronome/MetronomePanel';
 import { useAppPreferences } from '@/lib/appPreferences';
 import { getTimeSignatureIdFromLabel } from '@/components/metronome/timeSignatures';
 
@@ -82,7 +82,7 @@ export function MetronomeModal({
         <DialogTitle className="pl-10 text-center">{t('Metronome')}</DialogTitle>
 
         <div className="flex flex-col gap-4 min-h-0 overflow-y-auto">
-          <LocalMetronomePanel
+          <MetronomePanel
             key={panelKey}
             bpm={resolvedBpm}
             timeSignatureId={initialTimeSignatureId}
