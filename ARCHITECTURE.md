@@ -223,6 +223,30 @@ outside the React app, copied as-is into `docs/` by the build. `faq.html`
 holds the detail that's too long for README (README keeps one line per
 feature + a link). Edit them in `public/` only.
 
+**Localized landing/FAQ** — `landing.<lang>.html` and `faq.<lang>.html` in 7
+languages are generated from the English pages by `scripts/static-i18n/`
+(Node, no dependencies) and committed. **Never edit them by hand.**
+`privacy.html` and `terms.html` are English only.
+
+- `config.json` — pages, languages, sitemap entries, and `untranslated`: text
+  that is allowed to stay the same as in English (names, the demo song).
+- `locales/<lang>.json` — `common` / `landing` / `faq` sections mapping an
+  English fragment (text or markup; line wrapping doesn't matter) to its
+  translation. Same keys in the same order as `uk.json`. Terms follow
+  `src/locales/<lang>.json`.
+- The generator also writes the language switcher (`switcher.mjs`), hreflang,
+  `og:locale`, canonical/`og:url` — into the English pages too — and
+  `sitemap.xml`. Don't edit those parts by hand either.
+
+**After editing an English page:** update the changed or new fragments in every
+`locales/*.json`, then `npm run generate:static-i18n` and
+`npm run check:static-i18n`. The check reports fragments that no longer match,
+English text left untranslated, structure differences and stale output.
+
+**New language:** add it to `config.json` → `languages`, run
+`node scripts/static-i18n/index.mjs add-lang <code>`, fill the file, generate,
+check.
+
 ## Misc
 
 - `src/hooks/` — one hook per concern; check for an existing one before

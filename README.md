@@ -13,6 +13,8 @@ Google Sheets example: [https://docs.google.com/spreadsheets/d/1v3vPgo1TT92YsecQ
 ## 🚀 Features
 
 > For details on how any of this works, see the **[FAQ](https://peteichuk.github.io/band-rehearsal-helper/faq.html)**.
+>
+> The landing page and FAQ are available in 8 languages: English, Українська, Polski, Español, Português, 日本語, हिन्दी and বাংলা.
 
 - **Serverless:** Static Vite app on GitHub Pages — no backend.
 - **Google Sheets as DB:** Manage songs in a spreadsheet; changes show up instantly.

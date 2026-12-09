@@ -1,6 +1,6 @@
 # Backing tracks
 
-> Maintainer notes with the research details: `.claude/notes/backing-tracks.md`
+> Maintainer notes with the research details: `notes/backing-tracks.md`
 > (private, not in the repo).
 
 **Status:** planned, not started.

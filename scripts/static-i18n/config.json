@@ -1,0 +1,98 @@
+{
+  "baseUrl": "https://peteichuk.github.io/band-rehearsal-helper/",
+  "referenceLocale": "uk",
+  "languages": {
+    "en": {
+      "name": "English",
+      "short": "EN",
+      "ogLocale": "en_US"
+    },
+    "uk": {
+      "name": "Українська",
+      "short": "UA",
+      "ogLocale": "uk_UA"
+    },
+    "pl": {
+      "name": "Polski",
+      "short": "PL",
+      "ogLocale": "pl_PL"
+    },
+    "es": {
+      "name": "Español",
+      "short": "ES",
+      "ogLocale": "es_ES"
+    },
+    "pt": {
+      "name": "Português",
+      "short": "PT",
+      "ogLocale": "pt_BR"
+    },
+    "ja": {
+      "name": "日本語",
+      "short": "JA",
+      "ogLocale": "ja_JP"
+    },
+    "hi": {
+      "name": "हिन्दी",
+      "short": "HI",
+      "ogLocale": "hi_IN"
+    },
+    "bn": {
+      "name": "বাংলা",
+      "short": "BN",
+      "ogLocale": "bn_BD"
+    }
+  },
+  "pages": {
+    "landing": {
+      "priority": "0.9",
+      "changefreq": "monthly"
+    },
+    "faq": {
+      "priority": "0.8",
+      "changefreq": "monthly"
+    }
+  },
+  "sitemap": {
+    "before": [
+      {
+        "path": "",
+        "changefreq": "monthly",
+        "priority": "1.0"
+      }
+    ],
+    "after": [
+      {
+        "path": "privacy.html",
+        "changefreq": "yearly",
+        "priority": "0.3"
+      },
+      {
+        "path": "terms.html",
+        "changefreq": "yearly",
+        "priority": "0.3"
+      }
+    ]
+  },
+  "untranslated": [
+    "Band Rehearsal Helper",
+    "FAQ",
+    "README",
+    "GitHub",
+    "GitHub ↗",
+    "© 2026 Michael Peteichuk — Band Rehearsal Helper",
+    "&copy; 2026 Michael Peteichuk — Band Rehearsal Helper",
+    "Happy Birthday",
+    "Intro:",
+    "Verse 1:",
+    "Happy",
+    "birthday",
+    "birthday,",
+    "to",
+    "you",
+    "dear",
+    "[NAME]",
+    "Normal",
+    "roadmap"
+  ]
+}

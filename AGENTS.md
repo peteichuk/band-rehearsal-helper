@@ -6,7 +6,7 @@ Guidance for AI coding agents (Claude Code, Codex, Cursor, etc.) working in this
 
 Band Rehearsal Helper — a React + TypeScript + Vite static web app for musical bands. No backend: a public Google Sheet is the database, read via the Sheets API (`src/lib/sheets`, `src/lib/google`). See `README.md` for the full feature list and Google Sheet column schema.
 
-Codebase map (what lives where, UI/i18n conventions, how the pieces connect): @ARCHITECTURE.md. Planned features: `design-notes/` (public overview; research details stay in the private, gitignored `.claude/notes/`).
+Codebase map (what lives where, UI/i18n conventions, how the pieces connect): @ARCHITECTURE.md. Planned features: `design-notes/` (public overview; research details stay in the private, gitignored `notes/`).
 
 ## Setup & commands
 
@@ -16,6 +16,7 @@ Codebase map (what lives where, UI/i18n conventions, how the pieces connect): @A
 - `npm run build` — type-checks (`tsc -b`) then bundles with Vite, output to `docs/`.
 - `npm run preview` — serve the production build from `docs/` locally.
 - `npm run format` / `npm run format:check` — Prettier.
+- `npm run generate:static-i18n` / `npm run check:static-i18n` — localized landing/FAQ pages; run both after editing `public/landing.html` or `public/faq.html` (`ARCHITECTURE.md` → Static pages).
 - There is no test suite yet (`npm test` is a placeholder) and no lint script configured.
 
 ## Critical: `docs/` is the deployed site, and it's committed

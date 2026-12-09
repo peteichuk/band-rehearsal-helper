@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>अक्सर पूछे जाने वाले प्रश्न — Band Rehearsal Helper</title>
+    <meta
+      name="description"
+      content="Band Rehearsal Helper से जुड़े आम सवालों के जवाब: Google Sheets सेटअप, मेट्रोनोम, सेटलिस्ट, लोकल डेटा और भी बहुत कुछ।"
+    />
+    <!-- Link previews (Telegram, Viber, WhatsApp, Slack, social). -->
+    <link rel="canonical" href="https://peteichuk.github.io/band-rehearsal-helper/faq.hi.html" />
+    <link rel="alternate" hreflang="en" href="https://peteichuk.github.io/band-rehearsal-helper/faq.html" />
+    <link rel="alternate" hreflang="uk" href="https://peteichuk.github.io/band-rehearsal-helper/faq.uk.html" />
+    <link rel="alternate" hreflang="pl" href="https://peteichuk.github.io/band-rehearsal-helper/faq.pl.html" />
+    <link rel="alternate" hreflang="es" href="https://peteichuk.github.io/band-rehearsal-helper/faq.es.html" />
+    <link rel="alternate" hreflang="pt" href="https://peteichuk.github.io/band-rehearsal-helper/faq.pt.html" />
+    <link rel="alternate" hreflang="ja" href="https://peteichuk.github.io/band-rehearsal-helper/faq.ja.html" />
+    <link rel="alternate" hreflang="hi" href="https://peteichuk.github.io/band-rehearsal-helper/faq.hi.html" />
+    <link rel="alternate" hreflang="bn" href="https://peteichuk.github.io/band-rehearsal-helper/faq.bn.html" />
+    <link rel="alternate" hreflang="x-default" href="https://peteichuk.github.io/band-rehearsal-helper/faq.html" />
+    <meta property="og:locale" content="hi_IN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="uk_UA" />
+    <meta property="og:locale:alternate" content="pl_PL" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:locale:alternate" content="pt_BR" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:locale:alternate" content="bn_BD" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Band Rehearsal Helper" />
+    <meta property="og:url" content="https://peteichuk.github.io/band-rehearsal-helper/faq.hi.html" />
+    <meta property="og:title" content="अक्सर पूछे जाने वाले प्रश्न — Band Rehearsal Helper" />
+    <meta property="og:description" content="Band Rehearsal Helper से जुड़े आम सवालों के जवाब: Google Sheets सेटअप, मेट्रोनोम, सेटलिस्ट, लोकल डेटा और भी बहुत कुछ।" />
+    <meta property="og:image" content="https://peteichuk.github.io/band-rehearsal-helper/images/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="अक्सर पूछे जाने वाले प्रश्न — Band Rehearsal Helper" />
+    <meta name="twitter:description" content="Band Rehearsal Helper से जुड़े आम सवालों के जवाब: Google Sheets सेटअप, मेट्रोनोम, सेटलिस्ट, लोकल डेटा और भी बहुत कुछ।" />
+    <meta name="twitter:image" content="https://peteichuk.github.io/band-rehearsal-helper/images/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Band Rehearsal Helper — आपके बैंड के लिए कॉर्ड वाले बोल, सेटलिस्ट और मेट्रोनोम" />
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+    <meta name="theme-color" content="#2563eb" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --accent: #2563eb;
+        --accent-dark: #1e40af;
+        --btn-primary-bg: #2563eb;
+        --btn-primary-bg-hover: #1e40af;
+        --bg: #ffffff;
+        --bg-alt: #f5f7fb;
+        --text: #1f2430;
+        --text-muted: #5b6472;
+        --border: #e5e9f0;
+        --card-bg: #ffffff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --accent: #60a5fa;
+          --accent-dark: #93c5fd;
+          --btn-primary-bg: #3b6fd6;
+          --btn-primary-bg-hover: #2f5bc0;
+          --bg: #0f1420;
+          --bg-alt: #141a2a;
+          --text: #e5e7eb;
+          --text-muted: #9aa4b2;
+          --border: #262e40;
+          --card-bg: #171f30;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          'Roboto',
+          system-ui,
+          -apple-system,
+          sans-serif;
+        line-height: 1.6;
+        color: var(--text);
+        background: var(--bg);
+      }
+      a {
+        color: var(--accent);
+      }
+      .wrap {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 0 1.25rem;
+      }
+
+      /* Nav (same as landing.html) */
+      header.nav {
+        border-bottom: 1px solid var(--border);
+        position: relative;
+      }
+      header.nav .wrap {
+        max-width: 1080px;
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+      }
+      @media (min-width: 860px) {
+        header.nav .wrap {
+          padding-left: 2rem;
+          padding-right: 2rem;
+        }
+      }
+      .nav-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.9rem 0;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-weight: 700;
+        font-size: 1.05rem;
+        text-decoration: none;
+        color: var(--text);
+      }
+      .brand svg {
+        width: 28px;
+        height: 28px;
+        flex: none;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+      }
+      .nav-links a:not(.btn) {
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 0.92rem;
+      }
+      .nav-links a:not(.btn):hover,
+      .nav-links a.active {
+        color: var(--text);
+      }
+      .nav-github {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-muted);
+      }
+      .nav-github svg {
+        width: 20px;
+        height: 20px;
+      }
+      .nav-github:hover {
+        color: var(--text);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.6rem 1.1rem;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.92rem;
+        text-decoration: none;
+        border: 1px solid transparent;
+      }
+      .btn svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+      }
+      .btn-primary {
+        background: var(--btn-primary-bg);
+        color: #ffffff;
+      }
+      .btn-primary:hover {
+        background: var(--btn-primary-bg-hover);
+      }
+
+      @media (max-width: 680px) {
+        .nav-links a:not(.btn) {
+          display: none;
+        }
+      }
+
+      /* Page header */
+      .page-head {
+        padding: 3rem 0 1rem;
+        text-align: center;
+      }
+      .eyebrow {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent);
+        background: color-mix(in srgb, var(--accent) 12%, transparent);
+        padding: 0.3rem 0.65rem;
+        border-radius: 999px;
+        margin-bottom: 1rem;
+      }
+      .page-head h1 {
+        font-size: clamp(1.9rem, 4vw, 2.4rem);
+        margin: 0 0 0.6rem;
+        font-weight: 900;
+      }
+      .page-head p {
+        color: var(--text-muted);
+        margin: 0 auto;
+        max-width: 48ch;
+      }
+
+      /* FAQ groups */
+      main.wrap {
+        padding-bottom: 3.5rem;
+      }
+      .faq-group {
+        margin-top: 2.5rem;
+      }
+      .faq-group h2 {
+        font-size: 1.1rem;
+        margin: 0 0 0.9rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--border);
+      }
+      details.faq-item {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--card-bg);
+        margin-bottom: 0.6rem;
+        overflow: hidden;
+      }
+      details.faq-item summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 0.85rem 1rem;
+        font-weight: 600;
+        font-size: 0.96rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+      details.faq-item summary::-webkit-details-marker {
+        display: none;
+      }
+      details.faq-item summary .chev {
+        flex: none;
+        width: 18px;
+        height: 18px;
+        color: var(--text-muted);
+        transition: transform 0.2s ease;
+      }
+      details.faq-item[open] summary .chev {
+        transform: rotate(180deg);
+      }
+      details.faq-item .faq-answer {
+        padding: 0 1rem 1rem;
+        color: var(--text-muted);
+        font-size: 0.92rem;
+      }
+      details.faq-item .faq-answer p {
+        margin: 0 0 0.6rem;
+      }
+      details.faq-item .faq-answer p:last-child {
+        margin-bottom: 0;
+      }
+      details.faq-item .faq-answer code {
+        background: var(--bg-alt);
+        padding: 0.1rem 0.35rem;
+        border-radius: 5px;
+        font-size: 0.88em;
+      }
+
+      .faq-cta {
+        margin-top: 3rem;
+        background: var(--bg-alt);
+        border-radius: 16px;
+        padding: 2rem;
+        text-align: center;
+      }
+      .faq-cta p {
+        color: var(--text-muted);
+        margin: 0 0 1.1rem;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 2rem 0;
+      }
+      .foot-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+      .foot-links {
+        display: flex;
+        gap: 1.25rem;
+      }
+      .foot-links a {
+        color: var(--text-muted);
+        text-decoration: none;
+      }
+      .foot-links a:hover {
+        color: var(--accent);
+      }
+
+      /* Language switcher (identical in every localized copy) */
+      .lang-switch {
+        position: relative;
+        margin-left: auto;
+        margin-right: 1.25rem;
+      }
+      .lang-switch summary {
+        list-style: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.35rem 0.5rem;
+        border-radius: 8px;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        font-weight: 500;
+        cursor: pointer;
+        user-select: none;
+      }
+      .lang-switch summary::-webkit-details-marker {
+        display: none;
+      }
+      .lang-switch summary:hover,
+      .lang-switch[open] summary {
+        color: var(--text);
+      }
+      .lang-switch summary svg {
+        width: 18px;
+        height: 18px;
+      }
+      .lang-switch ul {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 0.4rem);
+        z-index: 60;
+        list-style: none;
+        margin: 0;
+        padding: 0.35rem;
+        min-width: 10rem;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.35);
+      }
+      .lang-switch li a {
+        display: block;
+        padding: 0.45rem 0.7rem;
+        border-radius: 6px;
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+      .lang-switch li a:hover {
+        background: var(--bg-alt);
+      }
+      .lang-switch li a[aria-current] {
+        color: var(--accent);
+        font-weight: 700;
+      }
+      @media (max-width: 860px) {
+        .lang-switch {
+          margin-right: 0.75rem;
+        }
+      }
+
+      /* Language switcher (identical in every localized copy) */
+      .lang-switch {
+        position: relative;
+        margin-left: auto;
+        margin-right: 1.25rem;
+      }
+      .lang-switch summary {
+        list-style: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.35rem 0.5rem;
+        border-radius: 8px;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        font-weight: 500;
+        cursor: pointer;
+        user-select: none;
+      }
+      .lang-switch summary::-webkit-details-marker {
+        display: none;
+      }
+      .lang-switch summary:hover,
+      .lang-switch[open] summary {
+        color: var(--text);
+      }
+      .lang-switch summary svg {
+        width: 18px;
+        height: 18px;
+      }
+      .lang-switch ul {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 0.4rem);
+        z-index: 60;
+        list-style: none;
+        margin: 0;
+        padding: 0.35rem;
+        min-width: 10rem;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.35);
+      }
+      .lang-switch li a {
+        display: block;
+        padding: 0.45rem 0.7rem;
+        border-radius: 6px;
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+      .lang-switch li a:hover {
+        background: var(--bg-alt);
+      }
+      .lang-switch li a[aria-current] {
+        color: var(--accent);
+        font-weight: 700;
+      }
+      @media (max-width: 860px) {
+        .lang-switch {
+          margin-right: 0.75rem;
+        }
+      }
+      @media (max-width: 400px) {
+        .lang-switch summary span {
+          display: none;
+        }
+      }
+
+      /* Language switcher (identical in every localized copy) */
+      .lang-switch {
+        position: relative;
+        margin-left: auto;
+        margin-right: 1.25rem;
+      }
+      .lang-switch summary {
+        list-style: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.35rem 0.5rem;
+        border-radius: 8px;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        font-weight: 500;
+        cursor: pointer;
+        user-select: none;
+      }
+      .lang-switch summary::-webkit-details-marker {
+        display: none;
+      }
+      .lang-switch summary:hover,
+      .lang-switch[open] summary {
+        color: var(--text);
+      }
+      .lang-switch summary svg {
+        width: 18px;
+        height: 18px;
+      }
+      .lang-switch ul {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 0.4rem);
+        z-index: 60;
+        list-style: none;
+        margin: 0;
+        padding: 0.35rem;
+        min-width: 10rem;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.35);
+      }
+      .lang-switch li a {
+        display: block;
+        padding: 0.45rem 0.7rem;
+        border-radius: 6px;
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+      .lang-switch li a:hover {
+        background: var(--bg-alt);
+      }
+      .lang-switch li a[aria-current] {
+        color: var(--accent);
+        font-weight: 700;
+      }
+      @media (max-width: 860px) {
+        .lang-switch {
+          margin-right: 0.75rem;
+        }
+      }
+      @media (max-width: 540px) {
+        .lang-switch {
+          margin-right: 0.25rem;
+        }
+        .lang-switch summary {
+          padding: 0.35rem;
+        }
+        .lang-switch summary span {
+          display: none;
+        }
+      }
+
+      /* Language switcher (identical in every localized copy) */
+      .lang-switch {
+        position: relative;
+        margin-left: auto;
+        margin-right: 1.25rem;
+      }
+      .lang-switch summary {
+        list-style: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.35rem 0.5rem;
+        border-radius: 8px;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        font-weight: 500;
+        cursor: pointer;
+        user-select: none;
+      }
+      .lang-switch summary::-webkit-details-marker {
+        display: none;
+      }
+      .lang-switch summary:hover,
+      .lang-switch[open] summary {
+        color: var(--text);
+      }
+      .lang-switch summary svg {
+        width: 18px;
+        height: 18px;
+      }
+      .lang-switch ul {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 0.4rem);
+        z-index: 60;
+        list-style: none;
+        margin: 0;
+        padding: 0.35rem;
+        min-width: 10rem;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.35);
+      }
+      .lang-switch li a {
+        display: block;
+        padding: 0.45rem 0.7rem;
+        border-radius: 6px;
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+      .lang-switch li a:hover {
+        background: var(--bg-alt);
+      }
+      .lang-switch li a[aria-current] {
+        color: var(--accent);
+        font-weight: 700;
+      }
+      @media (max-width: 860px) {
+        .lang-switch {
+          margin-right: 0.75rem;
+        }
+      }
+      @media (max-width: 540px) {
+        .lang-switch {
+          margin-right: 0.25rem;
+        }
+        .lang-switch summary {
+          padding: 0.35rem;
+        }
+        .lang-switch summary span {
+          display: none;
+        }
+        /* Room for the globe next to the brand and the header button. */
+        .brand {
+          font-size: 1rem;
+          gap: 0.5rem;
+        }
+        .nav-row .btn {
+          padding-left: 0.85rem;
+          padding-right: 0.85rem;
+          white-space: nowrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-row">
+        <a class="brand" href="landing.hi.html">
+          <svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="512" height="512" rx="112" fill="#2563eb" />
+            <path d="M256 88C336 88 396 94 420 114C442 132 440 170 426 208C400 278 340 372 290 422C271 441 241 441 222 422C172 372 112 278 86 208C72 170 70 132 92 114C116 94 176 88 256 88ZM251.2 165Q251.2 155 261.3 155H269.7C279.8 183.5 310 203.7 325.1 227.2C341.9 254.1 335.2 281 320.1 297.8C325.1 272.6 313.4 252.4 288.2 239C283.1 236.4 278.9 234.8 276.4 233.9V284.2A43.7 31.1 -24 1 1 251.2 267.9Z" fill="#fff" fill-rule="evenodd" />
+          </svg>
+          Band Rehearsal Helper
+        </a>
+        <details class="lang-switch">
+          <summary aria-label="भाषा" title="भाषा"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" /></svg><span>HI</span></summary>
+          <ul>
+            <li><a href="faq.html" hreflang="en" lang="en">English</a></li>
+            <li><a href="faq.uk.html" hreflang="uk" lang="uk">Українська</a></li>
+            <li><a href="faq.pl.html" hreflang="pl" lang="pl">Polski</a></li>
+            <li><a href="faq.es.html" hreflang="es" lang="es">Español</a></li>
+            <li><a href="faq.pt.html" hreflang="pt" lang="pt">Português</a></li>
+            <li><a href="faq.ja.html" hreflang="ja" lang="ja">日本語</a></li>
+            <li><a href="faq.hi.html" hreflang="hi" lang="hi" aria-current="page">हिन्दी</a></li>
+            <li><a href="faq.bn.html" hreflang="bn" lang="bn">বাংলা</a></li>
+          </ul>
+        </details>
+        <nav class="nav-links">
+          <a href="landing.hi.html#features">विशेषताएँ</a>
+          <a href="landing.hi.html#how-it-works">कैसे काम करता है</a>
+          <a href="faq.hi.html" class="active">FAQ</a>
+          <a
+            class="nav-github"
+            href="https://github.com/peteichuk/band-rehearsal-helper"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            title="GitHub"
+          >
+            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" /></svg>
+          </a>
+          <a class="btn btn-primary" href="https://peteichuk.github.io/band-rehearsal-helper/">खोलें</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="wrap page-head">
+      <span class="eyebrow">FAQ</span>
+      <h1>अक्सर पूछे जाने वाले प्रश्न</h1>
+      <p>Google शीट, मेट्रोनोम, प्ले मोड, सेटलिस्ट और आपका लोकल डेटा असल में कैसे काम करते हैं।</p>
+    </div>
+
+    <main class="wrap">
+      <div class="faq-group">
+        <h2>शुरुआत</h2>
+
+        <details class="faq-item">
+          <summary>
+            Band Rehearsal Helper क्या है?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              बैंड के लिए एक मुफ़्त, ओपन-सोर्स वेब ऐप: कॉर्ड वाले बोल, अपनी सेटलिस्ट और इन-बिल्ट मेट्रोनोम। कोई बैकएंड नहीं है — यह एक स्टैटिक ऐप है जो आपके गाने सीधे आपकी Google शीट से पढ़ता है।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            क्या कुछ इंस्टॉल करना होगा, या इसके पैसे लगते हैं?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              यह मुफ़्त और ओपन-सोर्स है, और गाने देखने के लिए साइन-अप ज़रूरी नहीं। यह किसी भी ब्राउज़र में चलता है, और iOS या Android पर आप इसे "होम स्क्रीन पर जोड़ें" करके सामान्य ऐप की तरह इस्तेमाल कर सकते हैं।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            क्या यह ऑफ़लाइन चलता है?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              हाँ — गानों की सूची एक बार लोड होने के बाद ऐप बिना सिग्नल के भी चलता रहता है। कनेक्शन सिर्फ़ आपकी Google शीट से नया डेटा लाने के लिए चाहिए।
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-group">
+        <h2>गाने और Google शीट</h2>
+
+        <details class="faq-item">
+          <summary>
+            गाने ऐप में कैसे आते हैं?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              ऐप सीधे आपके ब्राउज़र से एक सार्वजनिक Google शीट पढ़ता है — न API की, न बैकएंड। शीट में पंक्तियाँ जोड़ें या बदलें, वे तुरंत ऐप में दिखेंगी। कॉलम का सटीक ढाँचा <a href="https://github.com/peteichuk/band-rehearsal-helper#-data-structure-google-sheets">README</a> (अंग्रेज़ी में) में देखें।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            पिन किए गाने और पसंदीदा में क्या अंतर है?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              <strong>पिन</strong> किए गए गाने (शीट में <code>PinedByDefault</code>) सभी के लिए सूची में सबसे ऊपर रहते हैं। कोई भी अपने डिवाइस पर किसी गाने को पिन या अनपिन कर सकता है — इससे सिर्फ़ उसी का क्रम बदलता है, शीट में कुछ नहीं लिखा जाता। पिन किए गानों का क्रम <code>SortingPriority</code> तय करता है (छोटी संख्या पहले); बाकी गाने वर्णक्रम में रहते हैं।
+            </p>
+            <p>
+              <strong>पसंदीदा</strong> वे गाने हैं जिन पर आपने अपने डिवाइस पर स्टार लगाया है। एक भी स्टार लगते ही गाने के पेज के पिछला/अगला बटन पिन सूची के बजाय आपके पसंदीदा में घूमते हैं।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            स्मार्ट सर्च कैसे काम करती है?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              यह गाने के नाम, बोल, लेबल, <code>GroupBy</code>, भाषा और सेटलिस्ट में एक साथ खोजती है, टाइपिंग की गलतियाँ सह लेती है, और मिलान को हाइलाइट करके सटीकता के क्रम में दिखाती है।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            कॉर्ड पहचान और ट्रांसपोज़ कैसे काम करते हैं?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              कॉर्ड सीधे बोल के टेक्स्ट से पहचाने जाते हैं — बस शीट के <code>Text</code> कॉलम में कॉर्ड के बीच साफ़ स्पेस रखें। इसके बाद एक टैप में गाने को किसी भी की में बदल सकते हैं।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            YouTube / Chordify / Holychords लिंक क्या हैं?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              अगर शीट में गाने की पंक्ति में <code>YouTube</code>, <code>Chordify</code> या <code>Holychords</code> लिंक है, तो ऐप उस गाने के पेज पर उसका शॉर्टकट दिखाता है।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            एडमिन मोड क्या है और एडिट अनुमति कैसे मिले?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              ऐप से Google द्वारा साइन इन करें। अगर आपके अकाउंट को जुड़ी हुई शीट एडिट करने की अनुमति है, तो "गाना जोड़ें" बटन और हर गाने पर पेंसिल आइकन दिखते हैं, जिनसे शीट खोले बिना गाने बना और बदल सकते हैं। इंटरफ़ेस से गाना हटाना अभी उपलब्ध नहीं है — फ़िलहाल यह सीधे शीट में करें।
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-group">
+        <h2>मेट्रोनोम</h2>
+
+        <details class="faq-item">
+          <summary>
+            इन-बिल्ट मेट्रोनोम कैसे काम करता है?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              यह Web Audio पर चलने वाला लोकल मेट्रोनोम है, जो गाने के <code>BPM</code> और <code>TimeSignature</code> कॉलम से पहले ही सेट रहता है। यह सरल (2/4–5/4), विषम (5/8, 7/8, 8/8, 10/8, 11/8, 13/8) और कंपाउंड (6/8, 9/8, 12/8 और उनके <code>♩.</code> ट्रिपलेट वाले रूप) टाइम सिग्नेचर सपोर्ट करता है — <code>/8</code> वाले मीटर में हर आठवें नोट पर सही अंतराल से क्लिक करता है, उन्हें <code>/4</code> की तरह नहीं गिनता।
+            </p>
+            <p>
+              टाइम सिग्नेचर के लिए उपलब्ध कोई भी एक्सेंट पैटर्न चुनें (बंद, चालू, या 3+3+2+2+2 जैसा मीटर के अनुसार समूह), और कई क्लिक ध्वनियों में से कोई भी।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            टेम्पो, सिग्नेचर, एक्सेंट और ध्वनि के बदलाव असल में कब सेव होते हैं?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              सिर्फ़ <strong>सेव करें</strong> टैप करने पर — तब वे उस गाने का याद रखा गया मेट्रोनोम प्रीसेट बन जाते हैं। बिना सेव किए बदलाव गाना छोड़ते ही हट जाते हैं। <strong>रीसेट</strong> सेव प्रीसेट मिटाकर शीट के मान वापस लाता है।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            क्या मेट्रोनोम की क्लिक के लिए अलग स्पीकर चुन सकते हैं?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              हाँ — मेट्रोनोम के स्पीकर आइकन या सेटिंग्स से क्लिक को सिस्टम डिफ़ॉल्ट के बजाय किसी खास आउटपुट डिवाइस (जैसे USB इंटरफ़ेस या Bluetooth स्पीकर) पर भेज सकते हैं। यह सिर्फ़ Chromium में (Chrome/Edge, डेस्कटॉप या Android) चलता है। चुना डिवाइस जुड़ा न हो तो आवाज़ डिफ़ॉल्ट पर जाती है और ऐप बता देता है; बजते समय डिवाइस जुड़े या हटे तो आउटपुट अपने-आप बदल (या रुक) जाता है।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            क्या मेट्रोनोम स्क्रीन चमका सकता है, और हेडर में झूलती सुई का क्या मतलब है?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              हाँ — वैकल्पिक <strong>विज़ुअल मेट्रोनोम</strong> (मेट्रोनोम में बिजली वाला बटन, या सेटिंग्स → मेट्रोनोम) हर बीट पर स्क्रीन के किनारे चमकाता है, ज़ोरदार बीट पर ज़्यादा। सेटिंग्स में <strong>हल्का</strong>, <strong>सामान्य</strong> या <strong>तेज़</strong> चुनें — तेज़ स्टेज के दूसरे सिरे से भी दिखता है।
+            </p>
+            <p>
+              मेट्रोनोम चलते समय हेडर के आइकन की सुई लय के साथ झूलती है — एक बीट पर दाएँ, अगली पर बाएँ, असली मेट्रोनोम की तरह। <strong>रोकने</strong> के लिए उस बटन को एक बार टैप करें; मेट्रोनोम की विंडो खोलने के लिए दोबारा टैप करें।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            दूसरे गाने पर जाने पर मेट्रोनोम का क्या होता है?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              वह चलता रहता है और नए गाने का टेम्पो, टाइम सिग्नेचर और ध्वनि ले लेता है — बशर्ते गाने का अपना टेम्पो हो (शीट में <code>BPM</code> या सेव प्रीसेट)। अगर न हो तो मेट्रोनोम <strong>रुक जाता है</strong> और सूचना देता है, ताकि बैंड के गलत शुरू करते समय डिफ़ॉल्ट टेम्पो पर क्लिक न करता रहे।
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-group">
+        <h2>प्ले मोड</h2>
+
+        <details class="faq-item">
+          <summary>
+            प्ले मोड क्या है?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              स्टेज के लिए गाने का सादा रूप, जिसके कंट्रोल इतने बड़े हैं कि बजाते हुए भी छू सकें। कोई गाना खोलें और हेडर में मेट्रोनोम के पास हरे मास्क वाले बटन को टैप करें (गाने के बाहर यह निष्क्रिय रहता है)। हेडर, गाने के बटन-मेनू और नोट एडिटिंग छिप जाते हैं; बोल और कॉर्ड पूरी स्क्रीन लेते हैं। कॉर्ड लाइनें हमेशा दिखती हैं, चाहे आप आम तौर पर उन्हें छिपाते हों।
+            </p>
+            <p>
+              नीचे की कंट्रोल बार दिखाने या छिपाने के लिए गाने पर टैप करें — मोड में आते ही यह खुलती है और कुछ सेकंड बाद खुद छिप जाती है। बार का <strong>✕</strong> प्ले मोड से बाहर निकालता है (और चल रहा मेट्रोनोम रोक देता है)।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            प्ले मोड में गाने कैसे बदलें?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              बार के बड़े <strong>पिछला</strong> / <strong>अगला</strong> बटन से — पर उन्हें थोड़ी देर <strong>दबाए रखना</strong> पड़ता है: बटन प्रोग्रेस बार की तरह भरता है और पूरा भरने पर ही काम करता है। पहले छोड़ दें तो कुछ नहीं होता। यह जान-बूझकर है ताकि बीच में गलती से छूने पर पेज न पलटे — इसी वजह से प्ले मोड में गानों के बीच स्वाइप भी बंद है।
+            </p>
+            <p>
+              जिस ओर कोई गाना न हो, वहाँ बटन रहता है पर धूसर दिखता है। सेटलिस्ट से खुले गानों पर नंबर होता है, जैसे <code>№3/12 गाने का नाम</code> (सेटलिस्ट में स्थान और कुल संख्या)।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            बड़ा मेट्रोनोम बटन धूसर क्यों है, और BPM की जगह लाल रेखा क्यों?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              उस गाने का अपना टेम्पो नहीं है — न शीट में <code>BPM</code>, न सेव प्रीसेट — इसलिए चलाने पर वह डिफ़ॉल्ट टेम्पो पर क्लिक करता। गलती से गलत मेट्रोनोम न चले, इसलिए इसे जान-बूझकर बंद रखा गया है। शीट में <code>BPM</code> जोड़ें, या मेट्रोनोम में टेम्पो सेट करके <strong>सेव करें</strong> टैप करें, और बटन खुल जाएगा।
+            </p>
+            <p>
+              अगर मेट्रोनोम पहले से चल रहा है तो बटन सक्रिय रहता है ताकि आप उसे रोक सकें।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            ऑटो-स्क्रॉल कैसे काम करता है?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              बार का तीर वाला बटन बोल को अपने-आप स्क्रॉल करता है; चालू होने पर <strong>−</strong> और <strong>+</strong> से 7 स्तरों में गति बदलें (3 पढ़ने की आरामदेह गति है, 1 धीमे गानों के लिए बहुत धीमी)। कभी भी हाथ से स्क्रॉल करें — यह पल भर रुकता है, फिर वहीं से आगे बढ़ता है जहाँ आपने पेज छोड़ा। यह आपसे लड़ता नहीं और पेज को नीचे अटकाता नहीं।
+            </p>
+            <p>
+              गाना बदलने या प्ले मोड छोड़ने पर यह बंद हो जाता है, इसलिए नया गाना कभी खुद स्क्रॉल होना शुरू नहीं करता।
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-group">
+        <h2>सेटलिस्ट और आपका लोकल डेटा</h2>
+
+        <details class="faq-item">
+          <summary>
+            सेटलिस्ट क्या हैं?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              कैटलॉग के गानों से बनी आपकी अपनी लोकल प्लेलिस्ट, जिन्हें नीचे की टैब बार (लाइब्रेरी/सेटलिस्ट) से खोलते हैं। सेटलिस्ट खोलकर गाने देखें, जोड़ें या हटाएँ; वहाँ से गाना खोलने पर पिछला/अगला पसंदीदा के बजाय सेटलिस्ट के क्रम में चलते हैं और गाने पर उसका क्रमांक दिखता है (<code>№3/12</code>; एक गाने वाली सेटलिस्ट में नंबर नहीं)। नए गाने हमेशा अंत में जुड़ते हैं।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            सेटलिस्ट में गानों का क्रम कैसे बदलें?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              गाने को उसके हैंडल से पकड़कर नई जगह खींचें — बाकी गाने तुरंत हटकर जगह देते हैं, और क्रम छोड़ने पर ही पक्का होता है। आप गाने की पंक्ति में स्थान संख्या लिखकर उसे सीधे वहाँ भी भेज सकते हैं।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            सेटलिस्ट बैंड के साथ कैसे शेयर करें?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              पंक्ति के आइकन से एक सेटलिस्ट शेयर करें, या सेटलिस्ट पेज पर कई चुनकर (एक्सपोर्ट → चेकबॉक्स → एक्सपोर्ट) एक फ़ाइल में रखें — चाहें तो सिर्फ़ उन गानों के लाइन/लेबल नोट्स, टोनैलिटी/कैपो पसंद और मेट्रोनोम प्रीसेट भी जोड़ें।
+            </p>
+            <p>
+              अगर इंपोर्ट की जा रही फ़ाइल की किसी सेटलिस्ट का नाम इस डिवाइस पर पहले से है, तो हर ऐसी सेटलिस्ट के लिए रद्द करें / मर्ज करें / रिप्लेस करें पूछा जाता है ("सभी पर लागू करें" के साथ)। मर्ज मौजूदा डेटा में इंपोर्ट जोड़ता है, और जहाँ टकराव हो वहीं इंपोर्ट का मान जीतता है।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            लाइन और लेबल नोट्स क्या हैं?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              बोल या कॉर्ड की किसी लाइन, या "Chorus"/"Intro" जैसे सेक्शन लेबल पर टैप करके निजी संकेत जोड़ें (जैसे "यहाँ से मेरी एंट्री")। वह तुरंत लाइन या लेबल के नीचे दिखता है — सिर्फ़ इस डिवाइस के आपके ब्राउज़र में सेव होता है, साझा शीट में कभी नहीं।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            क्या मैं अपनी लोकल सेटिंग्स का बैकअप ले या ट्रांसफ़र कर सकता हूँ?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              हाँ, सेटिंग्स से — पसंदीदा, पिन ओवरराइड, टैग, टोनैलिटी/कैपो पसंद, लाइन नोट्स, सेटलिस्ट, डिफ़ॉल्ट दिखावट और मेट्रोनोम प्रीसेट को एक JSON फ़ाइल में एक्सपोर्ट करें और चुनें कि कौन-सी श्रेणियाँ शामिल हों। इंपोर्ट में वही श्रेणियाँ चालू होती हैं जो फ़ाइल में हैं, और वे आपके डेटा को मिटाने के बजाय उसमें मर्ज होती हैं।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            क्या मेरा लोकल डेटा डिवाइसों के बीच अपने-आप सिंक होता है?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              अभी नहीं — पसंदीदा, पिन, सेटलिस्ट, नोट्स और दिखावट हर डिवाइस पर ब्राउज़र के लोकल स्टोरेज में अलग रहते हैं। तब तक सेटिंग्स → बैकअप से एक डिवाइस पर एक्सपोर्ट करके दूसरे पर इंपोर्ट करें। अपने-आप सिंक <a href="https://github.com/peteichuk/band-rehearsal-helper#-roadmap">रोडमैप</a> में है।
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-group">
+        <h2>दिखावट और देखना</h2>
+
+        <details class="faq-item">
+          <summary>
+            क्या मैं देख सकता हूँ कि कोई कॉर्ड कैसे बजाएँ?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              हाँ — गाने में किसी भी कॉर्ड पर टैप करके उसका फ़िंगरिंग डायग्राम खोलें (वाद्य चुनना या डायग्राम बंद करना सेटिंग्स में)। समर्थित: गिटार (स्टैंडर्ड, Drop D या DADGAD ट्यूनिंग), युकुलेले, मैंडोलिन, बैंजो, बेस (4 या 5 तार) और पियानो। गाने के सारे कॉर्ड उसके नीचे डायग्राम के रूप में, या हर कॉर्ड के पास छोटा डायग्राम (आकार बदलने योग्य) भी दिखा सकते हैं। प्ले मोड में कॉर्ड पर टैप करने से डायग्राम नहीं खुलता — सिर्फ़ कंट्रोल बार दिखती या छिपती है।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            क्या सभी कॉर्ड डायग्राम सटीक हैं?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              गिटार (स्टैंडर्ड ट्यूनिंग), युकुलेले और पियानो के डायग्राम एक स्थापित कॉर्ड डेटाबेस से आते हैं और कई तरह के कॉर्ड कवर करते हैं। मैंडोलिन, बैंजो, बेस (4 और 5 तार) और Drop D तथा DADGAD गिटार के डायग्राम <strong>प्रायोगिक</strong> हैं: ऐप इन्हें कॉर्ड के नोट और वाद्य की ट्यूनिंग से बनाता है और आरामदेह शेप चुनता है (चार फ़्रेट की पहुँच, अधिकतम चार उँगलियाँ, सबसे निचले फ़्रेट पर बार)। आम तौर पर ये बजाने लायक और सही होते हैं, पर आपकी जानी हुई फ़िंगरिंग से अलग हो सकते हैं, कोई परिचित शेप छूट सकता है, और इन वाद्यों में अभी कम तरह के कॉर्ड हैं (मेजर, माइनर, 7, m7, maj7, dim, aug, sus2, sus4 और 6 — बाकी के लिए "इस कॉर्ड का कोई डायग्राम नहीं है" दिखता है)। बेस डायग्राम पूरे कॉर्ड के बजाय फ़िंगरबोर्ड पर कॉर्ड के स्वर दिखाते हैं। कोई डायग्राम अटपटा लगे तो अपने कान और हाथों पर भरोसा करें — और नीचे बताया वैकल्पिक फ़िंगरिंग चयन दूसरा शेप चुनने देता है।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            क्या किसी कॉर्ड की दूसरी फ़िंगरिंग चुन सकते हैं?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              हाँ — जिस कॉर्ड की कई फ़िंगरिंग हैं (पियानो छोड़ हर वाद्य), उसकी डायग्राम विंडो में उन्हें पलट सकते हैं। चुनें कि पसंद कहाँ लागू हो (सभी गाने, सिर्फ़ यह गाना, या रीलोड तक यह गाना), फिर सेव करें दबाएँ; रीसेट सिर्फ़ चुने दायरे की पसंद हटाता है, और विंडो उस दायरे के साथ खुलती है जो अभी फ़िंगरिंग तय करता है। सेटिंग्स → कॉर्ड पोजीशन में हर वाद्य की सेव पसंद <em>स्टैंडर्ड → चुनी हुई</em> डायग्राम के रूप में दिखती है, जिन्हें एक-एक करके हटा सकते हैं या पूरा वाद्य रीसेट कर सकते हैं; अलग रीसेट बटन सब वाद्यों की पसंद मिटाता है। इन्हें बैकअप में भी जोड़ सकते हैं — यह विकल्प डिफ़ॉल्ट रूप से बंद है।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            क्या फ़ॉन्ट आकार, कॉलम लेआउट बदल सकते हैं या कॉर्ड/बोल छिपा सकते हैं?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              हाँ — सेटिंग्स में पसंदीदा फ़ॉन्ट आकार और कॉलम लेआउट (जैसे अंतरा/मुखड़ा कॉलम) पोर्ट्रेट और लैंडस्केप के लिए अलग-अलग, लाइव पूर्वावलोकन के साथ सेट करें। साफ़ दृश्य के लिए कॉर्ड या बोल पूरी तरह बंद भी कर सकते हैं। किसी एक गाने के पेज पर किया ज़ूम या कॉलम बदलाव सिर्फ़ उसी गाने पर लागू होता है।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            क्या डार्क मोड अपने-आप मेरे डिवाइस के अनुसार होता है?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              हाँ, यह आपके OS की लाइट/डार्क थीम का अपने-आप अनुसरण करता है — मंद स्टेज या उजले कमरे में काम का।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            ऐप का इंटरफ़ेस किन भाषाओं में उपलब्ध है?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              English, Українська, Polski, 日本語, Español, Português (Brasil), हिन्दी और বাংলা — डिफ़ॉल्ट रूप से ब्राउज़र/OS की भाषा, जिसे सेटिंग्स → भाषा से कभी भी बदल सकते हैं। सिर्फ़ ऐप का इंटरफ़ेस अनूदित है; गानों की सामग्री (बोल, शीर्षक, टैग) वैसी ही रहती है जैसी शीट में है।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            क्या बोल और कॉर्ड प्रिंट या कोई गाना शेयर कर सकते हैं?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              हाँ — काग़ज़ के लिए साफ़ प्रिंट लेआउट हैं, और किसी खास गाने या फ़िल्टर की गई सूची के लिए शेयर विकल्प।
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-group">
+        <h2>गोपनीयता</h2>
+
+        <details class="faq-item">
+          <summary>
+            मेरा डेटा कहाँ रहता है, और Google साइन-इन क्या साझा करता है?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              कोई सर्वर डेटाबेस नहीं है — सारा लोकल डेटा (पसंदीदा, पिन, नोट्स, सेटलिस्ट, प्राथमिकताएँ) सिर्फ़ आपके डिवाइस के आपके ब्राउज़र में रहता है। पूरी जानकारी, Google साइन-इन ठीक क्या माँगता है और क्यों सहित, <a href="privacy.html">गोपनीयता नीति</a> (अंग्रेज़ी में) में है।
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-cta">
+        <p>आपका जवाब यहाँ नहीं मिला?</p>
+        <a
+          class="btn btn-primary"
+          href="https://github.com/peteichuk/band-rehearsal-helper/issues"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub पर पूछें
+        </a>
+      </div>
+    </main>
+
+    <footer>
+      <div class="foot-row">
+        <span>&copy; 2026 Michael Peteichuk — Band Rehearsal Helper</span>
+        <div class="foot-links">
+          <a href="landing.hi.html">होम</a>
+          <a href="privacy.html">गोपनीयता</a>
+          <a href="terms.html">शर्तें</a>
+          <a href="https://github.com/peteichuk/band-rehearsal-helper">GitHub</a>
+        </div>
+      </div>
+    </footer>
+    <script>
+      // Closes the language menu on a click outside it or on Escape.
+      (function () {
+        var menu = document.querySelector('.lang-switch');
+        if (!menu) return;
+        document.addEventListener('click', function (event) {
+          if (menu.open && !menu.contains(event.target)) menu.open = false;
+        });
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape') menu.open = false;
+        });
+      })();
+    </script>
+  </body>
+</html>

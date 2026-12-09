@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>প্রায়শই জিজ্ঞাসিত প্রশ্ন — Band Rehearsal Helper</title>
+    <meta
+      name="description"
+      content="Band Rehearsal Helper নিয়ে সাধারণ প্রশ্নের উত্তর: Google Sheets সেটআপ, মেট্রোনোম, সেটলিস্ট, লোকাল ডেটা ও আরও অনেক কিছু।"
+    />
+    <!-- Link previews (Telegram, Viber, WhatsApp, Slack, social). -->
+    <link rel="canonical" href="https://peteichuk.github.io/band-rehearsal-helper/faq.bn.html" />
+    <link rel="alternate" hreflang="en" href="https://peteichuk.github.io/band-rehearsal-helper/faq.html" />
+    <link rel="alternate" hreflang="uk" href="https://peteichuk.github.io/band-rehearsal-helper/faq.uk.html" />
+    <link rel="alternate" hreflang="pl" href="https://peteichuk.github.io/band-rehearsal-helper/faq.pl.html" />
+    <link rel="alternate" hreflang="es" href="https://peteichuk.github.io/band-rehearsal-helper/faq.es.html" />
+    <link rel="alternate" hreflang="pt" href="https://peteichuk.github.io/band-rehearsal-helper/faq.pt.html" />
+    <link rel="alternate" hreflang="ja" href="https://peteichuk.github.io/band-rehearsal-helper/faq.ja.html" />
+    <link rel="alternate" hreflang="hi" href="https://peteichuk.github.io/band-rehearsal-helper/faq.hi.html" />
+    <link rel="alternate" hreflang="bn" href="https://peteichuk.github.io/band-rehearsal-helper/faq.bn.html" />
+    <link rel="alternate" hreflang="x-default" href="https://peteichuk.github.io/band-rehearsal-helper/faq.html" />
+    <meta property="og:locale" content="bn_BD" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="uk_UA" />
+    <meta property="og:locale:alternate" content="pl_PL" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:locale:alternate" content="pt_BR" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:locale:alternate" content="hi_IN" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Band Rehearsal Helper" />
+    <meta property="og:url" content="https://peteichuk.github.io/band-rehearsal-helper/faq.bn.html" />
+    <meta property="og:title" content="প্রায়শই জিজ্ঞাসিত প্রশ্ন — Band Rehearsal Helper" />
+    <meta property="og:description" content="Band Rehearsal Helper নিয়ে সাধারণ প্রশ্নের উত্তর: Google Sheets সেটআপ, মেট্রোনোম, সেটলিস্ট, লোকাল ডেটা ও আরও অনেক কিছু।" />
+    <meta property="og:image" content="https://peteichuk.github.io/band-rehearsal-helper/images/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="প্রায়শই জিজ্ঞাসিত প্রশ্ন — Band Rehearsal Helper" />
+    <meta name="twitter:description" content="Band Rehearsal Helper নিয়ে সাধারণ প্রশ্নের উত্তর: Google Sheets সেটআপ, মেট্রোনোম, সেটলিস্ট, লোকাল ডেটা ও আরও অনেক কিছু।" />
+    <meta name="twitter:image" content="https://peteichuk.github.io/band-rehearsal-helper/images/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Band Rehearsal Helper — আপনার ব্যান্ডের জন্য কর্ডসহ লিরিক, সেটলিস্ট ও মেট্রোনোম" />
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+    <meta name="theme-color" content="#2563eb" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --accent: #2563eb;
+        --accent-dark: #1e40af;
+        --btn-primary-bg: #2563eb;
+        --btn-primary-bg-hover: #1e40af;
+        --bg: #ffffff;
+        --bg-alt: #f5f7fb;
+        --text: #1f2430;
+        --text-muted: #5b6472;
+        --border: #e5e9f0;
+        --card-bg: #ffffff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --accent: #60a5fa;
+          --accent-dark: #93c5fd;
+          --btn-primary-bg: #3b6fd6;
+          --btn-primary-bg-hover: #2f5bc0;
+          --bg: #0f1420;
+          --bg-alt: #141a2a;
+          --text: #e5e7eb;
+          --text-muted: #9aa4b2;
+          --border: #262e40;
+          --card-bg: #171f30;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          'Roboto',
+          system-ui,
+          -apple-system,
+          sans-serif;
+        line-height: 1.6;
+        color: var(--text);
+        background: var(--bg);
+      }
+      a {
+        color: var(--accent);
+      }
+      .wrap {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 0 1.25rem;
+      }
+
+      /* Nav (same as landing.html) */
+      header.nav {
+        border-bottom: 1px solid var(--border);
+        position: relative;
+      }
+      header.nav .wrap {
+        max-width: 1080px;
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+      }
+      @media (min-width: 860px) {
+        header.nav .wrap {
+          padding-left: 2rem;
+          padding-right: 2rem;
+        }
+      }
+      .nav-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.9rem 0;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-weight: 700;
+        font-size: 1.05rem;
+        text-decoration: none;
+        color: var(--text);
+      }
+      .brand svg {
+        width: 28px;
+        height: 28px;
+        flex: none;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+      }
+      .nav-links a:not(.btn) {
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 0.92rem;
+      }
+      .nav-links a:not(.btn):hover,
+      .nav-links a.active {
+        color: var(--text);
+      }
+      .nav-github {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-muted);
+      }
+      .nav-github svg {
+        width: 20px;
+        height: 20px;
+      }
+      .nav-github:hover {
+        color: var(--text);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.6rem 1.1rem;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.92rem;
+        text-decoration: none;
+        border: 1px solid transparent;
+      }
+      .btn svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+      }
+      .btn-primary {
+        background: var(--btn-primary-bg);
+        color: #ffffff;
+      }
+      .btn-primary:hover {
+        background: var(--btn-primary-bg-hover);
+      }
+
+      @media (max-width: 680px) {
+        .nav-links a:not(.btn) {
+          display: none;
+        }
+      }
+
+      /* Page header */
+      .page-head {
+        padding: 3rem 0 1rem;
+        text-align: center;
+      }
+      .eyebrow {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent);
+        background: color-mix(in srgb, var(--accent) 12%, transparent);
+        padding: 0.3rem 0.65rem;
+        border-radius: 999px;
+        margin-bottom: 1rem;
+      }
+      .page-head h1 {
+        font-size: clamp(1.9rem, 4vw, 2.4rem);
+        margin: 0 0 0.6rem;
+        font-weight: 900;
+      }
+      .page-head p {
+        color: var(--text-muted);
+        margin: 0 auto;
+        max-width: 48ch;
+      }
+
+      /* FAQ groups */
+      main.wrap {
+        padding-bottom: 3.5rem;
+      }
+      .faq-group {
+        margin-top: 2.5rem;
+      }
+      .faq-group h2 {
+        font-size: 1.1rem;
+        margin: 0 0 0.9rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--border);
+      }
+      details.faq-item {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--card-bg);
+        margin-bottom: 0.6rem;
+        overflow: hidden;
+      }
+      details.faq-item summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 0.85rem 1rem;
+        font-weight: 600;
+        font-size: 0.96rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+      details.faq-item summary::-webkit-details-marker {
+        display: none;
+      }
+      details.faq-item summary .chev {
+        flex: none;
+        width: 18px;
+        height: 18px;
+        color: var(--text-muted);
+        transition: transform 0.2s ease;
+      }
+      details.faq-item[open] summary .chev {
+        transform: rotate(180deg);
+      }
+      details.faq-item .faq-answer {
+        padding: 0 1rem 1rem;
+        color: var(--text-muted);
+        font-size: 0.92rem;
+      }
+      details.faq-item .faq-answer p {
+        margin: 0 0 0.6rem;
+      }
+      details.faq-item .faq-answer p:last-child {
+        margin-bottom: 0;
+      }
+      details.faq-item .faq-answer code {
+        background: var(--bg-alt);
+        padding: 0.1rem 0.35rem;
+        border-radius: 5px;
+        font-size: 0.88em;
+      }
+
+      .faq-cta {
+        margin-top: 3rem;
+        background: var(--bg-alt);
+        border-radius: 16px;
+        padding: 2rem;
+        text-align: center;
+      }
+      .faq-cta p {
+        color: var(--text-muted);
+        margin: 0 0 1.1rem;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 2rem 0;
+      }
+      .foot-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+      .foot-links {
+        display: flex;
+        gap: 1.25rem;
+      }
+      .foot-links a {
+        color: var(--text-muted);
+        text-decoration: none;
+      }
+      .foot-links a:hover {
+        color: var(--accent);
+      }
+
+      /* Language switcher (identical in every localized copy) */
+      .lang-switch {
+        position: relative;
+        margin-left: auto;
+        margin-right: 1.25rem;
+      }
+      .lang-switch summary {
+        list-style: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.35rem 0.5rem;
+        border-radius: 8px;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        font-weight: 500;
+        cursor: pointer;
+        user-select: none;
+      }
+      .lang-switch summary::-webkit-details-marker {
+        display: none;
+      }
+      .lang-switch summary:hover,
+      .lang-switch[open] summary {
+        color: var(--text);
+      }
+      .lang-switch summary svg {
+        width: 18px;
+        height: 18px;
+      }
+      .lang-switch ul {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 0.4rem);
+        z-index: 60;
+        list-style: none;
+        margin: 0;
+        padding: 0.35rem;
+        min-width: 10rem;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.35);
+      }
+      .lang-switch li a {
+        display: block;
+        padding: 0.45rem 0.7rem;
+        border-radius: 6px;
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+      .lang-switch li a:hover {
+        background: var(--bg-alt);
+      }
+      .lang-switch li a[aria-current] {
+        color: var(--accent);
+        font-weight: 700;
+      }
+      @media (max-width: 860px) {
+        .lang-switch {
+          margin-right: 0.75rem;
+        }
+      }
+
+      /* Language switcher (identical in every localized copy) */
+      .lang-switch {
+        position: relative;
+        margin-left: auto;
+        margin-right: 1.25rem;
+      }
+      .lang-switch summary {
+        list-style: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.35rem 0.5rem;
+        border-radius: 8px;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        font-weight: 500;
+        cursor: pointer;
+        user-select: none;
+      }
+      .lang-switch summary::-webkit-details-marker {
+        display: none;
+      }
+      .lang-switch summary:hover,
+      .lang-switch[open] summary {
+        color: var(--text);
+      }
+      .lang-switch summary svg {
+        width: 18px;
+        height: 18px;
+      }
+      .lang-switch ul {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 0.4rem);
+        z-index: 60;
+        list-style: none;
+        margin: 0;
+        padding: 0.35rem;
+        min-width: 10rem;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.35);
+      }
+      .lang-switch li a {
+        display: block;
+        padding: 0.45rem 0.7rem;
+        border-radius: 6px;
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+      .lang-switch li a:hover {
+        background: var(--bg-alt);
+      }
+      .lang-switch li a[aria-current] {
+        color: var(--accent);
+        font-weight: 700;
+      }
+      @media (max-width: 860px) {
+        .lang-switch {
+          margin-right: 0.75rem;
+        }
+      }
+      @media (max-width: 400px) {
+        .lang-switch summary span {
+          display: none;
+        }
+      }
+
+      /* Language switcher (identical in every localized copy) */
+      .lang-switch {
+        position: relative;
+        margin-left: auto;
+        margin-right: 1.25rem;
+      }
+      .lang-switch summary {
+        list-style: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.35rem 0.5rem;
+        border-radius: 8px;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        font-weight: 500;
+        cursor: pointer;
+        user-select: none;
+      }
+      .lang-switch summary::-webkit-details-marker {
+        display: none;
+      }
+      .lang-switch summary:hover,
+      .lang-switch[open] summary {
+        color: var(--text);
+      }
+      .lang-switch summary svg {
+        width: 18px;
+        height: 18px;
+      }
+      .lang-switch ul {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 0.4rem);
+        z-index: 60;
+        list-style: none;
+        margin: 0;
+        padding: 0.35rem;
+        min-width: 10rem;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.35);
+      }
+      .lang-switch li a {
+        display: block;
+        padding: 0.45rem 0.7rem;
+        border-radius: 6px;
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+      .lang-switch li a:hover {
+        background: var(--bg-alt);
+      }
+      .lang-switch li a[aria-current] {
+        color: var(--accent);
+        font-weight: 700;
+      }
+      @media (max-width: 860px) {
+        .lang-switch {
+          margin-right: 0.75rem;
+        }
+      }
+      @media (max-width: 540px) {
+        .lang-switch {
+          margin-right: 0.25rem;
+        }
+        .lang-switch summary {
+          padding: 0.35rem;
+        }
+        .lang-switch summary span {
+          display: none;
+        }
+      }
+
+      /* Language switcher (identical in every localized copy) */
+      .lang-switch {
+        position: relative;
+        margin-left: auto;
+        margin-right: 1.25rem;
+      }
+      .lang-switch summary {
+        list-style: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.35rem 0.5rem;
+        border-radius: 8px;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        font-weight: 500;
+        cursor: pointer;
+        user-select: none;
+      }
+      .lang-switch summary::-webkit-details-marker {
+        display: none;
+      }
+      .lang-switch summary:hover,
+      .lang-switch[open] summary {
+        color: var(--text);
+      }
+      .lang-switch summary svg {
+        width: 18px;
+        height: 18px;
+      }
+      .lang-switch ul {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 0.4rem);
+        z-index: 60;
+        list-style: none;
+        margin: 0;
+        padding: 0.35rem;
+        min-width: 10rem;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.35);
+      }
+      .lang-switch li a {
+        display: block;
+        padding: 0.45rem 0.7rem;
+        border-radius: 6px;
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+      .lang-switch li a:hover {
+        background: var(--bg-alt);
+      }
+      .lang-switch li a[aria-current] {
+        color: var(--accent);
+        font-weight: 700;
+      }
+      @media (max-width: 860px) {
+        .lang-switch {
+          margin-right: 0.75rem;
+        }
+      }
+      @media (max-width: 540px) {
+        .lang-switch {
+          margin-right: 0.25rem;
+        }
+        .lang-switch summary {
+          padding: 0.35rem;
+        }
+        .lang-switch summary span {
+          display: none;
+        }
+        /* Room for the globe next to the brand and the header button. */
+        .brand {
+          font-size: 1rem;
+          gap: 0.5rem;
+        }
+        .nav-row .btn {
+          padding-left: 0.85rem;
+          padding-right: 0.85rem;
+          white-space: nowrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-row">
+        <a class="brand" href="landing.bn.html">
+          <svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="512" height="512" rx="112" fill="#2563eb" />
+            <path d="M256 88C336 88 396 94 420 114C442 132 440 170 426 208C400 278 340 372 290 422C271 441 241 441 222 422C172 372 112 278 86 208C72 170 70 132 92 114C116 94 176 88 256 88ZM251.2 165Q251.2 155 261.3 155H269.7C279.8 183.5 310 203.7 325.1 227.2C341.9 254.1 335.2 281 320.1 297.8C325.1 272.6 313.4 252.4 288.2 239C283.1 236.4 278.9 234.8 276.4 233.9V284.2A43.7 31.1 -24 1 1 251.2 267.9Z" fill="#fff" fill-rule="evenodd" />
+          </svg>
+          Band Rehearsal Helper
+        </a>
+        <details class="lang-switch">
+          <summary aria-label="ভাষা" title="ভাষা"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" /></svg><span>BN</span></summary>
+          <ul>
+            <li><a href="faq.html" hreflang="en" lang="en">English</a></li>
+            <li><a href="faq.uk.html" hreflang="uk" lang="uk">Українська</a></li>
+            <li><a href="faq.pl.html" hreflang="pl" lang="pl">Polski</a></li>
+            <li><a href="faq.es.html" hreflang="es" lang="es">Español</a></li>
+            <li><a href="faq.pt.html" hreflang="pt" lang="pt">Português</a></li>
+            <li><a href="faq.ja.html" hreflang="ja" lang="ja">日本語</a></li>
+            <li><a href="faq.hi.html" hreflang="hi" lang="hi">हिन्दी</a></li>
+            <li><a href="faq.bn.html" hreflang="bn" lang="bn" aria-current="page">বাংলা</a></li>
+          </ul>
+        </details>
+        <nav class="nav-links">
+          <a href="landing.bn.html#features">বৈশিষ্ট্য</a>
+          <a href="landing.bn.html#how-it-works">যেভাবে কাজ করে</a>
+          <a href="faq.bn.html" class="active">FAQ</a>
+          <a
+            class="nav-github"
+            href="https://github.com/peteichuk/band-rehearsal-helper"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            title="GitHub"
+          >
+            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" /></svg>
+          </a>
+          <a class="btn btn-primary" href="https://peteichuk.github.io/band-rehearsal-helper/">খুলুন</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="wrap page-head">
+      <span class="eyebrow">FAQ</span>
+      <h1>প্রায়শই জিজ্ঞাসিত প্রশ্ন</h1>
+      <p>Google শিট, মেট্রোনোম, প্লে মোড, সেটলিস্ট ও আপনার লোকাল ডেটা আসলে কীভাবে কাজ করে।</p>
+    </div>
+
+    <main class="wrap">
+      <div class="faq-group">
+        <h2>শুরু করা</h2>
+
+        <details class="faq-item">
+          <summary>
+            Band Rehearsal Helper কী?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              ব্যান্ডের জন্য বিনামূল্যের, ওপেন-সোর্স ওয়েব অ্যাপ: কর্ডসহ লিরিক, নিজের সেটলিস্ট ও বিল্ট-ইন মেট্রোনোম। কোনো ব্যাকএন্ড নেই — এটি একটি স্ট্যাটিক অ্যাপ যা সরাসরি আপনার Google শিট থেকে গান পড়ে।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            কিছু ইনস্টল করতে হবে বা টাকা লাগবে?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              এটি বিনামূল্যে ও ওপেন-সোর্স, শুধু গান দেখতে সাইন-আপ লাগে না। যেকোনো ব্রাউজারে চলে, আর iOS বা Android-এ "হোম স্ক্রিনে যোগ করুন" করে সাধারণ অ্যাপের মতো ব্যবহার করতে পারেন।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            অফলাইনে কাজ করে?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              হ্যাঁ — গানের তালিকা একবার লোড হলে সিগন্যাল ছাড়াও অ্যাপ চলতে থাকে। শুধু Google শিট থেকে নতুন ডেটা আনতে সংযোগ লাগে।
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-group">
+        <h2>গান ও Google শিট</h2>
+
+        <details class="faq-item">
+          <summary>
+            গান অ্যাপে আসে কীভাবে?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              অ্যাপটি ব্রাউজার থেকে সরাসরি একটি পাবলিক Google শিট পড়ে — কোনো API কী বা ব্যাকএন্ড লাগে না। শিটে সারি যোগ বা সম্পাদনা করলেই অ্যাপে দেখা যায়। কলামের সঠিক বিন্যাস দেখুন <a href="https://github.com/peteichuk/band-rehearsal-helper#-data-structure-google-sheets">README</a>-তে (ইংরেজিতে)।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            পিন করা গান আর পছন্দের গানের পার্থক্য কী?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              <strong>পিন</strong> করা গান (শিটে <code>PinedByDefault</code>) সবার জন্য তালিকার ওপরে থাকে। যে কেউ নিজের ডিভাইসে যেকোনো গান পিন বা আনপিন করতে পারেন — এতে শুধু তাঁর ক্রম বদলায়, শিটে কিছু লেখা হয় না। পিন করা গানের ক্রম ঠিক করে <code>SortingPriority</code> (ছোট সংখ্যা আগে); বাকি গান বর্ণানুক্রমে থাকে।
+            </p>
+            <p>
+              <strong>পছন্দ</strong> হলো নিজের ডিভাইসে আপনার তারকা-দেওয়া গান। একটিতেও তারকা দিলে গানের পাতার আগের/পরের বোতাম পিন তালিকার বদলে পছন্দের গানগুলোতে ঘোরে।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            স্মার্ট সার্চ কীভাবে কাজ করে?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              এটি গানের নাম, লিরিক, লেবেল, <code>GroupBy</code>, ভাষা ও সেটলিস্টে একসঙ্গে খোঁজে, টাইপের ভুল মেনে নেয় এবং মিল হাইলাইট করে নির্ভুলতার ক্রমে সাজায়।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            কর্ড শনাক্তকরণ ও ট্রান্সপোজ কীভাবে হয়?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              লিরিকের লেখা থেকেই কর্ড পড়া হয় — শুধু শিটের <code>Text</code> কলামে কর্ডগুলোর মাঝে স্পষ্ট ফাঁক রাখুন। এরপর এক ট্যাপে গানটি যেকোনো কী-তে বদলানো যায়।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            YouTube / Chordify / Holychords লিংকগুলো কী?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              শিটে কোনো গানের সারিতে <code>YouTube</code>, <code>Chordify</code> বা <code>Holychords</code> লিংক থাকলে অ্যাপ সেই গানের পাতায় তার শর্টকাট দেখায়।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            অ্যাডমিন মোড কী, আর সম্পাদনার অনুমতি পাব কীভাবে?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              অ্যাপ থেকে Google দিয়ে সাইন ইন করুন। সংযুক্ত শিট সম্পাদনার অনুমতি আপনার অ্যাকাউন্টের থাকলে "গান যোগ করুন" বোতাম ও প্রতিটি গানে পেন্সিল আইকন দেখা যায়, যা দিয়ে শিট না খুলেই গান তৈরি ও হালনাগাদ করা যায়। ইন্টারফেস থেকে গান মুছে ফেলা এখনও নেই — আপাতত সরাসরি শিটে করুন।
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-group">
+        <h2>মেট্রোনোম</h2>
+
+        <details class="faq-item">
+          <summary>
+            বিল্ট-ইন মেট্রোনোম কীভাবে কাজ করে?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              এটি Web Audio-ভিত্তিক লোকাল মেট্রোনোম, যা গানের <code>BPM</code> ও <code>TimeSignature</code> কলাম থেকে আগেই সেট থাকে। সরল (2/4–5/4), জটিল (5/8, 7/8, 8/8, 10/8, 11/8, 13/8) ও যৌগিক (6/8, 9/8, 12/8 এবং তাদের <code>♩.</code> ট্রিপলেট ধাঁচ) টাইম সিগনেচার সমর্থন করে — <code>/8</code> মাপে প্রতিটি অষ্টম নোটে সঠিক বিরতিতে ক্লিক করে, <code>/4</code>-এর মতো ধরে না।
+            </p>
+            <p>
+              টাইম সিগনেচারের যেকোনো অ্যাকসেন্ট প্যাটার্ন (বন্ধ, চালু বা 3+3+2+2+2-এর মতো নির্দিষ্ট ভাগ) এবং কয়েকটি ক্লিক সাউন্ডের যেকোনোটি বেছে নিন।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            টেম্পো, সিগনেচার, অ্যাকসেন্ট ও সাউন্ডের পরিবর্তন কখন সেভ হয়?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              শুধু <strong>সেভ করুন</strong> ট্যাপ করলে — তখন সেটি গানটির মনে রাখা মেট্রোনোম প্রিসেট হয়। সেভ না করা পরিবর্তন গান ছাড়লেই বাতিল। <strong>রিসেট</strong> সেভ করা প্রিসেট মুছে শিটের মান ফিরিয়ে আনে।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            মেট্রোনোমের ক্লিকের জন্য আলাদা স্পিকার বাছা যায়?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              হ্যাঁ — মেট্রোনোমের স্পিকার আইকন বা সেটিংস থেকে ক্লিক সিস্টেম ডিফল্টের বদলে নির্দিষ্ট আউটপুট ডিভাইসে (যেমন USB ইন্টারফেস বা Bluetooth স্পিকার) পাঠানো যায়। শুধু Chromium-এ (Chrome/Edge, ডেস্কটপ বা Android) চলে। বাছাই করা ডিভাইস যুক্ত না থাকলে ডিফল্টে বাজে এবং অ্যাপ জানায়; বাজার সময় ডিভাইস যুক্ত বা বিচ্ছিন্ন হলে আউটপুট নিজে থেকেই বদলায় (বা থামে)।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            মেট্রোনোম কি স্ক্রিনে আলো ঝলকাতে পারে, আর হেডারের দোলা কাঁটাটি কী?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              হ্যাঁ — ঐচ্ছিক <strong>ভিজ্যুয়াল মেট্রোনোম</strong> (মেট্রোনোমের বিদ্যুৎ-চিহ্ন বোতাম, বা সেটিংস → মেট্রোনোম) প্রতি বিটে স্ক্রিনের কিনারায় আভা দেখায়, জোরালো বিটে বেশি উজ্জ্বল। সেটিংসে <strong>মৃদু</strong>, <strong>স্বাভাবিক</strong> বা <strong>জোরালো</strong> বাছুন — জোরালো মঞ্চের অন্য প্রান্ত থেকেও দেখা যায়।
+            </p>
+            <p>
+              মেট্রোনোম চলার সময় হেডারের আইকনের কাঁটা তালে তালে দোলে — এক বিটে ডানে, পরেরটিতে বাঁয়ে, আসল মেট্রোনোমের মতো। <strong>থামাতে</strong> বোতামটি একবার ট্যাপ করুন; মেট্রোনোমের জানালা খুলতে আবার ট্যাপ করুন।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            অন্য গানে গেলে মেট্রোনোমের কী হয়?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              চলতেই থাকে এবং নতুন গানের টেম্পো, টাইম সিগনেচার ও সাউন্ড নেয় — যদি গানটির নিজের টেম্পো থাকে (শিটে <code>BPM</code> বা সেভ করা প্রিসেট)। না থাকলে মেট্রোনোম <strong>থেমে যায়</strong> এবং জানিয়ে দেয়, যাতে ব্যান্ড ভুলভাবে শুরু করার সময় ডিফল্ট টেম্পোতে ক্লিক না চলে।
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-group">
+        <h2>প্লে মোড</h2>
+
+        <details class="faq-item">
+          <summary>
+            প্লে মোড কী?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              মঞ্চের জন্য গানের ছিমছাম দৃশ্য, বোতামগুলো এত বড় যে বাজানোর মাঝেও ছোঁয়া যায়। একটি গান খুলে হেডারে মেট্রোনোমের পাশের সবুজ মুখোশ বোতামে ট্যাপ করুন (গানের বাইরে এটি নিষ্ক্রিয়)। হেডার, গানের বোতাম ও মেনু এবং নোট সম্পাদনা লুকিয়ে যায়; লিরিক ও কর্ড পুরো স্ক্রিন পায়। কর্ড লাইন সবসময় দেখা যায়, সাধারণত লুকিয়ে রাখলেও।
+            </p>
+            <p>
+              নিচের কন্ট্রোল বার দেখাতে বা লুকাতে গানে ট্যাপ করুন — মোডে ঢুকলে খোলে, কয়েক সেকেন্ড পর নিজেই লুকায়। বারের <strong>✕</strong> প্লে মোড থেকে বের করে (এবং চলতে থাকা মেট্রোনোম থামায়)।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            প্লে মোডে গান বদলাব কীভাবে?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              বারের বড় <strong>আগের</strong> / <strong>পরের</strong> বোতাম দিয়ে — তবে একটু <strong>চেপে ধরে রাখতে</strong> হয়: বোতামটি প্রগ্রেস বারের মতো ভরে, পুরো ভরলেই কাজ করে। আগে ছেড়ে দিলে কিছু হয় না। এটি ইচ্ছাকৃত, যাতে বাজানোর মাঝে ভুল ছোঁয়ায় পাতা না উল্টায় — তাই প্লে মোডে গানের মাঝে সোয়াইপও বন্ধ।
+            </p>
+            <p>
+              কোনো পাশে গান না থাকলে বোতামটি থাকে, তবে ধূসর। সেটলিস্ট থেকে খোলা গানে নম্বর থাকে, যেমন <code>№3/12 গানের নাম</code> (সেটলিস্টে অবস্থান ও মোট সংখ্যা)।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            বড় মেট্রোনোম বোতাম ধূসর কেন, BPM-এর জায়গায় লাল দাগ কেন?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              গানটির নিজের টেম্পো নেই — শিটে <code>BPM</code> নেই, সেভ করা প্রিসেটও নেই — তাই চালালে ডিফল্ট টেম্পোতে ক্লিক করত। ভুল করে ভুল মেট্রোনোম যাতে না চলে, তাই ইচ্ছা করেই বন্ধ রাখা। শিটে <code>BPM</code> যোগ করুন, বা মেট্রোনোমে টেম্পো ঠিক করে <strong>সেভ করুন</strong> ট্যাপ করুন, বোতাম খুলে যাবে।
+            </p>
+            <p>
+              মেট্রোনোম আগে থেকেই চললে বোতামটি সক্রিয় থাকে, যাতে থামানো যায়।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            অটো-স্ক্রল কীভাবে কাজ করে?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              বারের তীর বোতাম লিরিক স্ক্রল শুরু করে; চালু থাকলে <strong>−</strong> ও <strong>+</strong> দিয়ে ৭টি স্তরে গতি বদলান (3 আরামে পড়ার গতি, 1 ধীর গানের জন্য খুবই ধীর)। যখন খুশি হাতে স্ক্রল করুন — একটু থেমে আপনি যেখানে রাখলেন সেখান থেকে আবার চলে। এটি আপনার সঙ্গে টানাটানি করে না, পাতাকে নিচে আটকেও রাখে না।
+            </p>
+            <p>
+              গান বদলালে বা প্লে মোড ছাড়লে বন্ধ হয়, তাই নতুন গান নিজে থেকে স্ক্রল শুরু করে না।
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-group">
+        <h2>সেটলিস্ট ও আপনার লোকাল ডেটা</h2>
+
+        <details class="faq-item">
+          <summary>
+            সেটলিস্ট কী?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              ক্যাটালগের যেকোনো গান দিয়ে বানানো আপনার নিজের লোকাল প্লেলিস্ট, নিচের ট্যাব বার (লাইব্রেরি/সেটলিস্ট) থেকে বদলানো যায়। সেটলিস্ট খুলে গান দেখুন, যোগ করুন বা সরান; সেখান থেকে গান খুললে আগের/পরের পছন্দের বদলে সেটলিস্টের ক্রমে চলে এবং গানে অবস্থান নম্বর থাকে (<code>№3/12</code>; এক গানের সেটলিস্টে নম্বর নেই)। নতুন গান সবসময় শেষে যোগ হয়।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            সেটলিস্টে গানের ক্রম বদলাব কীভাবে?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              হ্যান্ডেল ধরে গানটি নতুন জায়গায় টেনে নিন — বাকিগুলো তখনই সরে জায়গা দেয়, ছাড়লেই ক্রম চূড়ান্ত হয়। গানের সারিতে অবস্থান নম্বর লিখে সরাসরিও সরাতে পারেন।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            ব্যান্ডের সঙ্গে সেটলিস্ট শেয়ার করব কীভাবে?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              সারির আইকন দিয়ে একটি সেটলিস্ট শেয়ার করুন, অথবা সেটলিস্ট পাতায় কয়েকটি বেছে (এক্সপোর্ট → চেকবক্স → এক্সপোর্ট) এক ফাইলে নিন — চাইলে শুধু ওই গানগুলোর লাইন/লেবেল নোট, টোনালিটি/ক্যাপো পছন্দ ও মেট্রোনোম প্রিসেটও রাখুন।
+            </p>
+            <p>
+              ইম্পোর্টের ফাইলে এই ডিভাইসে থাকা নামের সেটলিস্ট থাকলে প্রতিটির জন্য বাতিল করুন / মার্জ করুন / প্রতিস্থাপন করুন জিজ্ঞেস করা হয় ("সবার জন্য প্রয়োগ করুন" সহ)। মার্জ আগের ডেটার ওপর নতুনটি যোগ করে, শুধু যেখানে মিলে যায় সেখানে ইম্পোর্টের মান থাকে।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            লাইন ও লেবেল নোট কী?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              লিরিক বা কর্ডের যেকোনো লাইন, কিংবা "Chorus"/"Intro"-র মতো সেকশন লেবেলে ট্যাপ করে ব্যক্তিগত সংকেত জুড়ুন (যেমন "এখানে আমি ঢুকব")। সঙ্গে সঙ্গে লাইন বা লেবেলের নিচে দেখা যায় — শুধু এই ডিভাইসের ব্রাউজারে সংরক্ষিত, শেয়ার করা শিটে কখনও লেখা হয় না।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            লোকাল সেটিংসের ব্যাকআপ বা স্থানান্তর করা যায়?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              হ্যাঁ, সেটিংস থেকে — পছন্দ, পিন ওভাররাইড, ট্যাগ, টোনালিটি/ক্যাপো পছন্দ, লাইন নোট, সেটলিস্ট, ডিফল্ট চেহারা ও মেট্রোনোম প্রিসেট একটি JSON ফাইলে এক্সপোর্ট করুন, কোন বিভাগ থাকবে তা বেছে নিন। ইম্পোর্টে শুধু ফাইলে থাকা বিভাগই চালু করা যায়, এবং আগের ডেটা না মুছে মার্জ হয়।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            ডিভাইসগুলোর মধ্যে লোকাল ডেটা কি নিজে থেকে সিঙ্ক হয়?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              এখনও না — পছন্দ, পিন, সেটলিস্ট, নোট ও চেহারা প্রতিটি ডিভাইসে ব্রাউজারের লোকাল স্টোরেজে আলাদা থাকে। আপাতত সেটিংস → ব্যাকআপ দিয়ে এক ডিভাইস থেকে এক্সপোর্ট করে অন্যটিতে ইম্পোর্ট করুন। স্বয়ংক্রিয় সিঙ্ক <a href="https://github.com/peteichuk/band-rehearsal-helper#-roadmap">রোডম্যাপে</a> আছে।
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-group">
+        <h2>চেহারা ও প্রদর্শন</h2>
+
+        <details class="faq-item">
+          <summary>
+            কোনো কর্ড কীভাবে বাজাতে হয় দেখা যায়?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              হ্যাঁ — গানের যেকোনো কর্ডে ট্যাপ করলে ফিঙ্গারিং ডায়াগ্রাম খোলে (সেটিংসে বাদ্যযন্ত্র বাছুন বা ডায়াগ্রাম বন্ধ করুন)। সমর্থিত: গিটার (স্ট্যান্ডার্ড, Drop D বা DADGAD টিউনিং), ইউকুলেলে, ম্যান্ডোলিন, ব্যাঞ্জো, বেস (৪ বা ৫ তার) ও পিয়ানো। গানের সব কর্ড নিচে ডায়াগ্রাম হিসেবে, বা প্রতিটি কর্ডের পাশে ছোট ডায়াগ্রাম (আকার বদলানো যায়) দেখাতে পারেন। প্লে মোডে কর্ডে ট্যাপ করলে ডায়াগ্রাম খোলে না — শুধু কন্ট্রোল বার দেখায় বা লুকায়।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            সব কর্ড ডায়াগ্রাম কি নির্ভুল?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              গিটার (স্ট্যান্ডার্ড টিউনিং), ইউকুলেলে ও পিয়ানোর ডায়াগ্রাম একটি প্রতিষ্ঠিত কর্ড ডেটাবেস থেকে আসে এবং অনেক ধরনের কর্ড রয়েছে। ম্যান্ডোলিন, ব্যাঞ্জো, বেস (৪ ও ৫ তার) এবং Drop D ও DADGAD গিটারের ডায়াগ্রাম <strong>পরীক্ষামূলক</strong>: অ্যাপ কর্ডের স্বর ও বাদ্যযন্ত্রের টিউনিং থেকে আরামদায়ক আকৃতি তৈরি করে (চার ফ্রেটের নাগাল, সর্বোচ্চ চার আঙুল, সবচেয়ে নিচের ফ্রেটে বার)। সাধারণত বাজানো যায় ও সঠিক, তবে আপনার চেনা ফিঙ্গারিং থেকে আলাদা হতে পারে, কোনো পরিচিত আকৃতি বাদ পড়তে পারে, আর আপাতত এগুলোতে কম ধরনের কর্ড আছে (মেজর, মাইনর, 7, m7, maj7, dim, aug, sus2, sus4 ও 6 — বাকিগুলোতে দেখায় "এই কর্ডের কোনো ডায়াগ্রাম নেই")। বেস ডায়াগ্রাম পূর্ণ কর্ড নয়, ফ্রেটবোর্ডে কর্ডের স্বর দেখায়। কোনোটি অদ্ভুত লাগলে নিজের কান ও হাতকে বিশ্বাস করুন — নিচের বিকল্প ফিঙ্গারিং থেকে অন্য আকৃতি বাছা যায়।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            কর্ডের অন্য ফিঙ্গারিং বাছা যায়?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              হ্যাঁ — যে কর্ডের একাধিক ফিঙ্গারিং আছে (পিয়ানো ছাড়া সব যন্ত্রে), তার ডায়াগ্রাম জানালায় পাল্টে দেখা যায়। পছন্দটি কোথায় খাটবে বাছুন (সব গান, শুধু এই গান, বা রিলোড পর্যন্ত এই গান), তারপর সেভ করুন চাপুন; রিসেট শুধু বাছাই করা পরিসরের পছন্দ মোছে, আর জানালা খোলে যে পরিসর এখন ফিঙ্গারিং ঠিক করছে সেটিতে। সেটিংস → কর্ড পজিশন প্রতিটি যন্ত্রের সেভ করা পছন্দ <em>স্ট্যান্ডার্ড → বাছাই করা</em> ডায়াগ্রাম হিসেবে দেখায়, একটি একটি করে সরানো বা পুরো যন্ত্র রিসেট করা যায়, আর আলাদা রিসেট বোতাম সব যন্ত্রের পছন্দ মোছে। ব্যাকআপেও রাখা যায় — বিকল্পটি ডিফল্টে বন্ধ।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            ফন্ট সাইজ, কলাম বিন্যাস বদলানো বা কর্ড/লিরিক লুকানো যায়?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              হ্যাঁ — সেটিংসে পছন্দের ফন্ট সাইজ ও কলাম বিন্যাস (যেমন গানকে অন্তরা/স্থায়ী কলামে ভাগ) পোর্ট্রেট ও ল্যান্ডস্কেপের জন্য আলাদাভাবে, লাইভ প্রিভিউসহ ঠিক করুন। পরিচ্ছন্ন দৃশ্যের জন্য কর্ড বা লিরিক পুরো বন্ধও করা যায়। কোনো একটি গানের পাতায় করা জুম বা কলাম বদল শুধু সেই গানেই খাটে।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            ডার্ক মোড কি ডিভাইসের সঙ্গে নিজে থেকে বদলায়?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              হ্যাঁ, আপনার OS-এর লাইট/ডার্ক থিম স্বয়ংক্রিয়ভাবে অনুসরণ করে — আবছা মঞ্চে বা উজ্জ্বল ঘরে সুবিধাজনক।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            অ্যাপের ইন্টারফেস কোন কোন ভাষায় আছে?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              English, Українська, Polski, 日本語, Español, Português (Brasil), हिन्दी ও বাংলা — ডিফল্টে ব্রাউজার/OS-এর ভাষা, সেটিংস → ভাষা থেকে যখন খুশি বদলানো যায়। শুধু অ্যাপের ইন্টারফেস অনূদিত; গানের বিষয়বস্তু (লিরিক, শিরোনাম, ট্যাগ) শিটে যেমন লেখা তেমনই থাকে।
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            লিরিক ও কর্ড প্রিন্ট বা গান শেয়ার করা যায়?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              হ্যাঁ — কাগজের কপির জন্য পরিচ্ছন্ন প্রিন্ট বিন্যাস আছে, আর নির্দিষ্ট গান বা ফিল্টার করা তালিকার জন্য শেয়ার অপশন।
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-group">
+        <h2>গোপনীয়তা</h2>
+
+        <details class="faq-item">
+          <summary>
+            আমার ডেটা কোথায় থাকে, আর Google সাইন-ইন কী শেয়ার করে?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              কোনো সার্ভার ডেটাবেস নেই — সব লোকাল ডেটা (পছন্দ, পিন, নোট, সেটলিস্ট, পছন্দসই সেটিংস) শুধু আপনার ডিভাইসের ব্রাউজারে থাকে। Google সাইন-ইন ঠিক কী চায় ও কেন, তাসহ পুরো বিবরণ আছে <a href="privacy.html">গোপনীয়তা নীতিতে</a> (ইংরেজিতে)।
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-cta">
+        <p>আপনার উত্তর এখানে পাননি?</p>
+        <a
+          class="btn btn-primary"
+          href="https://github.com/peteichuk/band-rehearsal-helper/issues"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub-এ জিজ্ঞেস করুন
+        </a>
+      </div>
+    </main>
+
+    <footer>
+      <div class="foot-row">
+        <span>&copy; 2026 Michael Peteichuk — Band Rehearsal Helper</span>
+        <div class="foot-links">
+          <a href="landing.bn.html">হোম</a>
+          <a href="privacy.html">গোপনীয়তা</a>
+          <a href="terms.html">শর্তাবলি</a>
+          <a href="https://github.com/peteichuk/band-rehearsal-helper">GitHub</a>
+        </div>
+      </div>
+    </footer>
+    <script>
+      // Closes the language menu on a click outside it or on Escape.
+      (function () {
+        var menu = document.querySelector('.lang-switch');
+        if (!menu) return;
+        document.addEventListener('click', function (event) {
+          if (menu.open && !menu.contains(event.target)) menu.open = false;
+        });
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape') menu.open = false;
+        });
+      })();
+    </script>
+  </body>
+</html>

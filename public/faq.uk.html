@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Часті запитання — Band Rehearsal Helper</title>
+    <meta
+      name="description"
+      content="Відповіді на часті запитання про Band Rehearsal Helper: налаштування Google Таблиці, метроном, режим гри, сетлисти, локальні дані та інше."
+    />
+    <!-- Link previews (Telegram, Viber, WhatsApp, Slack, social). -->
+    <link rel="canonical" href="https://peteichuk.github.io/band-rehearsal-helper/faq.uk.html" />
+    <link rel="alternate" hreflang="en" href="https://peteichuk.github.io/band-rehearsal-helper/faq.html" />
+    <link rel="alternate" hreflang="uk" href="https://peteichuk.github.io/band-rehearsal-helper/faq.uk.html" />
+    <link rel="alternate" hreflang="pl" href="https://peteichuk.github.io/band-rehearsal-helper/faq.pl.html" />
+    <link rel="alternate" hreflang="es" href="https://peteichuk.github.io/band-rehearsal-helper/faq.es.html" />
+    <link rel="alternate" hreflang="pt" href="https://peteichuk.github.io/band-rehearsal-helper/faq.pt.html" />
+    <link rel="alternate" hreflang="ja" href="https://peteichuk.github.io/band-rehearsal-helper/faq.ja.html" />
+    <link rel="alternate" hreflang="hi" href="https://peteichuk.github.io/band-rehearsal-helper/faq.hi.html" />
+    <link rel="alternate" hreflang="bn" href="https://peteichuk.github.io/band-rehearsal-helper/faq.bn.html" />
+    <link rel="alternate" hreflang="x-default" href="https://peteichuk.github.io/band-rehearsal-helper/faq.html" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="pl_PL" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:locale:alternate" content="pt_BR" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:locale:alternate" content="hi_IN" />
+    <meta property="og:locale:alternate" content="bn_BD" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Band Rehearsal Helper" />
+    <meta property="og:url" content="https://peteichuk.github.io/band-rehearsal-helper/faq.uk.html" />
+    <meta property="og:title" content="Часті запитання — Band Rehearsal Helper" />
+    <meta property="og:description" content="Відповіді на часті запитання про Band Rehearsal Helper: налаштування Google Таблиці, метроном, режим гри, сетлисти, локальні дані та інше." />
+    <meta property="og:image" content="https://peteichuk.github.io/band-rehearsal-helper/images/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Часті запитання — Band Rehearsal Helper" />
+    <meta name="twitter:description" content="Відповіді на часті запитання про Band Rehearsal Helper: налаштування Google Таблиці, метроном, режим гри, сетлисти, локальні дані та інше." />
+    <meta name="twitter:image" content="https://peteichuk.github.io/band-rehearsal-helper/images/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Band Rehearsal Helper — тексти з акордами, сетлисти й метроном для вашого гурту" />
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+    <meta name="theme-color" content="#2563eb" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --accent: #2563eb;
+        --accent-dark: #1e40af;
+        --btn-primary-bg: #2563eb;
+        --btn-primary-bg-hover: #1e40af;
+        --bg: #ffffff;
+        --bg-alt: #f5f7fb;
+        --text: #1f2430;
+        --text-muted: #5b6472;
+        --border: #e5e9f0;
+        --card-bg: #ffffff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --accent: #60a5fa;
+          --accent-dark: #93c5fd;
+          --btn-primary-bg: #3b6fd6;
+          --btn-primary-bg-hover: #2f5bc0;
+          --bg: #0f1420;
+          --bg-alt: #141a2a;
+          --text: #e5e7eb;
+          --text-muted: #9aa4b2;
+          --border: #262e40;
+          --card-bg: #171f30;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          'Roboto',
+          system-ui,
+          -apple-system,
+          sans-serif;
+        line-height: 1.6;
+        color: var(--text);
+        background: var(--bg);
+      }
+      a {
+        color: var(--accent);
+      }
+      .wrap {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 0 1.25rem;
+      }
+
+      /* Nav (same as landing.html) */
+      header.nav {
+        border-bottom: 1px solid var(--border);
+        position: relative;
+      }
+      header.nav .wrap {
+        max-width: 1080px;
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+      }
+      @media (min-width: 860px) {
+        header.nav .wrap {
+          padding-left: 2rem;
+          padding-right: 2rem;
+        }
+      }
+      .nav-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.9rem 0;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-weight: 700;
+        font-size: 1.05rem;
+        text-decoration: none;
+        color: var(--text);
+      }
+      .brand svg {
+        width: 28px;
+        height: 28px;
+        flex: none;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+      }
+      .nav-links a:not(.btn) {
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 0.92rem;
+      }
+      .nav-links a:not(.btn):hover,
+      .nav-links a.active {
+        color: var(--text);
+      }
+      .nav-github {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-muted);
+      }
+      .nav-github svg {
+        width: 20px;
+        height: 20px;
+      }
+      .nav-github:hover {
+        color: var(--text);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.6rem 1.1rem;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.92rem;
+        text-decoration: none;
+        border: 1px solid transparent;
+      }
+      .btn svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+      }
+      .btn-primary {
+        background: var(--btn-primary-bg);
+        color: #ffffff;
+      }
+      .btn-primary:hover {
+        background: var(--btn-primary-bg-hover);
+      }
+
+      @media (max-width: 680px) {
+        .nav-links a:not(.btn) {
+          display: none;
+        }
+      }
+
+      /* Page header */
+      .page-head {
+        padding: 3rem 0 1rem;
+        text-align: center;
+      }
+      .eyebrow {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent);
+        background: color-mix(in srgb, var(--accent) 12%, transparent);
+        padding: 0.3rem 0.65rem;
+        border-radius: 999px;
+        margin-bottom: 1rem;
+      }
+      .page-head h1 {
+        font-size: clamp(1.9rem, 4vw, 2.4rem);
+        margin: 0 0 0.6rem;
+        font-weight: 900;
+      }
+      .page-head p {
+        color: var(--text-muted);
+        margin: 0 auto;
+        max-width: 48ch;
+      }
+
+      /* FAQ groups */
+      main.wrap {
+        padding-bottom: 3.5rem;
+      }
+      .faq-group {
+        margin-top: 2.5rem;
+      }
+      .faq-group h2 {
+        font-size: 1.1rem;
+        margin: 0 0 0.9rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--border);
+      }
+      details.faq-item {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--card-bg);
+        margin-bottom: 0.6rem;
+        overflow: hidden;
+      }
+      details.faq-item summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 0.85rem 1rem;
+        font-weight: 600;
+        font-size: 0.96rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+      details.faq-item summary::-webkit-details-marker {
+        display: none;
+      }
+      details.faq-item summary .chev {
+        flex: none;
+        width: 18px;
+        height: 18px;
+        color: var(--text-muted);
+        transition: transform 0.2s ease;
+      }
+      details.faq-item[open] summary .chev {
+        transform: rotate(180deg);
+      }
+      details.faq-item .faq-answer {
+        padding: 0 1rem 1rem;
+        color: var(--text-muted);
+        font-size: 0.92rem;
+      }
+      details.faq-item .faq-answer p {
+        margin: 0 0 0.6rem;
+      }
+      details.faq-item .faq-answer p:last-child {
+        margin-bottom: 0;
+      }
+      details.faq-item .faq-answer code {
+        background: var(--bg-alt);
+        padding: 0.1rem 0.35rem;
+        border-radius: 5px;
+        font-size: 0.88em;
+      }
+
+      .faq-cta {
+        margin-top: 3rem;
+        background: var(--bg-alt);
+        border-radius: 16px;
+        padding: 2rem;
+        text-align: center;
+      }
+      .faq-cta p {
+        color: var(--text-muted);
+        margin: 0 0 1.1rem;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 2rem 0;
+      }
+      .foot-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+      .foot-links {
+        display: flex;
+        gap: 1.25rem;
+      }
+      .foot-links a {
+        color: var(--text-muted);
+        text-decoration: none;
+      }
+      .foot-links a:hover {
+        color: var(--accent);
+      }
+
+      /* Language switcher (identical in every localized copy) */
+      .lang-switch {
+        position: relative;
+        margin-left: auto;
+        margin-right: 1.25rem;
+      }
+      .lang-switch summary {
+        list-style: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.35rem 0.5rem;
+        border-radius: 8px;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        font-weight: 500;
+        cursor: pointer;
+        user-select: none;
+      }
+      .lang-switch summary::-webkit-details-marker {
+        display: none;
+      }
+      .lang-switch summary:hover,
+      .lang-switch[open] summary {
+        color: var(--text);
+      }
+      .lang-switch summary svg {
+        width: 18px;
+        height: 18px;
+      }
+      .lang-switch ul {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 0.4rem);
+        z-index: 60;
+        list-style: none;
+        margin: 0;
+        padding: 0.35rem;
+        min-width: 10rem;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.35);
+      }
+      .lang-switch li a {
+        display: block;
+        padding: 0.45rem 0.7rem;
+        border-radius: 6px;
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+      .lang-switch li a:hover {
+        background: var(--bg-alt);
+      }
+      .lang-switch li a[aria-current] {
+        color: var(--accent);
+        font-weight: 700;
+      }
+      @media (max-width: 860px) {
+        .lang-switch {
+          margin-right: 0.75rem;
+        }
+      }
+
+      /* Language switcher (identical in every localized copy) */
+      .lang-switch {
+        position: relative;
+        margin-left: auto;
+        margin-right: 1.25rem;
+      }
+      .lang-switch summary {
+        list-style: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.35rem 0.5rem;
+        border-radius: 8px;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        font-weight: 500;
+        cursor: pointer;
+        user-select: none;
+      }
+      .lang-switch summary::-webkit-details-marker {
+        display: none;
+      }
+      .lang-switch summary:hover,
+      .lang-switch[open] summary {
+        color: var(--text);
+      }
+      .lang-switch summary svg {
+        width: 18px;
+        height: 18px;
+      }
+      .lang-switch ul {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 0.4rem);
+        z-index: 60;
+        list-style: none;
+        margin: 0;
+        padding: 0.35rem;
+        min-width: 10rem;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.35);
+      }
+      .lang-switch li a {
+        display: block;
+        padding: 0.45rem 0.7rem;
+        border-radius: 6px;
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+      .lang-switch li a:hover {
+        background: var(--bg-alt);
+      }
+      .lang-switch li a[aria-current] {
+        color: var(--accent);
+        font-weight: 700;
+      }
+      @media (max-width: 860px) {
+        .lang-switch {
+          margin-right: 0.75rem;
+        }
+      }
+      @media (max-width: 400px) {
+        .lang-switch summary span {
+          display: none;
+        }
+      }
+
+      /* Language switcher (identical in every localized copy) */
+      .lang-switch {
+        position: relative;
+        margin-left: auto;
+        margin-right: 1.25rem;
+      }
+      .lang-switch summary {
+        list-style: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.35rem 0.5rem;
+        border-radius: 8px;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        font-weight: 500;
+        cursor: pointer;
+        user-select: none;
+      }
+      .lang-switch summary::-webkit-details-marker {
+        display: none;
+      }
+      .lang-switch summary:hover,
+      .lang-switch[open] summary {
+        color: var(--text);
+      }
+      .lang-switch summary svg {
+        width: 18px;
+        height: 18px;
+      }
+      .lang-switch ul {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 0.4rem);
+        z-index: 60;
+        list-style: none;
+        margin: 0;
+        padding: 0.35rem;
+        min-width: 10rem;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.35);
+      }
+      .lang-switch li a {
+        display: block;
+        padding: 0.45rem 0.7rem;
+        border-radius: 6px;
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+      .lang-switch li a:hover {
+        background: var(--bg-alt);
+      }
+      .lang-switch li a[aria-current] {
+        color: var(--accent);
+        font-weight: 700;
+      }
+      @media (max-width: 860px) {
+        .lang-switch {
+          margin-right: 0.75rem;
+        }
+      }
+      @media (max-width: 540px) {
+        .lang-switch {
+          margin-right: 0.25rem;
+        }
+        .lang-switch summary {
+          padding: 0.35rem;
+        }
+        .lang-switch summary span {
+          display: none;
+        }
+      }
+
+      /* Language switcher (identical in every localized copy) */
+      .lang-switch {
+        position: relative;
+        margin-left: auto;
+        margin-right: 1.25rem;
+      }
+      .lang-switch summary {
+        list-style: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.35rem 0.5rem;
+        border-radius: 8px;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        font-weight: 500;
+        cursor: pointer;
+        user-select: none;
+      }
+      .lang-switch summary::-webkit-details-marker {
+        display: none;
+      }
+      .lang-switch summary:hover,
+      .lang-switch[open] summary {
+        color: var(--text);
+      }
+      .lang-switch summary svg {
+        width: 18px;
+        height: 18px;
+      }
+      .lang-switch ul {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 0.4rem);
+        z-index: 60;
+        list-style: none;
+        margin: 0;
+        padding: 0.35rem;
+        min-width: 10rem;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.35);
+      }
+      .lang-switch li a {
+        display: block;
+        padding: 0.45rem 0.7rem;
+        border-radius: 6px;
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+      .lang-switch li a:hover {
+        background: var(--bg-alt);
+      }
+      .lang-switch li a[aria-current] {
+        color: var(--accent);
+        font-weight: 700;
+      }
+      @media (max-width: 860px) {
+        .lang-switch {
+          margin-right: 0.75rem;
+        }
+      }
+      @media (max-width: 540px) {
+        .lang-switch {
+          margin-right: 0.25rem;
+        }
+        .lang-switch summary {
+          padding: 0.35rem;
+        }
+        .lang-switch summary span {
+          display: none;
+        }
+        /* Room for the globe next to the brand and the header button. */
+        .brand {
+          font-size: 1rem;
+          gap: 0.5rem;
+        }
+        .nav-row .btn {
+          padding-left: 0.85rem;
+          padding-right: 0.85rem;
+          white-space: nowrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-row">
+        <a class="brand" href="landing.uk.html">
+          <svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="512" height="512" rx="112" fill="#2563eb" />
+            <path d="M256 88C336 88 396 94 420 114C442 132 440 170 426 208C400 278 340 372 290 422C271 441 241 441 222 422C172 372 112 278 86 208C72 170 70 132 92 114C116 94 176 88 256 88ZM251.2 165Q251.2 155 261.3 155H269.7C279.8 183.5 310 203.7 325.1 227.2C341.9 254.1 335.2 281 320.1 297.8C325.1 272.6 313.4 252.4 288.2 239C283.1 236.4 278.9 234.8 276.4 233.9V284.2A43.7 31.1 -24 1 1 251.2 267.9Z" fill="#fff" fill-rule="evenodd" />
+          </svg>
+          Band Rehearsal Helper
+        </a>
+        <details class="lang-switch">
+          <summary aria-label="Мова" title="Мова"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" /></svg><span>UA</span></summary>
+          <ul>
+            <li><a href="faq.html" hreflang="en" lang="en">English</a></li>
+            <li><a href="faq.uk.html" hreflang="uk" lang="uk" aria-current="page">Українська</a></li>
+            <li><a href="faq.pl.html" hreflang="pl" lang="pl">Polski</a></li>
+            <li><a href="faq.es.html" hreflang="es" lang="es">Español</a></li>
+            <li><a href="faq.pt.html" hreflang="pt" lang="pt">Português</a></li>
+            <li><a href="faq.ja.html" hreflang="ja" lang="ja">日本語</a></li>
+            <li><a href="faq.hi.html" hreflang="hi" lang="hi">हिन्दी</a></li>
+            <li><a href="faq.bn.html" hreflang="bn" lang="bn">বাংলা</a></li>
+          </ul>
+        </details>
+        <nav class="nav-links">
+          <a href="landing.uk.html#features">Можливості</a>
+          <a href="landing.uk.html#how-it-works">Як це працює</a>
+          <a href="faq.uk.html" class="active">FAQ</a>
+          <a
+            class="nav-github"
+            href="https://github.com/peteichuk/band-rehearsal-helper"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            title="GitHub"
+          >
+            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" /></svg>
+          </a>
+          <a class="btn btn-primary" href="https://peteichuk.github.io/band-rehearsal-helper/">Відкрити</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="wrap page-head">
+      <span class="eyebrow">FAQ</span>
+      <h1>Часті запитання</h1>
+      <p>Як насправді працюють Google Таблиця, метроном, режим гри, сетлисти та ваші локальні дані.</p>
+    </div>
+
+    <main class="wrap">
+      <div class="faq-group">
+        <h2>Початок роботи</h2>
+
+        <details class="faq-item">
+          <summary>
+            Що таке Band Rehearsal Helper?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Безкоштовний вебзастосунок з відкритим кодом для гуртів: тексти з акордами, власні сетлисти та вбудований метроном. Сервера немає — це статичний застосунок, який читає ваші пісні просто з вашої власної Google Таблиці.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            Чи треба щось встановлювати, і чи це платно?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Це безкоштовно й з відкритим кодом, а для перегляду пісень реєстрація не потрібна. Застосунок працює в будь-якому браузері, а на iOS чи Android його можна «Додати на головний екран» і користуватися ним як звичайним застосунком.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            Чи працює він офлайн?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Так — щойно список пісень завантажився, застосунок працює й без зв’язку. Інтернет потрібен лише для того, щоб отримати свіжі дані з вашої Google Таблиці.
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-group">
+        <h2>Пісні й Google Таблиця</h2>
+
+        <details class="faq-item">
+          <summary>
+            Як пісні потрапляють у застосунок?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Застосунок читає публічну Google Таблицю прямо з вашого браузера — без API-ключа й без сервера. Додайте чи змініть рядки в таблиці, і вони одразу з’являться в застосунку. Точну структуру колонок описано в <a href="https://github.com/peteichuk/band-rehearsal-helper#-data-structure-google-sheets">README</a> (англійською).
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            Чим закріплені пісні відрізняються від улюблених?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              <strong>Закріплені</strong> пісні (<code>PinedByDefault</code> у таблиці) показуються вгорі списку для всіх. Будь-хто також може локально закріпити чи відкріпити будь-яку пісню — це змінює порядок лише для вас і ніколи не записується в таблицю. <code>SortingPriority</code> задає порядок серед закріплених пісень (менше значення — вище); незакріплені пісні йдуть за абеткою.
+            </p>
+            <p>
+              <strong>Улюблені</strong> — це пісні, які ви самі позначили зірочкою на своєму пристрої. Щойно ви позначите хоч одну, кнопки «попередня/наступна» на сторінці пісні перемикатимуть між улюбленими, а не між закріпленими.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            Як працює розумний пошук?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Він шукає одночасно за назвою пісні, текстом, мітками, <code>GroupBy</code>, мовою та сетлистами, прощає одруківки, підсвічує збіги й сортує їх за точністю.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            Як працює розпізнавання акордів і транспонування?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Акорди розпізнаються прямо з тексту пісні — головне, щоб у колонці <code>Text</code> між акордами були чіткі пробіли. Після цього пісню можна транспонувати в будь-яку тональність одним дотиком.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            Що за посилання на YouTube / Chordify / Holychords?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Якщо в рядку пісні в таблиці є посилання <code>YouTube</code>, <code>Chordify</code> чи <code>Holychords</code>, на сторінці пісні з’явиться швидкий перехід до нього.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            Що таке режим адміністратора і як отримати доступ до редагування?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Увійдіть через Google у застосунку. Якщо ваш акаунт має право редагувати підключену таблицю, з’являться кнопка «Додати пісню» та значок редагування (олівець) біля кожної пісні — так можна створювати й змінювати пісні, не відкриваючи таблицю. Видалення пісні з інтерфейсу поки не реалізоване — наразі робіть це прямо в таблиці.
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-group">
+        <h2>Метроном</h2>
+
+        <details class="faq-item">
+          <summary>
+            Як працює вбудований метроном?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Це локальний метроном на Web Audio, який одразу бере темп і розмір із колонок <code>BPM</code> і <code>TimeSignature</code> пісні. Він підтримує прості (2/4–5/4), змішані (5/8, 7/8, 8/8, 10/8, 11/8, 13/8) і складні (6/8, 9/8, 12/8 та їхні варіанти з тріольним відчуттям <code>♩.</code>) розміри — у розмірах на <code>/8</code> він клацає кожну восьму з правильним інтервалом, а не рахує їх як <code>/4</code>.
+            </p>
+            <p>
+              Оберіть будь-який акцентний патерн, який пропонує розмір (акцент вимкнено, увімкнено або групування саме для цього розміру, як-от 3+3+2+2+2), і будь-який з кількох звуків кліку.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            Коли насправді зберігаються мої зміни темпу, розміру, акцентів і звуку?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Лише після натискання <strong>Зберегти</strong> — тоді вони стають запам’ятованим пресетом метронома для цієї пісні. Незбережені зміни відкидаються, коли ви виходите з пісні. <strong>Скинути</strong> видаляє збережений пресет і повертає значення пісні з таблиці.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            Чи можна вивести клацання метронома на інший динамік?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Так — через значок динаміка в метрономі або в Налаштуваннях можна спрямувати клацання на конкретний пристрій виводу (наприклад, USB-інтерфейс чи Bluetooth-колонку) замість системного. Це працює лише в браузерах на Chromium (Chrome/Edge, на комп’ютері чи Android). Якщо обраний пристрій не підключено, звук іде на системний пристрій, і застосунок про це попереджає; якщо пристрій підключається чи відключається під час відтворення, звук автоматично перемикається (або зупиняється).
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            Чи може метроном блимати екраном, і що означає стрілка, яка гойдається в шапці?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Так — необов’язковий <strong>візуальний метроном</strong> (кнопка-блискавка в метрономі або Налаштування → Метроном) підсвічує краї екрана на кожну долю, яскравіше на сильних долях. У Налаштуваннях оберіть <strong>Ледь помітний</strong>, <strong>Звичайний</strong> або <strong>Сильний</strong> — сильне світіння видно навіть з іншого кінця сцени.
+            </p>
+            <p>
+              Поки метроном працює, стрілка на значку метронома в шапці гойдається в такт — праворуч на одну долю, ліворуч на наступну, як у справжнього метронома. Торкніться цієї кнопки один раз, щоб <strong>зупинити</strong> метроном; торкніться ще раз, щоб відкрити вікно метронома.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            Що відбувається з метрономом, коли я перемикаюся на іншу пісню?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Він продовжує працювати й просто бере темп, розмір і звук нової пісні — якщо в неї є власний темп (<code>BPM</code> у таблиці або збережений пресет). Якщо немає, метроном <strong>зупиняється</strong> й показує про це повідомлення — щоб не клацати в темпі за замовчуванням, поки гурт починає не те.
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-group">
+        <h2>Режим гри</h2>
+
+        <details class="faq-item">
+          <summary>
+            Що таке режим гри?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Спрощений «сценічний» вигляд пісні з кнопками, достатньо великими, щоб влучити в них пальцем посеред пісні. Відкрийте пісню й торкніться зеленої кнопки з масками в шапці, поруч із метрономом (поза піснею вона неактивна). Шапка, кнопки й меню пісні та редагування нотаток ховаються; текст і акорди займають увесь екран. Рядки з акордами показуються завжди, навіть якщо зазвичай ви їх приховуєте.
+            </p>
+            <p>
+              Торкніться пісні, щоб показати чи сховати панель керування внизу — вона з’являється, коли ви входите в режим, і сама ховається за кілька секунд. <strong>✕</strong> на панелі виходить з режиму гри (і зупиняє метроном, якщо він працював).
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            Як перемикати пісні в режимі гри?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Великими кнопками <strong>Попередня</strong> / <strong>Наступна</strong> на панелі — але їх треба <strong>утримати</strong> якусь мить: кнопка заповнюється, як індикатор прогресу, і спрацьовує, лише коли заповниться. Відпустите раніше — нічого не станеться. Так зроблено навмисно, щоб випадковий дотик посеред пісні ніколи не перегорнув сторінку; з тієї ж причини свайпи між піснями в режимі гри вимкнено.
+            </p>
+            <p>
+              Якщо з якогось боку пісні немає, кнопка лишається, але стає сірою. Пісні, відкриті із сетлиста, пронумеровані, наприклад <code>№3/12 Назва пісні</code> (місце в сетлисті та його довжина).
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            Чому велика кнопка метронома сіра, а замість темпу — червона риска?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              У цієї пісні немає власного темпу — ні <code>BPM</code> у таблиці, ні збереженого пресету метронома, — тож метроном просто клацав би в темпі за замовчуванням. Кнопку вимкнено навмисно, щоб ви випадково не запустили не той метроном. Додайте <code>BPM</code> у таблицю або задайте темп у метрономі й натисніть <strong>Зберегти</strong> — і кнопка стане активною.
+            </p>
+            <p>
+              Якщо метроном уже працює, кнопка лишається активною, щоб його можна було зупинити.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            Як працює автопрокрутка?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Кнопка зі стрілкою на панелі запускає прокрутку тексту; коли вона увімкнена, <strong>−</strong> і <strong>+</strong> змінюють швидкість у межах 7 рівнів (3 — комфортний темп читання, 1 — ледь повзе, для повільних пісень). Прокрутіть сторінку вручну будь-коли — автопрокрутка на мить зупиниться, а потім продовжить з того місця, де ви залишили сторінку. Вона ніколи вам не заважає й не блокує сторінку внизу.
+            </p>
+            <p>
+              Вона вимикається, коли ви змінюєте пісню чи виходите з режиму гри, тож нова пісня ніколи не почне прокручуватися сама.
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-group">
+        <h2>Сетлисти й ваші локальні дані</h2>
+
+        <details class="faq-item">
+          <summary>
+            Що таке сетлисти?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Ваші власні локальні плейлисти з будь-яких пісень каталогу; перемикаються на нижній панелі вкладок (Бібліотека/Сетлисти). Відкрийте сетлист, щоб переглядати, додавати чи прибирати пісні; якщо відкрити пісню із сетлиста, кнопки «попередня/наступна» йдуть за порядком цього сетлиста, а не за улюбленими, і пісня отримує номер за своїм місцем у ньому (<code>№3/12</code>; у сетлисті з однієї пісні номерів немає). Нові пісні завжди додаються в кінець.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            Як змінити порядок пісень у сетлисті?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Візьміть пісню за ручку й перетягніть на нове місце — решта пісень розсуваються на ходу, а порядок зберігається лише тоді, коли ви відпустите. Також можна просто ввести номер позиції в рядку пісні, щоб одразу перемістити її туди.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            Як поділитися сетлистом з гуртом?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Поділіться окремим сетлистом через значок у його рядку або виберіть кілька на сторінці «Сетлисти» (Експорт → позначки → Експорт), щоб зібрати їх в один файл — за бажанням разом із нотатками до рядків/міток, виборами тональності/капо та пресетами метронома лише для цих пісень.
+            </p>
+            <p>
+              Якщо у файлі є сетлист із назвою, що вже існує на цьому пристрої, під час імпорту для кожного такого сетлиста з’явиться вибір: Скасувати / Об’єднати / Замінити (з опцією «Застосувати до всіх»). Об’єднання додає імпортовані дані поверх наявних, і імпортоване значення перемагає лише там, де щось збігається.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            Що таке нотатки до рядків і міток?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Торкніться будь-якого рядка тексту чи акордів або мітки розділу, як-от «Chorus»/«Intro», щоб додати особисту підказку (наприклад, «тут я вступаю»). Вона одразу з’являється під рядком чи міткою — і зберігається лише у вашому браузері, на цьому пристрої, ніколи не потрапляючи в спільну таблицю.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            Чи можна зробити резервну копію або перенести мої локальні налаштування?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Так, у Налаштуваннях — експортуйте улюблені, закріплені перевизначення, мітки, вибори тональності/капо, нотатки до рядків, сетлисти, налаштування вигляду за замовчуванням і пресети метронома одним JSON-файлом, обравши, які саме категорії включити. Під час імпорту можна ввімкнути лише ті категорії, які справді є у файлі, і вони об’єднуються з наявними даними, а не перезаписують їх.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            Чи синхронізуються мої локальні дані між пристроями автоматично?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Поки що ні — улюблені, закріплення, сетлисти, нотатки й вигляд зберігаються окремо на кожному пристрої, у локальному сховищі браузера. Тим часом використовуйте Налаштування → Резервна копія, щоб експортувати дані на одному пристрої й імпортувати на іншому. Автоматична синхронізація між пристроями є в <a href="https://github.com/peteichuk/band-rehearsal-helper#-roadmap">планах розвитку</a>.
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-group">
+        <h2>Вигляд і перегляд</h2>
+
+        <details class="faq-item">
+          <summary>
+            Чи можна подивитися, як грати акорд?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Так — торкніться будь-якого акорду в пісні, щоб відкрити його аплікатуру (інструмент обирається, а діаграми вимикаються в Налаштуваннях). Підтримуються: гітара (стандартний стрій, Drop D або DADGAD), укулеле, мандоліна, банджо, бас-гітара (4 чи 5 струн) і фортепіано. Також можна показати всі акорди пісні діаграмами під нею або маленьку діаграму просто біля кожного акорду, з регульованим розміром. У режимі гри дотик до акорду не відкриває діаграму — він лише показує чи ховає панель керування.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            Чи всі діаграми акордів точні?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Діаграми для гітари (стандартний стрій), укулеле й фортепіано беруться з перевіреної бази акордів і охоплюють широкий набір типів акордів. Діаграми для мандоліни, банджо, бас-гітари (4 і 5 струн), а також для гітари в строях Drop D і DADGAD — <strong>експериментальні</strong>: застосунок генерує їх з нот акорду й строю інструмента, підбираючи зручні аплікатури (у межах чотирьох ладів, не більше чотирьох пальців, баре на найнижчому ладу). Зазвичай вони зручні для гри й правильні, але можуть відрізнятися від знайомих вам аплікатур, якоїсь звичної форми може не бути, і поки що ці інструменти охоплюють менше типів акордів (мажор, мінор, 7, m7, maj7, dim, aug, sus2, sus4 і 6 — для інших показується «Немає діаграми для цього акорду»). На бас-гітарі діаграми показують звуки акорду на грифі, а не повні акорди. Якщо діаграма здається неправильною, довіряйте вуху й рукам — а вибір іншої аплікатури (див. нижче) дозволяє обрати іншу форму.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            Чи можна обрати іншу аплікатуру акорду?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Так — якщо в акорду кілька аплікатур (на всіх інструментах, крім фортепіано), у вікні діаграми їх можна гортати. Оберіть, де діє вибір (усі пісні, лише ця пісня або ця пісня до перезавантаження), і натисніть «Зберегти»; «Скинути» прибирає вибір лише для обраної області, а вікно відкривається з тією областю, яка зараз визначає аплікатуру. Налаштування → Позиції акордів показує всі збережені вибори для кожного інструмента як діаграми <em>стандартна → обрана</em>, дозволяє видаляти їх по одному або скинути цілий інструмент, а окрема кнопка «Скинути» очищує їх для всіх інструментів. Їх також можна включити в резервну копію — ця опція за замовчуванням вимкнена.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            Чи можна змінити розмір шрифту, кількість колонок або приховати акорди чи текст?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Так — у Налаштуваннях можна задати бажаний розмір шрифту й розкладку колонок (наприклад, розділити пісню на колонки куплет/приспів), окремо для вертикальної й горизонтальної орієнтації, з живим попереднім переглядом. Також можна повністю вимкнути акорди чи текст для чистішого вигляду. Масштаб чи колонки, змінені на сторінці окремої пісні, діють лише для неї й не чіпають ваші загальні налаштування.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            Чи перемикається темна тема автоматично разом із пристроєм?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Так, вона автоматично йде за світлою чи темною темою вашої ОС — зручно і на темній сцені, і в яскравій кімнаті.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            Якими мовами доступний інтерфейс застосунку?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              English, Українська, Polski, 日本語, Español, Português (Brasil), हिन्दी і বাংলা — за замовчуванням мова береться з браузера чи ОС, а змінити її можна будь-коли в Налаштування → Мова. Перекладається лише інтерфейс застосунку; вміст пісень (тексти, назви, мітки) завжди лишається точно таким, як у таблиці.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            Чи можна надрукувати тексти й акорди або поділитися піснею?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Так — є охайні стилі друку для паперової копії та кнопка «Поділитися» для окремої пісні чи відфільтрованого списку.
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-group">
+        <h2>Конфіденційність</h2>
+
+        <details class="faq-item">
+          <summary>
+            Де зберігаються мої дані і що передається під час входу через Google?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Серверної бази даних немає — усе локальне (улюблені, закріплення, нотатки, сетлисти, налаштування) зберігається лише у вашому браузері, на вашому пристрої. Подробиці, зокрема що саме запитує вхід через Google і навіщо, — у <a href="privacy.html">Політиці конфіденційності</a> (англійською).
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-cta">
+        <p>Не знайшли відповіді?</p>
+        <a
+          class="btn btn-primary"
+          href="https://github.com/peteichuk/band-rehearsal-helper/issues"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Запитайте на GitHub
+        </a>
+      </div>
+    </main>
+
+    <footer>
+      <div class="foot-row">
+        <span>&copy; 2026 Michael Peteichuk — Band Rehearsal Helper</span>
+        <div class="foot-links">
+          <a href="landing.uk.html">Головна</a>
+          <a href="privacy.html">Конфіденційність</a>
+          <a href="terms.html">Умови</a>
+          <a href="https://github.com/peteichuk/band-rehearsal-helper">GitHub</a>
+        </div>
+      </div>
+    </footer>
+    <script>
+      // Closes the language menu on a click outside it or on Escape.
+      (function () {
+        var menu = document.querySelector('.lang-switch');
+        if (!menu) return;
+        document.addEventListener('click', function (event) {
+          if (menu.open && !menu.contains(event.target)) menu.open = false;
+        });
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape') menu.open = false;
+        });
+      })();
+    </script>
+  </body>
+</html>

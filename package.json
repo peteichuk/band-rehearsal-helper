@@ -9,6 +9,8 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "generate:chords": "node scripts/generate-chord-dbs.mjs && prettier --write \"src/lib/chords/*Chords.json\"",
+    "generate:static-i18n": "node scripts/static-i18n/index.mjs generate",
+    "check:static-i18n": "node scripts/static-i18n/index.mjs check",
     "release": "commit-and-tag-version",
     "release:patch": "npm run release -- --release-as patch",
     "release:minor": "npm run release -- --release-as minor",

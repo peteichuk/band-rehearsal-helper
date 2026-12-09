@@ -37,8 +37,12 @@ yarn-error.log*
 # vercel
 .vercel
 
-# AI assistants (personal settings; shared agent docs are AGENTS.md / ARCHITECTURE.md)
-.claude
+# AI assistants: local settings stay private, shared skills/settings are committed
+.claude/settings.local.json
+CLAUDE.local.md
+
+# private research notes (public overviews live in design-notes/)
+/notes/
 
 # typescript
 *.tsbuildinfo

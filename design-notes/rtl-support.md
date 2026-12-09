@@ -1,6 +1,6 @@
 # Right-to-left languages (Arabic, Hebrew)
 
-> Maintainer notes with the research details: `.claude/notes/rtl-support.md`
+> Maintainer notes with the research details: `notes/rtl-support.md`
 > (private, not in the repo).
 
 **Status:** planned, not started.
