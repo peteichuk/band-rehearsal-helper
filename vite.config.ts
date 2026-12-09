@@ -56,7 +56,11 @@ export default defineConfig({
       ],
       manifest: {
         name: 'Band Rehearsal Helper',
-        short_name: 'BandHelper',
+        short_name: 'Band Rehearsal Helper',
+        description:
+          'Lyrics with chords, transposition, setlists and a metronome for your band — straight from a shared Google Sheet.',
+        lang: 'en',
+        categories: ['music', 'productivity', 'utilities'],
         // No start_url: the plugin defaults it to the base path, but that makes every
         // "Add to Home Screen" open the bare app, losing the current ?tableId=... . Omitting
         // it (vite-plugin-pwa drops undefined keys from the written JSON) makes iOS

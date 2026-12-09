@@ -14,7 +14,7 @@ interface ShareModalProps {
   title: string | null;
 }
 
-const APP_NAME = 'Band Rehearsal helper app';
+const APP_NAME = 'Band Rehearsal Helper';
 
 export function ShareModal({ open, onOpenChange, title }: ShareModalProps) {
   const { t } = useTranslation();

@@ -15,9 +15,32 @@
     <meta property="og:url" content="https://peteichuk.github.io/band-rehearsal-helper/landing.html" />
     <meta property="og:title" content="Band Rehearsal Helper — chords, setlists &amp; metronome for your band" />
     <meta property="og:description" content="A free, serverless web app for bands: chords, lyrics, setlists and a built-in metronome, backed by a Google Sheet you already own." />
-    <meta property="og:image" content="https://peteichuk.github.io/band-rehearsal-helper/images/icon-512.png" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://peteichuk.github.io/band-rehearsal-helper/images/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Band Rehearsal Helper — chords, setlists &amp; metronome for your band" />
+    <meta name="twitter:description" content="A free, serverless web app for bands: chords, lyrics, setlists and a built-in metronome, backed by a Google Sheet you already own." />
+    <meta name="twitter:image" content="https://peteichuk.github.io/band-rehearsal-helper/images/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Band Rehearsal Helper — lyrics with chords, setlists and a metronome for your band" />
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+    <meta name="theme-color" content="#2563eb" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Band Rehearsal Helper",
+        "url": "https://peteichuk.github.io/band-rehearsal-helper/",
+        "description": "A free, serverless web app for bands: chords, lyrics, setlists and a built-in metronome, backed by a Google Sheet you already own.",
+        "applicationCategory": "MusicApplication",
+        "operatingSystem": "Any (web browser)",
+        "image": "https://peteichuk.github.io/band-rehearsal-helper/images/icon-512.png",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Person", "name": "Michael Peteichuk" }
+      }
+    </script>
     <link
       href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap"
       rel="stylesheet"
@@ -785,8 +808,8 @@
                 <path d="M10 38H32L26 8H16L10 38Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" style="color: var(--text-muted)" />
                 <line x1="21" y1="38" x2="21" y2="38" />
                 <g class="metronome-needle">
-                  <line x1="21" y1="38" x2="21" y2="12" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" />
-                  <circle cx="21" cy="38" r="2.5" fill="var(--accent)" />
+                  <line x1="21" y1="38" x2="21" y2="12" style="stroke: var(--accent)" stroke-width="2.5" stroke-linecap="round" />
+                  <circle cx="21" cy="38" r="2.5" style="fill: var(--accent)" />
                 </g>
               </svg>
               <div class="metronome-bpm"><b>100</b> BPM &middot; tap to play</div>

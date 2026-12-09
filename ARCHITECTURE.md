@@ -213,7 +213,8 @@ in code, add the key everywhere, `uk.json` included.
   (`favicon.svg`, `favicon-white.svg`, `icon-512.png`,
   `icon-maskable-512.png`, `apple-touch-icon.png`),
   `src/assets/favicon-white.svg` (header), the splash, and the `.brand` SVG in
-  `landing.html`/`faq.html` — change them all together.
+  `landing.html`/`faq.html`, and the link-preview image
+  `public/images/og-image.jpg` (1200×630) — change them all together.
 
 ## Static pages (`public/*.html`)
 
