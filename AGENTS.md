@@ -51,3 +51,31 @@ If you change `src/` without rebuilding `docs/`, the live site silently keeps se
 ## Git commits
 
 Never commit. The user commits everything themselves.
+
+## Agents
+
+Claude Code subagents live in `.claude/agents/`. The owner wants work split
+this way, so delegate without being asked:
+
+| Task                                                | Who          |
+| :-------------------------------------------------- | :----------- |
+| Research and plan for a large or unclear change     | `architect`  |
+| Writing code                                        | main session |
+| Several new strings, or landing/FAQ text changes    | `translator` |
+| Review of a non-trivial change, before handing over | `reviewer`   |
+
+- Do small things in the main session (a one-line fix, one or two strings, a
+  question about the code): a subagent starts cold and costs more.
+- A large feature goes `architect` → the owner approves the plan → code →
+  `translator` → `reviewer`.
+- Subagents don't see the conversation: pass them the goal, the decisions made
+  and the plan's path.
+- Don't run agents that edit the same files in parallel.
+
+## Third-party skills
+
+`grill-me`, `grilling`, `diagnosing-bugs` and `writing-for-agents` in
+`.claude/skills/` are copied unchanged from `mattpocock/skills` (MIT, commit
+`1fffdf0`). This file wins where they disagree: in `diagnosing-bugs`, keep the
+reproduction script as a throwaway outside the repo instead of adding a
+regression test.
