@@ -11,8 +11,9 @@
     "deny": [
       "Edit(docs/**)",
       "Bash(rm -rf *)",
-      "Bash(git push -force *)",
-      "Bash(git reset -hard *)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git reset --hard *)",
       "Bash(sudo rm *)",
       "Bash(chmod 777 *)",
       "Bash(curl * | bash)",

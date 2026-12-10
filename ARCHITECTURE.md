@@ -70,10 +70,11 @@ All of them are viewed/reset in Settings → My data
 via `settingsBackupFormat.ts`, `songSettingsTransfer.ts` (per song) and
 `setlistFileTransfer.ts` (per setlist).
 
-**New category:** copy this shape — store + hook + wiring in
-`SettingsMyDataSection.tsx` and `SettingsBackupSection.tsx`.
-`metronomePresets.ts` is the reference, including how bulk import merges
-(`deepMerge.ts`).
+**New category:** copy this shape rather than inventing a new one — store (with
+a `reset*` function) + hook + wiring in `SettingsMyDataSection.tsx` and
+`SettingsBackupSection.tsx`; a per-song list also gets a value in
+`SongListCategory`. `metronomePresets.ts` is the reference, including how bulk
+import merges (`deepMerge.ts`).
 
 ## Metronome (`src/components/metronome/`)
 
@@ -186,10 +187,10 @@ separators are off — keys are whole sentences).
 Rules, checked by `npm run check:locales`:
 
 - Every added/renamed/removed `t('…')` key changes **all 7 files** in the same
-  commit — even when the text is identical to English. (Updating only
+  change — even when the text is identical to English. (Updating only
   `uk.json` once broke a feature in 6 locales.)
 - All files have the **same keys in the same order** (following `uk.json`),
-  so they also have the same line count.
+  so they also have the same line count (the owner checks it with `wc -l`).
 - Plural keys carry the full family in every locale, contiguous: `_one`,
   `_few`, `_many`, `_other`, then the base key — even where CLDR doesn't use a
   form (fill it with the nearest used form, usually `other`).

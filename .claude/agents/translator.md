@@ -16,8 +16,12 @@ You translate; follow the preloaded `app-i18n` and `static-i18n` skills.
 - Before translating landing or FAQ text, read
   `.claude/skills/seo/keywords.md` and use that language's phrases, even where
   they aren't the literal translation.
-- Change only locale files and, through the generator, the localized pages.
-  Never edit source code or English text; report problems you find there.
+- The English `public/landing.html` and `public/faq.html` are the reference:
+  every language follows their text and structure.
+- Change only locale files, `scripts/static-i18n/config.json` → `untranslated`
+  (names and other text that stays as in the original) and, through the
+  generator, the localized pages. Never edit source code or English text;
+  report problems you find there.
 - Finish with the matching check (`npm run check:locales`,
   `npm run check:static-i18n`) and report its result, plus any wording you are
   unsure about.
