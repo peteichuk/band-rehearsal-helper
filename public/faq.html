@@ -6,7 +6,7 @@
     <title>FAQ — Band Rehearsal Helper</title>
     <meta
       name="description"
-      content="Answers to common questions about Band Rehearsal Helper: Google Sheets setup, the metronome, setlists, local data and more."
+      content="Answers to common questions about Band Rehearsal Helper: Google Sheets setup, chord transposition, the metronome, setlists, offline use, local data and more."
     />
     <!-- Link previews (Telegram, Viber, WhatsApp, Slack, social). -->
     <link rel="canonical" href="https://peteichuk.github.io/band-rehearsal-helper/faq.html" />
@@ -31,11 +31,11 @@
     <meta property="og:site_name" content="Band Rehearsal Helper" />
     <meta property="og:url" content="https://peteichuk.github.io/band-rehearsal-helper/faq.html" />
     <meta property="og:title" content="FAQ — Band Rehearsal Helper" />
-    <meta property="og:description" content="Answers to common questions about Band Rehearsal Helper: Google Sheets setup, the metronome, setlists, local data and more." />
+    <meta property="og:description" content="Answers to common questions about Band Rehearsal Helper: Google Sheets setup, chord transposition, the metronome, setlists, offline use, local data and more." />
     <meta property="og:image" content="https://peteichuk.github.io/band-rehearsal-helper/images/og-image.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="FAQ — Band Rehearsal Helper" />
-    <meta name="twitter:description" content="Answers to common questions about Band Rehearsal Helper: Google Sheets setup, the metronome, setlists, local data and more." />
+    <meta name="twitter:description" content="Answers to common questions about Band Rehearsal Helper: Google Sheets setup, chord transposition, the metronome, setlists, offline use, local data and more." />
     <meta name="twitter:image" content="https://peteichuk.github.io/band-rehearsal-helper/images/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -679,8 +679,7 @@
           <div class="faq-answer">
             <p>
               A free, open-source web app for bands: lyrics with chords, custom setlists, and a
-              built-in metronome. There's no backend — it's a static app that reads your songs
-              straight out of a Google Sheet you already own.
+              built-in metronome. There's no backend — it's a static app that uses Google Sheets as a database, reading your songs straight out of a spreadsheet you already own.
             </p>
           </div>
         </details>
@@ -706,8 +705,9 @@
           </summary>
           <div class="faq-answer">
             <p>
-              Yes — once a song list has loaded, the app keeps working without a signal. The only
-              thing that needs a connection is fetching fresh data from your Google Sheet.
+              Yes — once a song list has loaded, offline use just works: the app keeps going without a
+              signal. The only thing that needs a connection is fetching fresh data from your Google
+              Sheet.
             </p>
           </div>
         </details>
@@ -724,7 +724,8 @@
           <div class="faq-answer">
             <p>
               The app reads a public Google Sheet directly from your browser — no API key, no
-              backend. Add or edit rows in the sheet and they show up in the app right away. See the
+              backend. Add or edit rows in your Google Sheet songbook and they show up in the app right
+              away. To set one up, see the
               <a href="https://github.com/peteichuk/band-rehearsal-helper#-data-structure-google-sheets">README</a>
               for the exact column layout.
             </p>
@@ -774,7 +775,7 @@
             <p>
               Chords are parsed straight out of the lyrics text — just make sure there are clear
               spaces between chord symbols in the sheet's <code>Text</code> column. Once parsed, you
-              can transpose a song to any key with one tap.
+              can transpose a song to any key with one tap, or pick a capo position instead.
             </p>
           </div>
         </details>

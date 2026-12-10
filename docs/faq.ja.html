@@ -6,7 +6,7 @@
     <title>よくある質問 — Band Rehearsal Helper</title>
     <meta
       name="description"
-      content="Band Rehearsal Helper のよくある質問への回答：Google スプレッドシートの設定、メトロノーム、セットリスト、ローカルデータなど。"
+      content="Band Rehearsal Helper のよくある質問への回答：Google スプレッドシートの設定、コードの移調、メトロノーム、セットリスト、オフライン利用、ローカルデータなど。"
     />
     <!-- Link previews (Telegram, Viber, WhatsApp, Slack, social). -->
     <link rel="canonical" href="https://peteichuk.github.io/band-rehearsal-helper/faq.ja.html" />
@@ -31,11 +31,11 @@
     <meta property="og:site_name" content="Band Rehearsal Helper" />
     <meta property="og:url" content="https://peteichuk.github.io/band-rehearsal-helper/faq.ja.html" />
     <meta property="og:title" content="よくある質問 — Band Rehearsal Helper" />
-    <meta property="og:description" content="Band Rehearsal Helper のよくある質問への回答：Google スプレッドシートの設定、メトロノーム、セットリスト、ローカルデータなど。" />
+    <meta property="og:description" content="Band Rehearsal Helper のよくある質問への回答：Google スプレッドシートの設定、コードの移調、メトロノーム、セットリスト、オフライン利用、ローカルデータなど。" />
     <meta property="og:image" content="https://peteichuk.github.io/band-rehearsal-helper/images/og-image.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="よくある質問 — Band Rehearsal Helper" />
-    <meta name="twitter:description" content="Band Rehearsal Helper のよくある質問への回答：Google スプレッドシートの設定、メトロノーム、セットリスト、ローカルデータなど。" />
+    <meta name="twitter:description" content="Band Rehearsal Helper のよくある質問への回答：Google スプレッドシートの設定、コードの移調、メトロノーム、セットリスト、オフライン利用、ローカルデータなど。" />
     <meta name="twitter:image" content="https://peteichuk.github.io/band-rehearsal-helper/images/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -678,7 +678,7 @@
           </summary>
           <div class="faq-answer">
             <p>
-              バンド向けの無料オープンソースのウェブアプリです。コード付き歌詞、自分のセットリスト、内蔵メトロノームを備えています。バックエンドはなく、お手持ちの Google スプレッドシートから直接曲を読み込む静的アプリです。
+              バンド向けの無料オープンソースのウェブアプリです。コード付き歌詞、自分のセットリスト、内蔵メトロノームを備えています。サーバー不要の静的アプリで、Google スプレッドシートをデータベースにして、お手持ちのシートから直接曲を読み込みます。
             </p>
           </div>
         </details>
@@ -702,7 +702,7 @@
           </summary>
           <div class="faq-answer">
             <p>
-              はい。曲リストを一度読み込めば、電波がなくても使い続けられます。通信が必要なのは、Google スプレッドシートから新しいデータを取得するときだけです。
+              はい、曲リストを一度読み込めば、オフラインで使うのも問題ありません。電波がなくてもそのまま使えます。通信が必要なのは、Google スプレッドシートから新しいデータを取得するときだけです。
             </p>
           </div>
         </details>
@@ -718,7 +718,7 @@
           </summary>
           <div class="faq-answer">
             <p>
-              アプリは公開された Google スプレッドシートをブラウザから直接読み込みます。API キーもバックエンドも不要です。シートの行を追加・編集すると、すぐアプリに反映されます。列の正確な構成は <a href="https://github.com/peteichuk/band-rehearsal-helper#-data-structure-google-sheets">README</a>（英語）をご覧ください。
+              アプリは公開された Google スプレッドシートをブラウザから直接読み込みます。API キーもバックエンドも不要です。Google スプレッドシートの歌本の行を追加・編集すると、すぐアプリに反映されます。設定方法と列の正確な構成は <a href="https://github.com/peteichuk/band-rehearsal-helper#-data-structure-google-sheets">README</a>（英語）をご覧ください。
             </p>
           </div>
         </details>
@@ -757,7 +757,7 @@
           </summary>
           <div class="faq-answer">
             <p>
-              コードは歌詞テキストから直接読み取ります。シートの <code>Text</code> 列でコード記号の間にはっきりとスペースを入れてください。認識後はワンタップでどのキーにも移調できます。
+              コードは歌詞テキストから直接読み取ります。シートの <code>Text</code> 列でコード記号の間にはっきりとスペースを入れてください。認識後はワンタップでどのキーにも移調でき、代わりにカポの位置を選ぶこともできます。
             </p>
           </div>
         </details>

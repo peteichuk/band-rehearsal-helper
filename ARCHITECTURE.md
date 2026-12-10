@@ -245,7 +245,13 @@ English text left untranslated, structure differences and stale output.
 
 **New language:** add it to `config.json` → `languages`, run
 `node scripts/static-i18n/index.mjs add-lang <code>`, fill the file, generate,
-check.
+check, and add a link to the language list inside `#root` in `index.html`.
+
+**SEO** — `npm run check:seo` (`scripts/check-seo.mjs`) checks title and
+description (present and unique per page), H1, canonical and the sitemap for
+`index.html` and `public/*.html`; the rules and target phrases are in the `seo` skill.
+`index.html` keeps static text inside `#root` for crawlers and no-JS visitors
+(React replaces it on mount), and the app's own H1 is in `SongListPage.tsx`.
 
 ## Misc
 

@@ -10,7 +10,7 @@
     />
     <meta
       name="keywords"
-      content="band rehearsal, chords, lyrics, chord sheet, setlist, transpose, capo, metronome, worship team, Google Sheets, songbook"
+      content="band rehearsal, chords, lyrics, chord sheet, setlist, transpose, capo, metronome, worship team, Google Sheets, songbook, band rehearsal app, chords and lyrics, transpose chords, setlist app, Google Sheets songbook, band song library, chord diagrams, guitar chords, ukulele chords, piano chords, auto-scroll lyrics, print chord sheets, share setlist, web app without database, no backend, offline, free, no sign-up"
     />
     <meta name="author" content="Michael Peteichuk" />
     <meta name="application-name" content="Band Rehearsal Helper" />
@@ -495,6 +495,15 @@
         }
       }
     </style>
+    <!-- Without JavaScript nothing would ever remove the splash. -->
+    <noscript
+      ><style>
+        #splash,
+        #splash-flier {
+          display: none;
+        }
+      </style></noscript
+    >
   </head>
   <body
     class="font-sans bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors"
@@ -870,18 +879,30 @@
       <svg viewBox="0 0 512 512"><use href="#splash-pick" fill="currentColor" /></svg>
     </div>
     <noscript>
+      <p>This app needs JavaScript.</p>
+    </noscript>
+    <!-- Static text for crawlers and no-JS visitors; React replaces it on mount. -->
+    <div id="root">
       <h1>Band Rehearsal Helper</h1>
       <p>
-        Free web app for bands: lyrics with chords, transposition, setlists and a built-in metronome
-        — straight from a shared Google Sheet. No sign-up, works offline.
+        Free web app for bands: a song library with lyrics and chords, transposition, setlists and a
+        built-in metronome — straight from a shared Google Sheet. No sign-up, works offline.
       </p>
       <p>
-        This app needs JavaScript. Learn more on the
-        <a href="landing.html">Band Rehearsal Helper home page</a> or read the
+        Learn more on the <a href="landing.html">Band Rehearsal Helper home page</a> or read the
         <a href="faq.html">FAQ</a>.
       </p>
-    </noscript>
-    <div id="root"></div>
+      <!-- The server can't pick a language, so offer the localized landing pages. -->
+      <p>
+        <a href="landing.uk.html" hreflang="uk" lang="uk">Українська</a> ·
+        <a href="landing.pl.html" hreflang="pl" lang="pl">Polski</a> ·
+        <a href="landing.es.html" hreflang="es" lang="es">Español</a> ·
+        <a href="landing.pt.html" hreflang="pt" lang="pt">Português</a> ·
+        <a href="landing.ja.html" hreflang="ja" lang="ja">日本語</a> ·
+        <a href="landing.hi.html" hreflang="hi" lang="hi">हिन्दी</a> ·
+        <a href="landing.bn.html" hreflang="bn" lang="bn">বাংলা</a>
+      </p>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -6,7 +6,7 @@
     <title>প্রায়শই জিজ্ঞাসিত প্রশ্ন — Band Rehearsal Helper</title>
     <meta
       name="description"
-      content="Band Rehearsal Helper নিয়ে সাধারণ প্রশ্নের উত্তর: Google Sheets সেটআপ, মেট্রোনোম, সেটলিস্ট, লোকাল ডেটা ও আরও অনেক কিছু।"
+      content="Band Rehearsal Helper নিয়ে সাধারণ প্রশ্নের উত্তর: Google Sheets সেটআপ, কর্ড ট্রান্সপোজ, মেট্রোনোম, সেটলিস্ট, অফলাইন ব্যবহার, লোকাল ডেটা ও আরও অনেক কিছু।"
     />
     <!-- Link previews (Telegram, Viber, WhatsApp, Slack, social). -->
     <link rel="canonical" href="https://peteichuk.github.io/band-rehearsal-helper/faq.bn.html" />
@@ -31,11 +31,11 @@
     <meta property="og:site_name" content="Band Rehearsal Helper" />
     <meta property="og:url" content="https://peteichuk.github.io/band-rehearsal-helper/faq.bn.html" />
     <meta property="og:title" content="প্রায়শই জিজ্ঞাসিত প্রশ্ন — Band Rehearsal Helper" />
-    <meta property="og:description" content="Band Rehearsal Helper নিয়ে সাধারণ প্রশ্নের উত্তর: Google Sheets সেটআপ, মেট্রোনোম, সেটলিস্ট, লোকাল ডেটা ও আরও অনেক কিছু।" />
+    <meta property="og:description" content="Band Rehearsal Helper নিয়ে সাধারণ প্রশ্নের উত্তর: Google Sheets সেটআপ, কর্ড ট্রান্সপোজ, মেট্রোনোম, সেটলিস্ট, অফলাইন ব্যবহার, লোকাল ডেটা ও আরও অনেক কিছু।" />
     <meta property="og:image" content="https://peteichuk.github.io/band-rehearsal-helper/images/og-image.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="প্রায়শই জিজ্ঞাসিত প্রশ্ন — Band Rehearsal Helper" />
-    <meta name="twitter:description" content="Band Rehearsal Helper নিয়ে সাধারণ প্রশ্নের উত্তর: Google Sheets সেটআপ, মেট্রোনোম, সেটলিস্ট, লোকাল ডেটা ও আরও অনেক কিছু।" />
+    <meta name="twitter:description" content="Band Rehearsal Helper নিয়ে সাধারণ প্রশ্নের উত্তর: Google Sheets সেটআপ, কর্ড ট্রান্সপোজ, মেট্রোনোম, সেটলিস্ট, অফলাইন ব্যবহার, লোকাল ডেটা ও আরও অনেক কিছু।" />
     <meta name="twitter:image" content="https://peteichuk.github.io/band-rehearsal-helper/images/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -678,7 +678,7 @@
           </summary>
           <div class="faq-answer">
             <p>
-              ব্যান্ডের জন্য বিনামূল্যের, ওপেন-সোর্স ওয়েব অ্যাপ: কর্ডসহ লিরিক, নিজের সেটলিস্ট ও বিল্ট-ইন মেট্রোনোম। কোনো ব্যাকএন্ড নেই — এটি একটি স্ট্যাটিক অ্যাপ যা সরাসরি আপনার Google শিট থেকে গান পড়ে।
+              ব্যান্ডের জন্য বিনামূল্যের, ওপেন-সোর্স ওয়েব অ্যাপ: কর্ডসহ লিরিক, নিজের সেটলিস্ট ও বিল্ট-ইন মেট্রোনোম। এটি সার্ভার ছাড়া চলে — একটি স্ট্যাটিক অ্যাপ, যা ডেটাবেস হিসেবে Google Sheets ব্যবহার করে এবং সরাসরি আপনার নিজের স্প্রেডশিট থেকে গান পড়ে।
             </p>
           </div>
         </details>
@@ -702,7 +702,7 @@
           </summary>
           <div class="faq-answer">
             <p>
-              হ্যাঁ — গানের তালিকা একবার লোড হলে সিগন্যাল ছাড়াও অ্যাপ চলতে থাকে। শুধু Google শিট থেকে নতুন ডেটা আনতে সংযোগ লাগে।
+              হ্যাঁ — গানের তালিকা একবার লোড হলে অফলাইনে ব্যবহার নির্বিঘ্নে চলে: সিগন্যাল ছাড়াও অ্যাপ চলতে থাকে। শুধু Google শিট থেকে নতুন ডেটা আনতে সংযোগ লাগে।
             </p>
           </div>
         </details>
@@ -718,7 +718,7 @@
           </summary>
           <div class="faq-answer">
             <p>
-              অ্যাপটি ব্রাউজার থেকে সরাসরি একটি পাবলিক Google শিট পড়ে — কোনো API কী বা ব্যাকএন্ড লাগে না। শিটে সারি যোগ বা সম্পাদনা করলেই অ্যাপে দেখা যায়। কলামের সঠিক বিন্যাস দেখুন <a href="https://github.com/peteichuk/band-rehearsal-helper#-data-structure-google-sheets">README</a>-তে (ইংরেজিতে)।
+              অ্যাপটি ব্রাউজার থেকে সরাসরি একটি পাবলিক Google শিট পড়ে — কোনো API কী বা ব্যাকএন্ড লাগে না। আপনার Google Sheets গানের খাতায় সারি যোগ বা সম্পাদনা করলেই অ্যাপে দেখা যায়। এটি সেট করতে কলামের সঠিক বিন্যাস দেখুন <a href="https://github.com/peteichuk/band-rehearsal-helper#-data-structure-google-sheets">README</a>-তে (ইংরেজিতে)।
             </p>
           </div>
         </details>
@@ -757,7 +757,7 @@
           </summary>
           <div class="faq-answer">
             <p>
-              লিরিকের লেখা থেকেই কর্ড পড়া হয় — শুধু শিটের <code>Text</code> কলামে কর্ডগুলোর মাঝে স্পষ্ট ফাঁক রাখুন। এরপর এক ট্যাপে গানটি যেকোনো কী-তে বদলানো যায়।
+              লিরিকের লেখা থেকেই কর্ড পড়া হয় — শুধু শিটের <code>Text</code> কলামে কর্ডগুলোর মাঝে স্পষ্ট ফাঁক রাখুন। এরপর এক ট্যাপে গানটি যেকোনো কী-তে বদলানো যায়, অথবা তার বদলে ক্যাপোর পজিশন বেছে নিতে পারেন।
             </p>
           </div>
         </details>

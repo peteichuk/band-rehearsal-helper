@@ -31,7 +31,9 @@ edit them.
 ## New language or page
 
 - Language: `config.json` → `languages`, then
-  `node scripts/static-i18n/index.mjs add-lang <code>`.
+  `node scripts/static-i18n/index.mjs add-lang <code>`. Add its link to the
+  language list inside `#root` in `index.html` by hand: the generator doesn't
+  touch that file.
 - Page: `config.json` → `pages` (remove it from `sitemap.after`), add a section
   with its name to every locale file. The page needs the same canonical link,
   `<style>` and header brand markup as `faq.html`.

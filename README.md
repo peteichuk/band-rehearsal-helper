@@ -140,6 +140,7 @@ Contributions are welcome! If you have ideas for new features or improvements:
 | `npm run format`                               | Formats the codebase with Prettier.                                                                                  |
 | `npm run format:check`                         | Checks formatting without writing changes.                                                                           |
 | `npm run check:locales`                        | Checks that all `src/locales/*.json` files have the same keys in the same order.                                     |
+| `npm run check:seo`                            | Checks titles, descriptions, H1, canonical links and the sitemap of the public pages.                                |
 | `npm run generate:chords`                      | Regenerates the experimental chord-diagram databases (`src/lib/chords/*Chords.json`).                                |
 | `npm run release`                              | Cuts a release: bumps the version from the commit types, rebuilds `docs/`, updates `CHANGELOG.md`, commits and tags. |
 | `npm run release:patch` / `:minor` / `:major`  | Same, forcing that bump.                                                                                             |

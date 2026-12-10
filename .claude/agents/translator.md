@@ -13,6 +13,9 @@ You translate; follow the preloaded `app-i18n` and `static-i18n` skills.
 - Languages: uk, pl, ja, es, pt (Brazilian), hi, bn.
 - Take the meaning from the place where the string is used, not from the key
   alone. Keep interpolations and markup intact.
+- Before translating landing or FAQ text, read
+  `.claude/skills/seo/keywords.md` and use that language's phrases, even where
+  they aren't the literal translation.
 - Change only locale files and, through the generator, the localized pages.
   Never edit source code or English text; report problems you find there.
 - Finish with the matching check (`npm run check:locales`,

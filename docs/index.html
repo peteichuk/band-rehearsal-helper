@@ -10,7 +10,7 @@
     />
     <meta
       name="keywords"
-      content="band rehearsal, chords, lyrics, chord sheet, setlist, transpose, capo, metronome, worship team, Google Sheets, songbook"
+      content="band rehearsal, chords, lyrics, chord sheet, setlist, transpose, capo, metronome, worship team, Google Sheets, songbook, band rehearsal app, chords and lyrics, transpose chords, setlist app, Google Sheets songbook, band song library, chord diagrams, guitar chords, ukulele chords, piano chords, auto-scroll lyrics, print chord sheets, share setlist, web app without database, no backend, offline, free, no sign-up"
     />
     <meta name="author" content="Michael Peteichuk" />
     <meta name="application-name" content="Band Rehearsal Helper" />
@@ -116,7 +116,11 @@
       songs are still loading, the throw on the next beat, a 12s safety cap.
     -->
     <style>html{background:#fff}html.dark{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;background:#111827}#splash{--sp-bg:#fff;--sp-text:#6b7280;z-index:100;background:var(--sp-bg);color:var(--sp-text);letter-spacing:.02em;flex-direction:column;justify-content:center;align-items:center;gap:14px;font:500 14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;transition:opacity .45s .12s;display:flex;position:fixed;inset:0}html.dark #splash{--sp-bg:#111827;--sp-text:#9ca3af}.splash-scene{--sp-spot:#e8efff;--sp-floor:#e5e9f2;--sp-note:#2563eb;--sp-hair-black:#1f2937;--sp-gear:#111827;--sp-gear-2:#1f2937;--sp-legs:#3b5b8c;--sp-legs-drums:#57534e;--sp-hand-pick:#1e40af}html.dark .splash-scene{--sp-spot:#26365a;--sp-floor:#1f2937;--sp-hair-black:#4b5263;--sp-gear:#2c3648;--sp-gear-2:#1a2232;--sp-legs:#6a8bc4;--sp-legs-drums:#8a837c;--sp-hand-pick:#fff}#splash>*{animation:.24s ease-out both sp-appear}@keyframes sp-appear{0%{opacity:0}}#splash.splash-fade{opacity:0;pointer-events:none}#splash .splash-scene{width:min(100% - 32px,480px);height:auto;display:block}#splash-flier{z-index:101;color:#2563eb;pointer-events:none;filter:drop-shadow(0 6px 8px #0f172a4d);will-change:transform;width:40px;height:40px;display:none;position:fixed;top:0;left:0}#splash-flier svg{width:100%;height:100%;display:block}html.splash-active [data-splash-target]{opacity:0}.splash-scene *{transform-box:view-box}.splash-scene .kp-arm-l{transform-origin:38px 128px;animation:.5s ease-in-out infinite alternate sp-kpL}.splash-scene .kp-arm-r{transform-origin:62px 128px;animation:.42s ease-in-out -.2s infinite alternate sp-kpR}.splash-scene .kp-head{transform-origin:50px 118px;animation:1.2s ease-in-out infinite sp-nod}.splash-scene .led{animation:.6s step-end infinite sp-blink}@keyframes sp-kpL{0%{transform:rotate(-5deg)}to{transform:rotate(3deg)}}@keyframes sp-kpR{0%{transform:rotate(4deg)}to{transform:rotate(-5deg)}}@keyframes sp-nod{0%,to{transform:rotate(0)}50%{transform:rotate(5deg)}}@keyframes sp-blink{0%{opacity:1}50%{opacity:.2}}.splash-scene .dr-arm-l{transform-origin:128px 136px;animation:1.2s linear infinite sp-stickL}.splash-scene .dr-arm-r{transform-origin:152px 136px;animation:.3s ease-in-out infinite sp-stickR}.splash-scene .snare-head{transform-origin:110px 176px;animation:1.2s linear infinite sp-snare}.splash-scene .cymbal{transform-origin:180px 150px;animation:.3s ease-out infinite sp-ride}.splash-scene .kick{transform-origin:140px 214px;animation:1.2s ease-out infinite sp-kick}.splash-scene .dr-head{transform-origin:140px 124px;animation:.6s ease-in-out infinite sp-bob}@keyframes sp-stickL{0%,30%{transform:rotate(-24deg)}48%{transform:rotate(3deg)}58%,to{transform:rotate(-24deg)}}@keyframes sp-stickR{0%{transform:rotate(3deg)}50%{transform:rotate(-18deg)}to{transform:rotate(3deg)}}@keyframes sp-snare{0%,44%,60%,to{transform:scaleY(1)}49%{transform:scaleY(.55)}}@keyframes sp-ride{0%{transform:rotate(8deg)}45%{transform:rotate(-3deg)}75%{transform:rotate(1deg)}to{transform:rotate(8deg)}}@keyframes sp-kick{0%{transform:scale(1.06)}16%,to{transform:scale(1)}}@keyframes sp-bob{0%,to{transform:translateY(1.5px)}50%{transform:translateY(0)}}.splash-scene .mouth{transform-origin:234px 110px;animation:1.3s ease-in-out infinite sp-sing}.splash-scene .voc-head{transform-origin:234px 118px;animation:2.4s ease-in-out infinite sp-tilt}.splash-scene .voc-arm{transform-origin:244px 125px;animation:2s ease-in-out infinite alternate sp-gesture}.splash-scene .note{opacity:0;animation:2.4s ease-out infinite sp-float}.splash-scene .note.n2{animation-delay:.8s}.splash-scene .note.n3{animation-delay:1.6s}@keyframes sp-sing{0%{transform:scaleY(.35)}20%{transform:scaleY(1.15)}35%{transform:scaleY(.6)}55%{transform:scaleY(1.25)}70%{transform:scaleY(.4)}85%{transform:scaleY(1)}to{transform:scaleY(.35)}}@keyframes sp-tilt{0%,to{transform:rotate(-4deg)}50%{transform:rotate(2deg)}}@keyframes sp-gesture{0%{transform:rotate(-6deg)}to{transform:rotate(14deg)}}@keyframes sp-float{0%{opacity:0;transform:translate(0)scale(.6)}15%{opacity:1}to{opacity:0;transform:translate(-22px,-48px)scale(1)}}.splash-scene .gt-strum{transform-origin:286px 126px;animation:.3s ease-in-out infinite alternate sp-strum}.splash-scene .gt-fret{animation:1.2s step-end infinite sp-fret}.splash-scene .gt-head{transform-origin:299px 118px;animation:.6s ease-in-out infinite sp-nod}@keyframes sp-strum{0%{transform:rotate(-7deg)}to{transform:rotate(8deg)}}@keyframes sp-fret{0%{transform:translate(0)}50%{transform:translate(-4px,2.1px)}}.splash-scene.outro .gt-strum{animation:.38s cubic-bezier(.35,0,.25,1) forwards sp-throw}@keyframes sp-throw{0%{transform:rotate(0)}55%{transform:rotate(-150deg)}to{transform:rotate(-205deg)}}.splash-scene.outro .notes{opacity:0;transition:opacity .2s}@media (prefers-reduced-motion:reduce){.splash-scene *{animation:none!important}}</style>
-    <script type="module" crossorigin src="/band-rehearsal-helper/assets/index-qmsR52OX.js"></script>
+    <!-- Without JavaScript nothing would ever remove the splash. -->
+    <noscript
+      ><style>#splash,#splash-flier{display:none}</style></noscript
+    >
+    <script type="module" crossorigin src="/band-rehearsal-helper/assets/index-CGQll7Jc.js"></script>
     <link rel="stylesheet" crossorigin href="/band-rehearsal-helper/assets/index-WcN0WGz-.css">
   <link rel="manifest" href="/band-rehearsal-helper/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/band-rehearsal-helper/registerSW.js"></script></head>
   <body
@@ -493,17 +497,29 @@
       <svg viewBox="0 0 512 512"><use href="#splash-pick" fill="currentColor" /></svg>
     </div>
     <noscript>
+      <p>This app needs JavaScript.</p>
+    </noscript>
+    <!-- Static text for crawlers and no-JS visitors; React replaces it on mount. -->
+    <div id="root">
       <h1>Band Rehearsal Helper</h1>
       <p>
-        Free web app for bands: lyrics with chords, transposition, setlists and a built-in metronome
-        — straight from a shared Google Sheet. No sign-up, works offline.
+        Free web app for bands: a song library with lyrics and chords, transposition, setlists and a
+        built-in metronome — straight from a shared Google Sheet. No sign-up, works offline.
       </p>
       <p>
-        This app needs JavaScript. Learn more on the
-        <a href="landing.html">Band Rehearsal Helper home page</a> or read the
+        Learn more on the <a href="landing.html">Band Rehearsal Helper home page</a> or read the
         <a href="faq.html">FAQ</a>.
       </p>
-    </noscript>
-    <div id="root"></div>
+      <!-- The server can't pick a language, so offer the localized landing pages. -->
+      <p>
+        <a href="landing.uk.html" hreflang="uk" lang="uk">Українська</a> ·
+        <a href="landing.pl.html" hreflang="pl" lang="pl">Polski</a> ·
+        <a href="landing.es.html" hreflang="es" lang="es">Español</a> ·
+        <a href="landing.pt.html" hreflang="pt" lang="pt">Português</a> ·
+        <a href="landing.ja.html" hreflang="ja" lang="ja">日本語</a> ·
+        <a href="landing.hi.html" hreflang="hi" lang="hi">हिन्दी</a> ·
+        <a href="landing.bn.html" hreflang="bn" lang="bn">বাংলা</a>
+      </p>
+    </div>
   </body>
 </html>

@@ -10,6 +10,7 @@ files, do not commit, do not run `npm run build`.
 
 Run `npx tsc --noEmit -p .`, `npm run format:check`, `npm run check:locales`
 and, if `public/` or `scripts/static-i18n/` changed, `npm run check:static-i18n`.
+If `public/` or `index.html` changed, also run `npm run check:seo`.
 
 Look for:
 

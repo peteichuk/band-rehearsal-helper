@@ -17,6 +17,7 @@ Codebase map (what lives where, UI/i18n conventions, how the pieces connect): @A
 - `npm run preview` — serve the production build from `docs/` locally.
 - `npm run format` / `npm run format:check` — Prettier.
 - `npm run generate:static-i18n` / `npm run check:static-i18n` — localized landing/FAQ pages; run both after editing `public/landing.html` or `public/faq.html` (`ARCHITECTURE.md` → Static pages).
+- `npm run check:seo` — title, description, H1, canonical and sitemap of the public pages. Use the `seo` skill when adding a user-visible feature or page, or editing text in `index.html` or `public/*.html`.
 - There is no test suite yet (`npm test` is a placeholder) and no lint script configured.
 
 ## Critical: `docs/` is the deployed site, and it's committed
