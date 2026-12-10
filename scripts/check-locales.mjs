@@ -1,5 +1,5 @@
 // Checks that every src/locales/*.json has exactly the same keys, in the same
-// order, as uk.json (the reference) — see ARCHITECTURE.md → i18n.
+// order, as uk.json (the reference) — see .claude/skills/app-i18n/SKILL.md.
 // Exits with code 1 on any mismatch, so it can run in CI or a git hook.
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

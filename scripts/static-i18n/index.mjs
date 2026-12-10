@@ -1,4 +1,4 @@
-// Localized copies of the static pages in public/ — see ARCHITECTURE.md → Static pages.
+// Localized copies of the static pages in public/ — see .claude/skills/static-i18n/SKILL.md.
 //
 //   node scripts/static-i18n/index.mjs generate [lang…]   write pages + sitemap.xml
 //   node scripts/static-i18n/index.mjs check              verify, write nothing

@@ -15,7 +15,8 @@ If `public/` or `index.html` changed, also run `npm run check:seo`.
 Look for:
 
 - bugs: broken logic, state and `localStorage` handling, missed edge cases;
-- project rules from `AGENTS.md` and `ARCHITECTURE.md`: strings through `t(…)`
+- project rules from `AGENTS.md`, `ARCHITECTURE.md` and the notes it points to
+  for the changed areas: strings through `t(…)`
   and present in all locales, the store pattern and Settings wiring for new
   local data, UI conventions, no hand edits in `docs/` or generated pages;
 - docs left out of date (`README.md`, `faq.html`, `ARCHITECTURE.md`).
