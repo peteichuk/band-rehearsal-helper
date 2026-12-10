@@ -158,4 +158,4 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 ---
 
-Created by **Michael Peteichuk** — [michael.peteichuk@gmail.com](mailto:michael.peteichuk@gmail.com)
+Created by **Mykhailo Peteichuk** — [michael.peteichuk@gmail.com](mailto:michael.peteichuk@gmail.com)
