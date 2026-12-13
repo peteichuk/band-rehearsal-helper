@@ -2,6 +2,28 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.3.0](https://github.com/peteichuk/band-rehearsal-helper/compare/v1.2.0...v1.3.0) (2026-12-13)
+
+### Documentation
+
+- **Info:** Rename name ([59a0d81](https://github.com/peteichuk/band-rehearsal-helper/commit/59a0d812be2f8f78a50d346d55330149d7b92180))
+
+### Features
+
+- **AI:** Infrastructure upgrades for artificial intelligence use ([a40272c](https://github.com/peteichuk/band-rehearsal-helper/commit/a40272cac4a2a54b64ca1d4ac14723be0306210f))
+- **AI:** Optimization and resolving conflicts in instructions ([2e788d9](https://github.com/peteichuk/band-rehearsal-helper/commit/2e788d90cb5b3e0a98759ca22a1e5a4561d94f13))
+- **docs:** add project map for structure and data flow visualization ([79fac6d](https://github.com/peteichuk/band-rehearsal-helper/commit/79fac6d9abe8c913f452d5a41042f7e9ac0ac6b4))
+- **i18n:** [#2](https://github.com/peteichuk/band-rehearsal-helper/issues/2) add RTL support and Arabic and Hebrew languages ([c789ce0](https://github.com/peteichuk/band-rehearsal-helper/commit/c789ce07ff13b041310ab32c42194ccfcf7190f0))
+- **SEO, AI tools:** Add SEO with support some languages. Update agents settings and structure ([caf1a9e](https://github.com/peteichuk/band-rehearsal-helper/commit/caf1a9e7f1cdbd25778379a7a36198784ba8605e))
+- **SEO:** Add file BingSiteAuth.xml ([db84742](https://github.com/peteichuk/band-rehearsal-helper/commit/db847429579960bebd3abbe6ddbb561690cfde71))
+- **SEO:** add H1, target keywords and SEO checks for AI workflow ([2b02e2f](https://github.com/peteichuk/band-rehearsal-helper/commit/2b02e2f9b899a46d3f25fe6f25faf54be4989edf))
+- **SEO:** Add SEO optimization ([3caa618](https://github.com/peteichuk/band-rehearsal-helper/commit/3caa6184fdbcb6b0bfa7d760cc47344b08a3f834))
+
+### Refactoring
+
+- **AI:** split always-loaded agent context into on-demand rules and notes ([f8d3a26](https://github.com/peteichuk/band-rehearsal-helper/commit/f8d3a266023ce9f43112658a09e14670960afe2e))
+- **docs:** improve clarity and structure in documentation (standard - ASD-STE100) ([2a789d3](https://github.com/peteichuk/band-rehearsal-helper/commit/2a789d308342ce97f6e0a5acf45ad557b7f60364))
+
 ## 1.2.0 (2026-12-01)
 
 ### Bug Fixes
