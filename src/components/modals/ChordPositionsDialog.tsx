@@ -71,7 +71,7 @@ export function ChordPositionsDialog({ open, onClose }: ChordPositionsDialogProp
                   <h4 className="mb-1 text-sm font-semibold">{instrumentLabel(instrument)}</h4>
                   <div className="rounded border border-gray-300 dark:border-gray-600">
                     <table className="w-full text-sm">
-                      <thead className="bg-gray-100 text-left text-xs text-gray-500 dark:bg-gray-800 dark:text-gray-400">
+                      <thead className="bg-gray-100 text-start text-xs text-gray-500 dark:bg-gray-800 dark:text-gray-400">
                         <tr>
                           <th className="px-2 py-1 font-medium">{t('Applies to')}</th>
                           <th className="px-2 py-1 font-medium">{t('Chord')}</th>
@@ -88,10 +88,10 @@ export function ChordPositionsDialog({ open, onClose }: ChordPositionsDialogProp
                             className="border-t border-gray-300 dark:border-gray-600"
                           >
                             <td className="px-2 py-1 align-middle">
-                              {row.scope === 'global' ? t('All songs') : row.songName}
+                              {row.scope === 'global' ? t('All songs') : <bdi>{row.songName}</bdi>}
                             </td>
                             <td className="px-2 py-1 align-middle">
-                              <strong className="text-blue-600 dark:text-blue-400">
+                              <strong dir="ltr" className="text-blue-600 dark:text-blue-400">
                                 {row.chord}
                               </strong>
                             </td>
@@ -106,7 +106,7 @@ export function ChordPositionsDialog({ open, onClose }: ChordPositionsDialogProp
                               </div>
                             </td>
                             <td className="align-middle">
-                              <ArrowRight className="size-4" />
+                              <ArrowRight className="size-4 rtl:-scale-x-100" />
                             </td>
                             <td className="px-2 py-1 align-middle">
                               <div className="inline-block rounded border border-gray-300 p-1 dark:border-gray-600">

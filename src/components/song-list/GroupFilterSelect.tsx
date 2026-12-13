@@ -30,12 +30,12 @@ export function GroupFilterSelect({ songs, value, onChange }: GroupFilterSelectP
     <FilterSelect label={value ?? t('All groups')}>
       <DropdownMenuItem onSelect={() => onChange(null)}>
         {t('All groups')}
-        {value === null && <Check className="ml-auto size-4" />}
+        {value === null && <Check className="ms-auto size-4" />}
       </DropdownMenuItem>
       {groups.map(group => (
         <DropdownMenuItem key={group} onSelect={() => onChange(group)}>
           {group}
-          {value === group && <Check className="ml-auto size-4" />}
+          {value === group && <Check className="ms-auto size-4" />}
         </DropdownMenuItem>
       ))}
     </FilterSelect>

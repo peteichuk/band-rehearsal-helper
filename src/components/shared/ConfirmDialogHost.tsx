@@ -23,7 +23,7 @@ export function ConfirmDialogHost() {
   return (
     <Dialog open={request !== null} onOpenChange={open => !open && settleConfirm(false)}>
       <DialogContent showCloseButton={false} aria-describedby={undefined}>
-        <DialogTitle className="text-base font-normal leading-relaxed pr-2">
+        <DialogTitle className="text-base font-normal leading-relaxed pe-2">
           {shown?.message}
         </DialogTitle>
         <div className="flex justify-end gap-2">

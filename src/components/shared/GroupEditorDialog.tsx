@@ -5,6 +5,7 @@ import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { useLocalGroups } from '@/hooks/useLocalGroups';
 import { cn } from '@/lib/utils';
+import { isolate } from '@/lib/textDirection';
 
 interface GroupEditorDialogProps {
   open: boolean;
@@ -39,7 +40,7 @@ export function GroupEditorDialog({ open, onOpenChange, songName }: GroupEditorD
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogTitle>
-          {songName ? t('Labels — {{songName}}', { songName }) : t('Labels')}
+          {songName ? t('Labels — {{songName}}', { songName: isolate(songName) }) : t('Labels')}
         </DialogTitle>
 
         {currentGroups.length > 0 && (
@@ -49,12 +50,12 @@ export function GroupEditorDialog({ open, onOpenChange, songName }: GroupEditorD
                 key={group}
                 className="inline-flex items-center gap-1 px-2 py-1 bg-teal-100 dark:bg-teal-900 text-teal-800 dark:text-teal-200 rounded-lg text-xs break-words"
               >
-                {group}
+                <bdi>{group}</bdi>
                 <button
                   type="button"
                   onClick={() => songName && removeGroup(songName, group)}
                   className="hover:text-destructive"
-                  title={t('Remove "{{name}}"', { name: group })}
+                  title={t('Remove "{{name}}"', { name: isolate(group) })}
                 >
                   <X className="w-3 h-3" />
                 </button>
@@ -66,6 +67,7 @@ export function GroupEditorDialog({ open, onOpenChange, songName }: GroupEditorD
         <div className="relative">
           <input
             type="text"
+            dir={input ? 'auto' : undefined}
             value={input}
             onChange={e => setInput(e.target.value.replace(/[\r\n]+/g, ' '))}
             onKeyDown={e => {
@@ -92,7 +94,7 @@ export function GroupEditorDialog({ open, onOpenChange, songName }: GroupEditorD
                       setInput('');
                     }}
                     className={cn(
-                      'w-full text-left px-2 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700'
+                      'w-full text-start px-2 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700'
                     )}
                   >
                     {name}
@@ -105,7 +107,7 @@ export function GroupEditorDialog({ open, onOpenChange, songName }: GroupEditorD
 
         <div className="flex justify-between items-center mt-2">
           <Button type="button" variant="outline" onClick={commitInput} disabled={!input.trim()}>
-            {t('Add "{{value}}"', { value: input.trim() || '…' })}
+            {t('Add "{{value}}"', { value: isolate(input.trim() || '…') })}
           </Button>
           <Button type="button" onClick={() => onOpenChange(false)}>
             {t('Done')}

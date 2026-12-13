@@ -53,6 +53,7 @@ import type { Setlist } from '@/lib/localSetlists';
 import type { Song } from '@/types/song';
 import { NEUTRAL_ICON_BUTTON_CLASS } from '@/components/shared/iconButtonStyles';
 import { confirmAction } from '@/lib/confirm';
+import { isolate } from '@/lib/textDirection';
 
 /** Narrows a song-keyed store down to just the given song names. */
 function pickBySongNames<T>(store: Record<string, T>, songNames: Set<string>): Record<string, T> {
@@ -131,12 +132,14 @@ export function SetlistsView({ allSongs }: SetlistsViewProps) {
   const confirmDeleteSetlist = async (setlist: Setlist) => {
     if (
       await confirmAction(
-        t('Delete "{{name}}"? This only removes it from this device.', { name: setlist.name }),
+        t('Delete "{{name}}"? This only removes it from this device.', {
+          name: isolate(setlist.name),
+        }),
         { confirmLabel: t('Delete') }
       )
     ) {
       deleteSetlist(setlist.id);
-      showToast(t('Setlist "{{name}}" deleted.', { name: setlist.name }), 'success');
+      showToast(t('Setlist "{{name}}" deleted.', { name: isolate(setlist.name) }), 'success');
     }
   };
 
@@ -146,7 +149,7 @@ export function SetlistsView({ allSongs }: SetlistsViewProps) {
   // of a notice after the fact.
   const handleSwipeDelete = (setlist: Setlist) => {
     deleteSetlist(setlist.id);
-    showToast(t('Setlist "{{name}}" deleted.', { name: setlist.name }), 'success');
+    showToast(t('Setlist "{{name}}" deleted.', { name: isolate(setlist.name) }), 'success');
   };
 
   const startExportMode = () => {
@@ -429,14 +432,14 @@ export function SetlistsView({ allSongs }: SetlistsViewProps) {
                     onPointerDown={gridDragReorder.getHandleProps(setlist.id).onPointerDown}
                     onClick={event => event.stopPropagation()}
                     className={cn(
-                      'absolute top-1 left-1 p-1.5 flex items-center justify-center rounded text-gray-400 touch-none',
+                      'absolute top-1 inset-s-1 p-1.5 flex items-center justify-center rounded text-gray-400 touch-none',
                       isDraggingTile ? 'cursor-grabbing text-blue-500' : 'cursor-grab'
                     )}
                   >
                     <GripVertical className="w-4 h-4" />
                   </button>
                 )}
-                <div className="absolute top-1 right-1 flex items-center gap-0.5">
+                <div className="absolute top-1 inset-e-1 flex items-center gap-0.5">
                   <button
                     type="button"
                     title={t('Share setlist')}
@@ -461,7 +464,9 @@ export function SetlistsView({ allSongs }: SetlistsViewProps) {
                   </button>
                 </div>
                 <ListMusic className="w-10 h-10 text-blue-600 dark:text-blue-400" />
-                <span className="text-sm font-medium break-words">{setlist.name}</span>
+                <span className="text-sm font-medium break-words">
+                  <bdi>{setlist.name}</bdi>
+                </span>
                 <span className="text-xs text-gray-500 dark:text-gray-400">
                   {t('{{count}} song(s)', { count: songCount(setlist.id) })}
                 </span>
@@ -500,7 +505,9 @@ export function SetlistsView({ allSongs }: SetlistsViewProps) {
                     className="h-4 w-4 shrink-0 accent-blue-600"
                   />
                 )}
-                <span className="flex-1 min-w-0 truncate font-medium">{setlist.name}</span>
+                <span className="flex-1 min-w-0 truncate font-medium">
+                  <bdi>{setlist.name}</bdi>
+                </span>
                 <span className="text-xs text-gray-500 dark:text-gray-400 shrink-0">
                   {t('{{count}} song(s)', { count: songCount(setlist.id) })}
                 </span>

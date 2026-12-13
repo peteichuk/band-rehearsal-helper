@@ -8,7 +8,7 @@ import { resolveEffectiveLocale, type Locale } from '@/lib/locale';
  * used directly as the lookup key (see useLocale.ts / any `t('...')` call).
  * Every other locale is lazy-loaded on demand (see loadLocale below) rather
  * than bundled upfront, so a visitor only ever downloads the one language
- * they actually use — never the other seven.
+ * they actually use — never the others.
  */
 void i18n.use(initReactI18next).init({
   resources: {},
@@ -34,6 +34,8 @@ const localeLoaders: Record<Exclude<Locale, 'en'>, () => Promise<{ default: obje
   pt: () => import('@/locales/pt.json'),
   hi: () => import('@/locales/hi.json'),
   bn: () => import('@/locales/bn.json'),
+  ar: () => import('@/locales/ar.json'),
+  he: () => import('@/locales/he.json'),
 };
 
 const loadedLocales = new Set<Locale>(['en']); // 'en' has no bundle to load — the keys already are English

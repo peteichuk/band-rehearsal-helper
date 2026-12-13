@@ -18,6 +18,8 @@ import { ThemeSelect } from '@/components/layout/ThemeSelect';
 import { SettingsLanguageSection } from '@/components/settings/SettingsLanguageSection';
 import { MetronomeIcon } from '@/components/metronome/MetronomeIcon';
 import { useMenuOpen, useSetMenuOpen } from '@/contexts/MenuContext';
+import { useTextDirection } from '@/hooks/useTextDirection';
+import { isolate } from '@/lib/textDirection';
 import { extractSheetId } from '@/lib/google/sheetId';
 import {
   Sheet,
@@ -43,7 +45,7 @@ import type { GoogleAuthState } from '@/hooks/useGoogleAuth';
 // hover:bg-gray-100 dark:hover:bg-gray-800 highlights it, so the sheet
 // reads as one clean menu instead of a stack of separate card buttons.
 const MENU_ITEM_CLASS =
-  'flex items-center gap-3 w-full rounded-lg px-3 py-3 text-base font-medium text-left hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-accent-foreground transition-colors disabled:opacity-50 disabled:pointer-events-none';
+  'flex items-center gap-3 w-full rounded-lg px-3 py-3 text-base font-medium text-start hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-accent-foreground transition-colors disabled:opacity-50 disabled:pointer-events-none';
 
 /**
  * Hamburger icon that morphs into an X as `open` toggles. Always a 20px
@@ -165,6 +167,7 @@ export function Header({
     });
   };
   const menuOpen = useMenuOpen();
+  const dir = useTextDirection();
   const setMenuOpen = useSetMenuOpen();
 
   // Closes the menu once the table submitted from it has actually loaded:
@@ -199,7 +202,7 @@ export function Header({
                 navigate(`/?${next.toString()}`);
               }}
             >
-              <ChevronLeft className="w-5 h-5" />
+              <ChevronLeft className="w-5 h-5 rtl:-scale-x-100" />
             </button>
           )}
           {/* Logo only on the catalog (Library/Setlists) — deeper pages
@@ -269,7 +272,7 @@ export function Header({
               </button>
             </SheetTrigger>
             <SheetContent
-              side="right"
+              side={dir === 'rtl' ? 'left' : 'right'}
               className="w-80 p-0"
               // Radix returns focus to the trigger (the hamburger button) on
               // close by default. If the sheet was closed by pressing Enter
@@ -366,7 +369,7 @@ export function Header({
                       <LogOut className="w-4 h-4 shrink-0" />
                       <span className="truncate">
                         {auth.email
-                          ? t('Sign out ({{email}})', { email: auth.email })
+                          ? t('Sign out ({{email}})', { email: isolate(auth.email) })
                           : t('Sign out')}
                       </span>
                     </button>

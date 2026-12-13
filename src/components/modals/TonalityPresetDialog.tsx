@@ -48,7 +48,9 @@ export function TonalityPresetDialog({ open, onClose, song }: TonalityPresetDial
   return (
     <Dialog open={open} onOpenChange={next => !next && onClose()}>
       <DialogContent>
-        <DialogTitle>Tonality/Capo — {song.Name}</DialogTitle>
+        <DialogTitle>
+          Tonality/Capo — <bdi>{song.Name}</bdi>
+        </DialogTitle>
         <div className="flex flex-wrap items-center justify-center gap-2">
           <TransposeControls
             originalTonality={originalTonality}

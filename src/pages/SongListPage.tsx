@@ -139,13 +139,13 @@ export function SongListPage() {
         Keyed on the view mode so switching Library/Setlists remounts this
         wrapper and replays the entrance animation — a lightweight "content
         switch" effect to match the bottom tab bar driving it. Slide
-        direction mirrors each tab's side (Library left, Setlists right).
+        direction follows each tab's side (Library at the start, Setlists at the end).
       */}
         <div
           key={catalogViewMode}
           className={cn(
             'animate-in fade-in duration-200',
-            catalogViewMode === 'setlists' ? 'slide-in-from-right-4' : 'slide-in-from-left-4'
+            catalogViewMode === 'setlists' ? 'slide-in-from-end-4' : 'slide-in-from-start-4'
           )}
         >
           {catalogViewMode === 'setlists' ? (

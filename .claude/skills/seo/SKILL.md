@@ -11,7 +11,7 @@ generator writes `public/landing.<lang>.html`, `public/faq.<lang>.html` and
 
 ## Target phrases
 
-[`keywords.md`](keywords.md) lists, for all 8 languages, the phrases that
+[`keywords.md`](keywords.md) lists, for all 10 languages, the phrases that
 people search to find each page. Read it before you write or translate page text. Put the
 raw Search Console or Bing report and any comparison with other products in
 `notes/`.

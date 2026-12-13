@@ -31,6 +31,7 @@ export function PianoDiagram({ chord, width }: PianoDiagramProps) {
 
   return (
     <svg
+      direction="ltr"
       viewBox={`0 0 ${viewWidth} ${WHITE_H}`}
       width={width}
       height={(width * WHITE_H) / viewWidth}

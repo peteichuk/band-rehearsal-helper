@@ -395,8 +395,8 @@ flowchart LR
     Build --> Docs["docs/ (committed output)"]
     Docs --> Commit[git commit and push]
     Commit --> GH[GitHub Pages serves docs/]
-    Public["public/: landing, faq, privacy, terms<br/>(8 languages)"] --> Build
-    Loc[src/locales/*.json<br/>7 languages] --> Build
+    Public["public/: landing, faq, privacy, terms<br/>(10 languages)"] --> Build
+    Loc[src/locales/*.json<br/>9 languages] --> Build
     Release["npm run release<br/>version, CHANGELOG, tag"] --> Build
 ```
 

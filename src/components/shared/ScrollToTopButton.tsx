@@ -35,7 +35,7 @@ export function ScrollToTopButton({ hasBottomNav = true }: ScrollToTopButtonProp
       title={t('Scroll to top')}
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       className={cn(
-        'print:hidden fixed right-4 z-30 p-2.5 flex items-center justify-center rounded-full bg-blue-700 dark:bg-blue-600 text-white shadow-lg hover:bg-blue-800 dark:hover:bg-blue-700',
+        'print:hidden fixed inset-e-4 z-30 p-2.5 flex items-center justify-center rounded-full bg-blue-700 dark:bg-blue-600 text-white shadow-lg hover:bg-blue-800 dark:hover:bg-blue-700',
         hasBottomNav ? 'bottom-24' : 'bottom-8'
       )}
       style={{ marginBottom: 'env(safe-area-inset-bottom)' }}

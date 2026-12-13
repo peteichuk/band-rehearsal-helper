@@ -29,7 +29,7 @@ export function ChordStrip({
       {chords.map(chord => {
         const content = (
           <>
-            <strong className="text-xs text-blue-600 dark:text-blue-400">
+            <strong dir="ltr" className="text-xs text-blue-600 dark:text-blue-400">
               {formatChordNotation(chord, chordNotation)}
             </strong>
             <ChordDiagram

@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import type { ImportConflictChoice } from '@/lib/songSettingsTransfer';
+import { isolate } from '@/lib/textDirection';
 
 interface SongImportConflictDialogProps {
   /** Null when closed — also what names the song in the dialog's own copy, so it's never ambiguous which song Replace is about to wipe. */
@@ -21,11 +22,13 @@ export function SongImportConflictDialog({ songName, onChoice }: SongImportConfl
   return (
     <Dialog open={songName !== null} onOpenChange={next => !next && onChoice('cancel')}>
       <DialogContent className="max-w-sm">
-        <DialogTitle>{t('"{{songName}}" already has local settings', { songName })}</DialogTitle>
+        <DialogTitle>
+          {t('"{{songName}}" already has local settings', { songName: isolate(songName) })}
+        </DialogTitle>
         <p className="text-sm text-gray-600 dark:text-gray-300">
           {t(
             'Merge keeps what\'s already saved for "{{songName}}" and layers the imported values on top, overwriting only where both have the same thing. Replace discards "{{songName}}"\'s current local settings entirely and uses only what\'s in the file.',
-            { songName }
+            { songName: isolate(songName) }
           )}
         </p>
         <div className="flex justify-end gap-2 mt-2">

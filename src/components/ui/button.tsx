@@ -39,10 +39,10 @@ const buttonVariants = cva(
       },
       size: {
         default:
-          'gap-1.5 py-[9px] px-4 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3',
-        xs: 'gap-1 rounded-[min(var(--radius-md),10px)] py-[5px] px-2.5 in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2',
-        sm: 'gap-1 rounded-[min(var(--radius-md),12px)] py-[7px] px-3 in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2',
-        lg: 'gap-1.5 py-[11px] px-5 has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4',
+          'gap-1.5 py-[9px] px-4 has-data-[icon=inline-end]:pe-3 has-data-[icon=inline-start]:ps-3',
+        xs: 'gap-1 rounded-[min(var(--radius-md),10px)] py-[5px] px-2.5 in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2',
+        sm: 'gap-1 rounded-[min(var(--radius-md),12px)] py-[7px] px-3 in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2',
+        lg: 'gap-1.5 py-[11px] px-5 has-data-[icon=inline-end]:pe-4 has-data-[icon=inline-start]:ps-4',
         icon: 'p-[9px]',
         'icon-xs':
           'p-[5px] rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-lg',

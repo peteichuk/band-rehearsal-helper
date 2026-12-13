@@ -117,7 +117,7 @@ export function SetlistSongRow({
           >
             <div className="flex items-center gap-1">
               <div className="flex-1 min-w-0 font-medium truncate">
-                {song.Name || t('Untitled')}
+                <bdi>{song.Name || t('Untitled')}</bdi>
               </div>
               {song.Tonality && (
                 <span className="shrink-0 text-xs text-blue-600 dark:text-blue-400">

@@ -1,6 +1,7 @@
 import { Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useSwipeToReveal } from '@/hooks/useSwipeToReveal';
+import { useTextDirection } from '@/hooks/useTextDirection';
 import type { ReactNode } from 'react';
 
 interface SwipeToDeleteRowProps {
@@ -9,11 +10,12 @@ interface SwipeToDeleteRowProps {
   deleteLabel?: string;
 }
 
-/** Telegram-style swipe-left-to-reveal-delete. First swipe reveals the button; tapping it deletes. */
+/** Telegram-style swipe-to-reveal-delete (mirrored in RTL). First swipe reveals the button; tapping it deletes. */
 export function SwipeToDeleteRow({ children, onDelete, deleteLabel }: SwipeToDeleteRowProps) {
   const { t } = useTranslation();
   const label = deleteLabel ?? t('Delete');
-  const swipe = useSwipeToReveal();
+  const dir = useTextDirection();
+  const swipe = useSwipeToReveal(dir);
 
   return (
     <div className="relative overflow-hidden">
@@ -25,7 +27,7 @@ export function SwipeToDeleteRow({ children, onDelete, deleteLabel }: SwipeToDel
           onDelete();
         }}
         style={{ width: swipe.revealWidth }}
-        className="absolute inset-y-0 right-0 flex items-center justify-center gap-1 bg-red-600 text-white text-xs font-medium"
+        className="absolute inset-y-0 inset-e-0 flex items-center justify-center gap-1 bg-red-600 text-white text-xs font-medium"
       >
         <Trash2 className="w-4 h-4" />
         {label}

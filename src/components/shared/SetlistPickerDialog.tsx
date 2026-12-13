@@ -5,6 +5,7 @@ import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { useLocalSetlists } from '@/hooks/useLocalSetlists';
 import { cn } from '@/lib/utils';
+import { isolate } from '@/lib/textDirection';
 
 interface SetlistPickerDialogProps {
   open: boolean;
@@ -53,7 +54,7 @@ export function SetlistPickerDialog({ open, onOpenChange, songName }: SetlistPic
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-sm">
         <DialogTitle>
-          {songName ? t('Setlists — {{songName}}', { songName }) : t('Setlists')}
+          {songName ? t('Setlists — {{songName}}', { songName: isolate(songName) }) : t('Setlists')}
         </DialogTitle>
 
         {currentSetlists.length > 0 && (
@@ -63,12 +64,12 @@ export function SetlistPickerDialog({ open, onOpenChange, songName }: SetlistPic
                 key={setlist.id}
                 className="inline-flex items-center gap-1 px-2 py-1 bg-teal-100 dark:bg-teal-900 text-teal-800 dark:text-teal-200 rounded-lg text-xs break-words"
               >
-                {setlist.name}
+                <bdi>{setlist.name}</bdi>
                 <button
                   type="button"
                   onClick={() => songName && removeSongFromSetlist(setlist.id, songName)}
                   className="hover:text-destructive"
-                  title={t('Remove from "{{name}}"', { name: setlist.name })}
+                  title={t('Remove from "{{name}}"', { name: isolate(setlist.name) })}
                 >
                   <X className="w-3 h-3" />
                 </button>
@@ -80,6 +81,7 @@ export function SetlistPickerDialog({ open, onOpenChange, songName }: SetlistPic
         <div className="relative">
           <input
             type="text"
+            dir={input ? 'auto' : undefined}
             value={input}
             onChange={e => setInput(e.target.value.replace(/[\r\n]+/g, ' '))}
             onKeyDown={e => {
@@ -106,10 +108,10 @@ export function SetlistPickerDialog({ open, onOpenChange, songName }: SetlistPic
                       setInput('');
                     }}
                     className={cn(
-                      'w-full text-left px-2 py-1 text-sm hover:bg-gray-100 dark:hover:bg-gray-700'
+                      'w-full text-start px-2 py-1 text-sm hover:bg-gray-100 dark:hover:bg-gray-700'
                     )}
                   >
-                    {setlist.name}
+                    <bdi>{setlist.name}</bdi>
                   </button>
                 </li>
               ))}
@@ -119,7 +121,7 @@ export function SetlistPickerDialog({ open, onOpenChange, songName }: SetlistPic
 
         <div className="flex justify-between items-center mt-2">
           <Button type="button" variant="outline" onClick={commitInput} disabled={!input.trim()}>
-            {t('Add "{{value}}"', { value: input.trim() || '…' })}
+            {t('Add "{{value}}"', { value: isolate(input.trim() || '…') })}
           </Button>
           <Button type="button" onClick={() => onOpenChange(false)}>
             {t('Done')}

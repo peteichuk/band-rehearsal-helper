@@ -19,7 +19,7 @@ export function InlineNote({ note, onClick, fontSize }: InlineNoteProps) {
     <div
       onClick={onClick}
       className={cn(
-        '-mt-0.5 mb-0.5 flex items-start gap-1 pl-1 leading-snug text-amber-700 italic whitespace-normal dark:text-amber-400',
+        '-mt-0.5 mb-0.5 flex items-start gap-1 ps-1 leading-snug text-amber-700 italic whitespace-normal dark:text-amber-400',
         // text-xs is a fixed, root-relative rem size — a no-op once an inline
         // fontSize style is set below, but still needed as the fallback when
         // the caller doesn't pass one.
@@ -29,7 +29,7 @@ export function InlineNote({ note, onClick, fontSize }: InlineNoteProps) {
       style={fontSize ? { fontSize: `${fontSize * NOTE_SIZE_RATIO}px` } : undefined}
     >
       <StickyNote className="mt-0.5 size-3 shrink-0" />
-      <span>{note}</span>
+      <span dir="auto">{note}</span>
     </div>
   );
 }

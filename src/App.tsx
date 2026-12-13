@@ -11,6 +11,7 @@ import {
   useSearchParams,
 } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
+import { Direction } from 'radix-ui';
 import { SongListPage } from '@/pages/SongListPage';
 import { SongDetailPage } from '@/pages/SongDetailPage';
 import { SetlistDetailPage } from '@/pages/SetlistDetailPage';
@@ -31,7 +32,7 @@ import { useMetronome } from '@/hooks/useMetronome';
 import { stopMetronome } from '@/lib/metronomeControl';
 import { useDarkMode } from '@/hooks/useDarkMode';
 import { useLocale } from '@/hooks/useLocale';
-import { isAmbiguousSystemLocale } from '@/lib/locale';
+import { isAmbiguousSystemLocale, localeDirection } from '@/lib/locale';
 import { useWakeLock } from '@/hooks/useWakeLock';
 import { useGoogleAuth } from '@/hooks/useGoogleAuth';
 import { useEditAccess } from '@/hooks/useEditAccess';
@@ -71,7 +72,7 @@ export interface RootOutletContext {
 }
 
 function RootLayout() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const location = useLocation();
   const navigate = useNavigate();
@@ -244,92 +245,101 @@ function RootLayout() {
     setCatalogViewMode,
   };
 
+  // Radix primitives (Select, Dialog, menus) read the direction from this
+  // provider, not from <html>. `i18n.language` changes together with the
+  // strings and with `<html dir>` (see useLocale).
   return (
-    <div className="flex flex-col min-h-screen">
-      {!isPlayMode && (
-        <Header
-          pageActions={pageActions}
-          tableId={tableId}
-          onTableIdChange={setTableId}
-          onOpenShare={() => setIsShareOpen(true)}
-          // While it's running, the header button doubles as a Stop button; once
-          // stopped, the next press opens the dialog as usual.
-          onOpenMetronome={() => (isMetronomePlaying ? stopMetronome() : metronome.open())}
-          isMetronomePlaying={isMetronomePlaying}
-          onRefresh={() => void refetch()}
-          canPlayMode={songRouteMatch !== null}
-          onEnterPlayMode={enterPlayMode}
-          isTableFetching={isFetching}
-          isTableLoaded={isSuccess}
-          auth={auth}
-          canEdit={canEdit}
-          onAddSong={() => setEditingSong('new')}
-        />
-      )}
+    <Direction.Provider dir={localeDirection(i18n.language)}>
+      <div className="flex flex-col min-h-screen">
+        {!isPlayMode && (
+          <Header
+            pageActions={pageActions}
+            tableId={tableId}
+            onTableIdChange={setTableId}
+            onOpenShare={() => setIsShareOpen(true)}
+            // While it's running, the header button doubles as a Stop button; once
+            // stopped, the next press opens the dialog as usual.
+            onOpenMetronome={() => (isMetronomePlaying ? stopMetronome() : metronome.open())}
+            isMetronomePlaying={isMetronomePlaying}
+            onRefresh={() => void refetch()}
+            canPlayMode={songRouteMatch !== null}
+            onEnterPlayMode={enterPlayMode}
+            isTableFetching={isFetching}
+            isTableLoaded={isSuccess}
+            auth={auth}
+            canEdit={canEdit}
+            onAddSong={() => setEditingSong('new')}
+          />
+        )}
 
-      <main
-        ref={pullToRefresh.containerRef}
-        // No overflow-y-auto here: per usePullToRefresh's own comment, this
-        // element never actually scrolls — the min-h-screen wrapper just
-        // grows past the viewport and it's the document/window that
-        // scrolls instead. overflow-y-auto did nothing useful but *did*
-        // make this the containing block for any position:sticky
-        // descendant's offsets (e.g. the library page's sticky search bar),
-        // which broke them — they'd stick relative to this (stationary)
-        // box instead of the viewport.
-        className="flex-1 overflow-x-clip relative"
-      >
-        <PullToRefreshIndicator
-          pullDistance={pullToRefresh.pullDistance}
-          isDragging={pullToRefresh.isDragging}
-          isRefreshing={pullToRefresh.isRefreshing}
-          threshold={pullToRefresh.threshold}
-        />
-        <div
-          style={{
-            transform: pullToRefresh.pullDistance
-              ? `translateY(${pullToRefresh.pullDistance}px)`
-              : undefined,
-            transition: pullToRefresh.isDragging ? 'none' : 'transform 200ms ease-out',
-          }}
+        <main
+          ref={pullToRefresh.containerRef}
+          // No overflow-y-auto here: per usePullToRefresh's own comment, this
+          // element never actually scrolls — the min-h-screen wrapper just
+          // grows past the viewport and it's the document/window that
+          // scrolls instead. overflow-y-auto did nothing useful but *did*
+          // make this the containing block for any position:sticky
+          // descendant's offsets (e.g. the library page's sticky search bar),
+          // which broke them — they'd stick relative to this (stationary)
+          // box instead of the viewport.
+          className="flex-1 overflow-x-clip relative"
         >
-          <Outlet context={context} />
-        </div>
-      </main>
+          <PullToRefreshIndicator
+            pullDistance={pullToRefresh.pullDistance}
+            isDragging={pullToRefresh.isDragging}
+            isRefreshing={pullToRefresh.isRefreshing}
+            threshold={pullToRefresh.threshold}
+          />
+          <div
+            style={{
+              transform: pullToRefresh.pullDistance
+                ? `translateY(${pullToRefresh.pullDistance}px)`
+                : undefined,
+              transition: pullToRefresh.isDragging ? 'none' : 'transform 200ms ease-out',
+            }}
+          >
+            <Outlet context={context} />
+          </div>
+        </main>
 
-      <BottomTabBar
-        value={catalogViewMode}
-        onChange={setCatalogViewMode}
-        visible={!pageActions.showBack}
-      />
+        <BottomTabBar
+          value={catalogViewMode}
+          onChange={setCatalogViewMode}
+          visible={!pageActions.showBack}
+        />
 
-      {/* The catalog shows its own skeleton list while loading; the blocking
-          overlay is only for the detail pages, which have nothing to show
-          until their song arrives. */}
-      <Loader visible={isLoading && location.pathname !== '/'} />
-      <MetronomeModal
-        open={metronome.isOpen}
-        onClose={metronome.close}
-        hasOpenedOnce={metronome.hasOpenedOnce}
-        resetKey={location.pathname}
-        bpm={currentSong?.BPM ?? null}
-        timeSignature={currentSong?.TimeSignature ?? null}
-        songName={currentSong?.Name ?? null}
-        onPlayingChange={setIsMetronomePlaying}
-      />
-      <ShareModal open={isShareOpen} onOpenChange={setIsShareOpen} title={pageActions.shareTitle} />
-      <SongFormDialog
-        open={editingSong !== null}
-        onOpenChange={open => !open && setEditingSong(null)}
-        headers={headers}
-        initialSong={editingSong === 'new' ? null : editingSong}
-        onSubmit={handleFormSubmit}
-      />
-      {/* After every other dialog, so a confirm opened from one stacks on top of it. */}
-      <ConfirmDialogHost />
-      <Toaster raised={isPlayMode} />
-      <LocalePromptModal open={!localePromptSeen && isAmbiguousSystemLocale()} />
-    </div>
+        {/* The catalog shows its own skeleton list while loading; the blocking
+            overlay is only for the detail pages, which have nothing to show
+            until their song arrives. */}
+        <Loader visible={isLoading && location.pathname !== '/'} />
+        <MetronomeModal
+          open={metronome.isOpen}
+          onClose={metronome.close}
+          hasOpenedOnce={metronome.hasOpenedOnce}
+          resetKey={location.pathname}
+          bpm={currentSong?.BPM ?? null}
+          timeSignature={currentSong?.TimeSignature ?? null}
+          songName={currentSong?.Name ?? null}
+          onPlayingChange={setIsMetronomePlaying}
+        />
+        <ShareModal
+          open={isShareOpen}
+          onOpenChange={setIsShareOpen}
+          title={pageActions.shareTitle}
+        />
+        <SongFormDialog
+          open={editingSong !== null}
+          onOpenChange={open => !open && setEditingSong(null)}
+          headers={headers}
+          initialSong={editingSong === 'new' ? null : editingSong}
+          onSubmit={handleFormSubmit}
+        />
+        {/* After every other dialog, so a confirm opened from one stacks on top of it. */}
+        <ConfirmDialogHost />
+        <Toaster raised={isPlayMode} />
+        <LocalePromptModal open={!localePromptSeen && isAmbiguousSystemLocale()} />
+      </div>
+    </Direction.Provider>
   );
 }
 

@@ -35,7 +35,7 @@ export function AudioOutputButton() {
         {device && (
           <span
             className={cn(
-              'absolute -top-1 -right-1 size-2 rounded-full ring-2 ring-background',
+              'absolute -top-1 -inset-e-1 size-2 rounded-full ring-2 ring-background',
               notConnected ? 'bg-red-500' : 'bg-green-500'
             )}
           />

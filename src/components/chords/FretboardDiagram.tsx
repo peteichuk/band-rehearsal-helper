@@ -24,6 +24,7 @@ export function FretboardDiagram({ position, strings, frets, width }: FretboardD
 
   return (
     <svg
+      direction="ltr"
       viewBox={`0 0 ${viewWidth} ${viewHeight}`}
       width={width}
       height={(width * viewHeight) / viewWidth}

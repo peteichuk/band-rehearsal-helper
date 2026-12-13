@@ -1,7 +1,7 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import i18n, { loadLocale } from '@/lib/i18n';
 import { useAppPreferences } from '@/lib/appPreferences';
-import { resolveEffectiveLocale } from '@/lib/locale';
+import { localeDirection, resolveEffectiveLocale } from '@/lib/locale';
 
 // Whether a locale switch is currently in flight (fetching+registering its
 // chunk, see i18n.ts) — exposed so the two UI entry points that trigger a
@@ -48,6 +48,7 @@ export function useLocale() {
       if (cancelled) return;
       await i18n.changeLanguage(effectiveLocale);
       document.documentElement.lang = effectiveLocale;
+      document.documentElement.dir = localeDirection(effectiveLocale);
       setLoading(false);
     })();
     return () => {

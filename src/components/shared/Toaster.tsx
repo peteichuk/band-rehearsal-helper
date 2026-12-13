@@ -47,7 +47,7 @@ export function Toaster({ raised = false }: { raised?: boolean }) {
             key={toast.id}
             type="button"
             onClick={() => dismissToast(toast.id)}
-            className={`pointer-events-auto flex max-w-sm items-start gap-2 rounded-lg border-2 ${border} bg-white px-3 py-2 text-left text-sm text-gray-900 shadow-lg animate-in fade-in slide-in-from-bottom-2 dark:bg-gray-800 dark:text-gray-100`}
+            className={`pointer-events-auto flex max-w-sm items-start gap-2 rounded-lg border-2 ${border} bg-white px-3 py-2 text-start text-sm text-gray-900 shadow-lg animate-in fade-in slide-in-from-bottom-2 dark:bg-gray-800 dark:text-gray-100`}
           >
             {toast.icon === 'metronome-off' ? (
               <MetronomeIcon

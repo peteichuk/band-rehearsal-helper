@@ -62,7 +62,7 @@ export function ChordLine({
           onLineClick &&
             '-mx-1 cursor-pointer rounded px-1 active:bg-amber-100 dark:active:bg-amber-900/40',
           note &&
-            '-ml-1 border-l-2 border-amber-400 bg-amber-50 pl-1 dark:border-amber-500 dark:bg-amber-950/30'
+            '-ms-1 border-s-2 border-amber-400 bg-amber-50 ps-1 dark:border-amber-500 dark:bg-amber-950/30'
         )}
       >
         {segments.map((segment, index) =>
@@ -121,10 +121,16 @@ function ChordToken({
   );
 
   if (!onChordClick) {
-    return <span className="chord text-blue-600 dark:text-blue-400">{label}</span>;
+    return (
+      <span dir="ltr" className="chord text-blue-600 dark:text-blue-400">
+        {label}
+      </span>
+    );
   }
   return (
+    // `dir` isolates the chord: its parts keep their order in an RTL line.
     <span
+      dir="ltr"
       role="button"
       className="chord cursor-pointer text-blue-600 dark:text-blue-400"
       onClick={event => {

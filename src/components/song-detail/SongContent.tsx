@@ -19,6 +19,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { detectSongDirection } from '@/lib/textDirection';
 
 interface SongContentProps {
   songName: string;
@@ -62,6 +63,8 @@ export function SongContent({
 }: SongContentProps) {
   const { t } = useTranslation();
   const sections = useMemo(() => splitIntoSections(text), [text]);
+  // The direction of the song comes from its text, not from the UI language.
+  const songDirection = useMemo(() => detectSongDirection(text), [text]);
   const { notes, setNote, deleteNote } = useSongLineNotes(songName);
   const [editingKey, setEditingKey] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
@@ -107,6 +110,7 @@ export function SongContent({
     <ChordSongContext.Provider value={songName}>
       <div
         id="songContent"
+        dir={songDirection}
         className={cn(
           'font-sans text-sm text-gray-800 dark:text-gray-200 bg-white dark:bg-gray-900 overflow-y-visible',
           columnClass
@@ -120,6 +124,7 @@ export function SongContent({
               <section className="song-section break-inside-avoid px-2 rounded border border-blue-200 dark:border-blue-900 relative overflow-y-visible">
                 {section.title && (
                   <strong
+                    dir="auto"
                     onClick={
                       notesEditable ? selectionAwareClick(() => openEditor(titleKey)) : undefined
                     }
@@ -202,6 +207,7 @@ export function SongContent({
           </DialogHeader>
           <textarea
             autoFocus
+            dir={draft ? 'auto' : undefined}
             rows={3}
             value={draft}
             onChange={e => setDraft(e.target.value)}

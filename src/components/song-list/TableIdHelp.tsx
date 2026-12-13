@@ -24,7 +24,7 @@ export function TableIdHelp() {
         />
       </button>
       <CollapsiblePanel open={open}>
-        <div className="mt-2 text-left text-sm bg-gray-50 dark:bg-gray-800/50 rounded-lg p-4">
+        <div className="mt-2 text-start text-sm bg-gray-50 dark:bg-gray-800/50 rounded-lg p-4">
           <p className="text-gray-500 dark:text-gray-400 mb-4">
             {t(
               "Already rehearsing with a band? Ask whoever runs the setlist for the link. Nobody's holding that job yet? Nothing's stopping you from grabbing it — a Google Sheet is free, and steps 1–4 are the whole application process."

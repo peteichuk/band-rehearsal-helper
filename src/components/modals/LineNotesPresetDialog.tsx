@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { useSongLineNotes } from '@/hooks/useSongLineNotes';
+import { isolate } from '@/lib/textDirection';
 
 interface LineNotesPresetDialogProps {
   open: boolean;
@@ -24,7 +25,7 @@ export function LineNotesPresetDialog({ open, onClose, songName }: LineNotesPres
   return (
     <Dialog open={open} onOpenChange={next => !next && onClose()}>
       <DialogContent className="max-h-[80vh] flex flex-col overflow-hidden">
-        <DialogTitle>{t('Line notes — {{songName}}', { songName })}</DialogTitle>
+        <DialogTitle>{t('Line notes — {{songName}}', { songName: isolate(songName) })}</DialogTitle>
 
         {lineKeys.length === 0 ? (
           <p className="text-xs text-gray-500 dark:text-gray-400">
@@ -36,6 +37,7 @@ export function LineNotesPresetDialog({ open, onClose, songName }: LineNotesPres
               <div key={lineKey} className="flex items-start gap-2">
                 <textarea
                   value={notes[lineKey]}
+                  dir="auto"
                   onChange={event => setNote(lineKey, event.target.value)}
                   rows={2}
                   className="flex-1 resize-none rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-2 py-1 text-sm text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-400"

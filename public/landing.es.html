@@ -18,6 +18,8 @@
     <link rel="alternate" hreflang="ja" href="https://peteichuk.github.io/band-rehearsal-helper/landing.ja.html" />
     <link rel="alternate" hreflang="hi" href="https://peteichuk.github.io/band-rehearsal-helper/landing.hi.html" />
     <link rel="alternate" hreflang="bn" href="https://peteichuk.github.io/band-rehearsal-helper/landing.bn.html" />
+    <link rel="alternate" hreflang="ar" href="https://peteichuk.github.io/band-rehearsal-helper/landing.ar.html" />
+    <link rel="alternate" hreflang="he" href="https://peteichuk.github.io/band-rehearsal-helper/landing.he.html" />
     <link rel="alternate" hreflang="x-default" href="https://peteichuk.github.io/band-rehearsal-helper/landing.html" />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:locale:alternate" content="en_US" />
@@ -27,6 +29,8 @@
     <meta property="og:locale:alternate" content="ja_JP" />
     <meta property="og:locale:alternate" content="hi_IN" />
     <meta property="og:locale:alternate" content="bn_BD" />
+    <meta property="og:locale:alternate" content="ar_AR" />
+    <meta property="og:locale:alternate" content="he_IL" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Band Rehearsal Helper" />
     <meta property="og:url" content="https://peteichuk.github.io/band-rehearsal-helper/landing.es.html" />
@@ -235,6 +239,10 @@
       }
 
       /* Hero */
+      /* Letter spacing breaks the joined letters of Arabic. */
+      html[dir='rtl'] .eyebrow {
+        letter-spacing: 0;
+      }
       .hero {
         padding: 4rem 0 3.5rem;
         display: grid;
@@ -289,7 +297,7 @@
         background: var(--card-bg);
         box-shadow: 0 20px 50px -20px rgba(37, 99, 235, 0.35);
         padding: 0.9rem 0.9rem 1.2rem;
-        text-align: left;
+        text-align: start;
       }
       .phone-bar {
         height: 5px;
@@ -565,7 +573,7 @@
           border-radius: 8px;
           cursor: pointer;
           order: -1;
-          margin-right: 0.75rem;
+          margin-inline-end: 0.75rem;
           position: relative;
           z-index: 60;
           background: var(--bg);
@@ -629,14 +637,14 @@
           display: flex;
           position: fixed;
           top: 0;
-          left: 0;
+          inset-inline-start: 0;
           bottom: 0;
           width: min(320px, 82vw);
           flex-direction: column;
           align-items: stretch;
           gap: 0.5rem;
           background: var(--bg);
-          border-right: 1px solid var(--border);
+          border-inline-end: 1px solid var(--border);
           box-shadow: none;
           padding: 5.5rem 2rem 2rem;
           transform: translateX(-100%);
@@ -647,9 +655,16 @@
           z-index: 50;
           overflow-y: auto;
         }
+        /* RTL: the menu slides in from the right. */
+        html[dir='rtl'] .nav-menu {
+          transform: translateX(100%);
+        }
         #nav-toggle-input:checked ~ .nav-menu {
           transform: translateX(0);
           box-shadow: 16px 0 40px -20px rgba(0, 0, 0, 0.35);
+        }
+        html[dir='rtl'] #nav-toggle-input:checked ~ .nav-menu {
+          box-shadow: -16px 0 40px -20px rgba(0, 0, 0, 0.35);
         }
         .nav-menu a {
           display: flex;
@@ -695,8 +710,8 @@
       /* Language switcher (identical in every localized copy) */
       .lang-switch {
         position: relative;
-        margin-left: auto;
-        margin-right: 1.25rem;
+        margin-inline-start: auto;
+        margin-inline-end: 1.25rem;
       }
       .lang-switch summary {
         list-style: none;
@@ -722,9 +737,13 @@
         width: 18px;
         height: 18px;
       }
+      .lang-flag {
+        font-size: 1.1rem;
+        line-height: 1;
+      }
       .lang-switch ul {
         position: absolute;
-        right: 0;
+        inset-inline-end: 0;
         top: calc(100% + 0.4rem);
         z-index: 60;
         list-style: none;
@@ -737,72 +756,9 @@
         box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.35);
       }
       .lang-switch li a {
-        display: block;
-        padding: 0.45rem 0.7rem;
-        border-radius: 6px;
-        color: var(--text);
-        text-decoration: none;
-        font-size: 0.9rem;
-      }
-      .lang-switch li a:hover {
-        background: var(--bg-alt);
-      }
-      .lang-switch li a[aria-current] {
-        color: var(--accent);
-        font-weight: 700;
-      }
-      @media (max-width: 860px) {
-        .lang-switch {
-          margin-right: 0.75rem;
-        }
-      }
-
-      /* Language switcher (identical in every localized copy) */
-      .lang-switch {
-        position: relative;
-        margin-left: auto;
-        margin-right: 1.25rem;
-      }
-      .lang-switch summary {
-        list-style: none;
-        display: inline-flex;
+        display: flex;
         align-items: center;
-        gap: 0.35rem;
-        padding: 0.35rem 0.5rem;
-        border-radius: 8px;
-        color: var(--text-muted);
-        font-size: 0.85rem;
-        font-weight: 500;
-        cursor: pointer;
-        user-select: none;
-      }
-      .lang-switch summary::-webkit-details-marker {
-        display: none;
-      }
-      .lang-switch summary:hover,
-      .lang-switch[open] summary {
-        color: var(--text);
-      }
-      .lang-switch summary svg {
-        width: 18px;
-        height: 18px;
-      }
-      .lang-switch ul {
-        position: absolute;
-        right: 0;
-        top: calc(100% + 0.4rem);
-        z-index: 60;
-        list-style: none;
-        margin: 0;
-        padding: 0.35rem;
-        min-width: 10rem;
-        background: var(--card-bg);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.35);
-      }
-      .lang-switch li a {
-        display: block;
+        gap: 0.55rem;
         padding: 0.45rem 0.7rem;
         border-radius: 6px;
         color: var(--text);
@@ -818,158 +774,12 @@
       }
       @media (max-width: 860px) {
         .lang-switch {
-          margin-right: 0.75rem;
-        }
-      }
-      @media (max-width: 400px) {
-        .lang-switch summary span {
-          display: none;
-        }
-      }
-
-      /* Language switcher (identical in every localized copy) */
-      .lang-switch {
-        position: relative;
-        margin-left: auto;
-        margin-right: 1.25rem;
-      }
-      .lang-switch summary {
-        list-style: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.35rem;
-        padding: 0.35rem 0.5rem;
-        border-radius: 8px;
-        color: var(--text-muted);
-        font-size: 0.85rem;
-        font-weight: 500;
-        cursor: pointer;
-        user-select: none;
-      }
-      .lang-switch summary::-webkit-details-marker {
-        display: none;
-      }
-      .lang-switch summary:hover,
-      .lang-switch[open] summary {
-        color: var(--text);
-      }
-      .lang-switch summary svg {
-        width: 18px;
-        height: 18px;
-      }
-      .lang-switch ul {
-        position: absolute;
-        right: 0;
-        top: calc(100% + 0.4rem);
-        z-index: 60;
-        list-style: none;
-        margin: 0;
-        padding: 0.35rem;
-        min-width: 10rem;
-        background: var(--card-bg);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.35);
-      }
-      .lang-switch li a {
-        display: block;
-        padding: 0.45rem 0.7rem;
-        border-radius: 6px;
-        color: var(--text);
-        text-decoration: none;
-        font-size: 0.9rem;
-      }
-      .lang-switch li a:hover {
-        background: var(--bg-alt);
-      }
-      .lang-switch li a[aria-current] {
-        color: var(--accent);
-        font-weight: 700;
-      }
-      @media (max-width: 860px) {
-        .lang-switch {
-          margin-right: 0.75rem;
+          margin-inline-end: 0.75rem;
         }
       }
       @media (max-width: 540px) {
         .lang-switch {
-          margin-right: 0.25rem;
-        }
-        .lang-switch summary {
-          padding: 0.35rem;
-        }
-        .lang-switch summary span {
-          display: none;
-        }
-      }
-
-      /* Language switcher (identical in every localized copy) */
-      .lang-switch {
-        position: relative;
-        margin-left: auto;
-        margin-right: 1.25rem;
-      }
-      .lang-switch summary {
-        list-style: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.35rem;
-        padding: 0.35rem 0.5rem;
-        border-radius: 8px;
-        color: var(--text-muted);
-        font-size: 0.85rem;
-        font-weight: 500;
-        cursor: pointer;
-        user-select: none;
-      }
-      .lang-switch summary::-webkit-details-marker {
-        display: none;
-      }
-      .lang-switch summary:hover,
-      .lang-switch[open] summary {
-        color: var(--text);
-      }
-      .lang-switch summary svg {
-        width: 18px;
-        height: 18px;
-      }
-      .lang-switch ul {
-        position: absolute;
-        right: 0;
-        top: calc(100% + 0.4rem);
-        z-index: 60;
-        list-style: none;
-        margin: 0;
-        padding: 0.35rem;
-        min-width: 10rem;
-        background: var(--card-bg);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.35);
-      }
-      .lang-switch li a {
-        display: block;
-        padding: 0.45rem 0.7rem;
-        border-radius: 6px;
-        color: var(--text);
-        text-decoration: none;
-        font-size: 0.9rem;
-      }
-      .lang-switch li a:hover {
-        background: var(--bg-alt);
-      }
-      .lang-switch li a[aria-current] {
-        color: var(--accent);
-        font-weight: 700;
-      }
-      @media (max-width: 860px) {
-        .lang-switch {
-          margin-right: 0.75rem;
-        }
-      }
-      @media (max-width: 540px) {
-        .lang-switch {
-          margin-right: 0.25rem;
+          margin-inline-end: 0.25rem;
         }
         .lang-switch summary {
           padding: 0.35rem;
@@ -988,6 +798,7 @@
           white-space: nowrap;
         }
       }
+      /* End of language switcher */
     </style>
   </head>
   <body>
@@ -1004,14 +815,16 @@
         <details class="lang-switch">
           <summary aria-label="Idioma" title="Idioma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" /></svg><span>ES</span></summary>
           <ul>
-            <li><a href="landing.html" hreflang="en" lang="en">English</a></li>
-            <li><a href="landing.uk.html" hreflang="uk" lang="uk">Українська</a></li>
-            <li><a href="landing.pl.html" hreflang="pl" lang="pl">Polski</a></li>
-            <li><a href="landing.es.html" hreflang="es" lang="es" aria-current="page">Español</a></li>
-            <li><a href="landing.pt.html" hreflang="pt" lang="pt">Português</a></li>
-            <li><a href="landing.ja.html" hreflang="ja" lang="ja">日本語</a></li>
-            <li><a href="landing.hi.html" hreflang="hi" lang="hi">हिन्दी</a></li>
-            <li><a href="landing.bn.html" hreflang="bn" lang="bn">বাংলা</a></li>
+            <li><a href="landing.html" hreflang="en" lang="en"><span class="lang-flag" aria-hidden="true">🇺🇸</span>English</a></li>
+            <li><a href="landing.uk.html" hreflang="uk" lang="uk"><span class="lang-flag" aria-hidden="true">🇺🇦</span>Українська</a></li>
+            <li><a href="landing.pl.html" hreflang="pl" lang="pl"><span class="lang-flag" aria-hidden="true">🇵🇱</span>Polski</a></li>
+            <li><a href="landing.es.html" hreflang="es" lang="es" aria-current="page"><span class="lang-flag" aria-hidden="true">🇪🇸</span>Español</a></li>
+            <li><a href="landing.pt.html" hreflang="pt" lang="pt"><span class="lang-flag" aria-hidden="true">🇧🇷</span>Português</a></li>
+            <li><a href="landing.ja.html" hreflang="ja" lang="ja"><span class="lang-flag" aria-hidden="true">🇯🇵</span>日本語</a></li>
+            <li><a href="landing.hi.html" hreflang="hi" lang="hi"><span class="lang-flag" aria-hidden="true">🇮🇳</span>हिन्दी</a></li>
+            <li><a href="landing.bn.html" hreflang="bn" lang="bn"><span class="lang-flag" aria-hidden="true">🇧🇩</span>বাংলা</a></li>
+            <li><a href="landing.ar.html" hreflang="ar" lang="ar"><span class="lang-flag" aria-hidden="true">🇪🇬</span>العربية</a></li>
+            <li><a href="landing.he.html" hreflang="he" lang="he"><span class="lang-flag" aria-hidden="true">🇮🇱</span>עברית</a></li>
           </ul>
         </details>
         <label for="nav-toggle-input" class="nav-toggle" aria-label="Abrir o cerrar el menú">
@@ -1093,14 +906,14 @@
             <div class="song-title">Happy Birthday</div>
             <div class="song-meta">Tradicional · 3/4 · 100 BPM</div>
 
-            <div class="section-box">
+            <div class="section-box" dir="ltr">
               <span class="section-label">Intro:</span>
               <div class="chord-row">
                 <span class="chord">E</span><span class="chord">A</span><span class="chord">B</span><span class="chord">E</span>
               </div>
             </div>
 
-            <div class="section-box">
+            <div class="section-box" dir="ltr">
               <span class="section-label">Verse 1:</span>
               <div class="lyric-row">
                 <span class="word-unit"><span class="chord">E</span><span class="word">Happy</span></span>
@@ -1157,7 +970,7 @@
           <div class="card">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>
             <h3>Acordes inteligentes y transposición con un toque</h3>
-            <p>Los acordes se detectan automáticamente en la letra, así que puedes transportar acordes a cualquier tonalidad al momento. Toca uno para ver diagramas de acordes para guitarra, ukelele y piano.</p>
+            <p>Los acordes se detectan automáticamente en la letra, así que puedes transportar acordes a cualquier tonalidad al momento. Toca uno para ver diagramas de acordes para guitarra, ukelele y piano. Las letras en árabe y hebreo con acordes mantienen la escritura de derecha a izquierda.</p>
           </div>
           <div class="card">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 21h4M8 21l4-16 4 16M6 10l12 4" /></svg>

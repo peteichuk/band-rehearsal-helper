@@ -1,6 +1,7 @@
 // Markup, styles and script of the language switcher that the generator injects
-// into every landing/FAQ page. The strings are matched verbatim when the
-// generator strips a page before re-generating it, so keep them byte-exact.
+// into every landing/FAQ page. Before it re-generates a page, the generator
+// strips the CSS between its first and last comment (keep both unchanged) and
+// the script by exact match.
 
 const GLOBE =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
@@ -12,8 +13,8 @@ export const CSS = `
       /* Language switcher (identical in every localized copy) */
       .lang-switch {
         position: relative;
-        margin-left: auto;
-        margin-right: 1.25rem;
+        margin-inline-start: auto;
+        margin-inline-end: 1.25rem;
       }
       .lang-switch summary {
         list-style: none;
@@ -39,9 +40,13 @@ export const CSS = `
         width: 18px;
         height: 18px;
       }
+      .lang-flag {
+        font-size: 1.1rem;
+        line-height: 1;
+      }
       .lang-switch ul {
         position: absolute;
-        right: 0;
+        inset-inline-end: 0;
         top: calc(100% + 0.4rem);
         z-index: 60;
         list-style: none;
@@ -54,7 +59,9 @@ export const CSS = `
         box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.35);
       }
       .lang-switch li a {
-        display: block;
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
         padding: 0.45rem 0.7rem;
         border-radius: 6px;
         color: var(--text);
@@ -70,12 +77,12 @@ export const CSS = `
       }
       @media (max-width: 860px) {
         .lang-switch {
-          margin-right: 0.75rem;
+          margin-inline-end: 0.75rem;
         }
       }
       @media (max-width: 540px) {
         .lang-switch {
-          margin-right: 0.25rem;
+          margin-inline-end: 0.25rem;
         }
         .lang-switch summary {
           padding: 0.35rem;
@@ -94,6 +101,7 @@ export const CSS = `
           white-space: nowrap;
         }
       }
+      /* End of language switcher */
 `;
 
 export const CLOSE_SCRIPT = `    <script>
@@ -111,10 +119,12 @@ export const CLOSE_SCRIPT = `    <script>
     </script>
 `;
 
+const flagSpan = flag => `<span class="lang-flag" aria-hidden="true">${flag}</span>`;
+
 export function switcher({ label, short, links }) {
   const items = links.map(
-    ({ href, lang, name, current }) =>
-      `            <li><a href="${href}" hreflang="${lang}" lang="${lang}"${current ? ' aria-current="page"' : ''}>${name}</a></li>`
+    ({ href, lang, name, flag, current }) =>
+      `            <li><a href="${href}" hreflang="${lang}" lang="${lang}"${current ? ' aria-current="page"' : ''}>${flagSpan(flag)}${name}</a></li>`
   );
   return (
     '        <details class="lang-switch">\n' +

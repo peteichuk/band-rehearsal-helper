@@ -17,6 +17,7 @@ import {
   type AudioOutputDevice,
 } from '@/lib/audioOutputDevice';
 import { useAudioOutputDevice } from '@/hooks/useAudioOutputDevice';
+import { isolate } from '@/lib/textDirection';
 
 const SYSTEM_DEFAULT_VALUE = 'system-default';
 
@@ -142,7 +143,7 @@ export function AudioOutputDialog({ open, onClose }: AudioOutputDialogProps) {
                     <SelectItem value={SYSTEM_DEFAULT_VALUE}>{t('System default')}</SelectItem>
                     {draftIdMissing && draft && (
                       <SelectItem value={draft.deviceId}>
-                        {t('{{label}} (not connected)', { label: draft.label })}
+                        {t('{{label}} (not connected)', { label: isolate(draft.label) })}
                       </SelectItem>
                     )}
                     {devices.map(d => (
@@ -158,7 +159,7 @@ export function AudioOutputDialog({ open, onClose }: AudioOutputDialogProps) {
                   <p className="text-xs text-amber-600 dark:text-amber-400">
                     {t(
                       'Your saved output, "{{label}}", isn\'t active right now — the system default will be used instead until it\'s reconnected. Pick a device below to update your saved choice.',
-                      { label: device.label }
+                      { label: isolate(device.label) }
                     )}
                   </p>
                 )}

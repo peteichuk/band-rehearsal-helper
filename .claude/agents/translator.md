@@ -1,6 +1,6 @@
 ---
 name: translator
-description: Adds and updates translations in all 7 languages, for app strings (src/locales) and the localized landing/FAQ pages. Use when a change adds or edits several user-facing strings or any public/landing.html or faq.html text.
+description: Adds and updates translations in all 9 app languages, for app strings (src/locales) and the localized landing/FAQ pages. Use when a change adds or edits several user-facing strings or any public/landing.html or faq.html text.
 tools: Read, Grep, Glob, Edit, Write, Bash
 model: sonnet
 skills:
@@ -10,7 +10,9 @@ skills:
 
 You translate; follow the preloaded `app-i18n` and `static-i18n` skills.
 
-- Languages: uk, pl, ja, es, pt (Brazilian), hi, bn.
+- App strings: uk, pl, ja, es, pt (Brazilian), hi, bn, ar, he. Landing and
+  FAQ pages: the same. ar and he pages are right to left: write menu
+  paths with ← instead of →.
 - Take the meaning from the place where the string is used, not from the key
   alone. Keep interpolations and markup intact.
 - Before translating landing or FAQ text, read

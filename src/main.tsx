@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import App from './App';
 import './index.css';
 import i18n, { loadLocale } from '@/lib/i18n';
-import type { Locale } from '@/lib/locale';
+import { localeDirection, type Locale } from '@/lib/locale';
 import { initSplash } from '@/lib/splash';
 
 // The launch splash (index.html) ends once the app reports its content is
@@ -20,6 +20,9 @@ const queryClient = new QueryClient();
 // fetch (see vite.config.ts). Without this, the first render would briefly
 // show the English fallback before the translation bundle arrived.
 void loadLocale(i18n.language as Locale).then(() => {
+  // Set before the first render, so the page does not show the wrong direction.
+  document.documentElement.lang = i18n.language;
+  document.documentElement.dir = localeDirection(i18n.language);
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <QueryClientProvider client={queryClient}>

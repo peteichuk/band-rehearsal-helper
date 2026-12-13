@@ -125,7 +125,8 @@ export function TempoControl({ bpm, onChange }: TempoControlProps) {
   };
 
   return (
-    <div className="flex w-full items-center justify-center gap-2">
+    // A tempo scale is a number line: it stays LTR in every UI language.
+    <div dir="ltr" className="flex w-full items-center justify-center gap-2">
       <Button
         type="button"
         size="icon-sm"

@@ -1,7 +1,3 @@
-# AGENTS.md
-
-Guidance for AI coding agents (Claude Code, Codex, Cursor, etc.) working in this repo.
-
 ## Project
 
 Band Rehearsal Helper — a React + TypeScript + Vite static web app for musical bands. No backend: a public Google Sheet is the database, read via the Google Visualization API (gviz, `src/lib/sheets`) and written via the Sheets API in Admin Mode (`src/lib/google`). See `README.md` for the full feature list and Google Sheet column schema.
@@ -27,7 +23,7 @@ Don't run `npm run build` after changes: it is slow and heavy, and the user runs
 ## Conventions
 
 - New user-facing strings go through `t(...)` with an English source string.
-  **All 7 `src/locales/*.json` stay line-for-line in sync**: follow the
+  **All 9 `src/locales/*.json` stay line-for-line in sync**: follow the
   `app-i18n` skill.
 - A user-visible feature or page also goes through the `seo` skill.
 - Write all new documentation, code comments and other descriptions (docs,
