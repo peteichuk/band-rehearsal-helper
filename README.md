@@ -14,7 +14,7 @@ Google Sheets example: [https://docs.google.com/spreadsheets/d/1v3vPgo1TT92YsecQ
 
 > For details on how any of this works, see the **[FAQ](https://peteichuk.github.io/band-rehearsal-helper/faq.html)**.
 >
-> The landing page and FAQ are available in 8 languages: English, Українська, Polski, Español, Português, 日本語, हिन्दी and বাংলা.
+> The landing page and FAQ are available in 10 languages: English, Українська, Polski, Español, Português, 日本語, हिन्दी, বাংলা, العربية and עברית.
 
 - **Serverless:** Static Vite app on GitHub Pages — no backend.
 - **Google Sheets as DB:** Manage songs in a spreadsheet; changes show up instantly.
@@ -23,7 +23,7 @@ Google Sheets example: [https://docs.google.com/spreadsheets/d/1v3vPgo1TT92YsecQ
 - **Smart Search:** Fuzzy search across names, lyrics, labels, groups, language, and setlists.
 - **External Links:** Quick links to YouTube, Chordify, and Holychords.
 - **Auto Dark Mode:** Follows your OS light/dark theme.
-- **Multilingual UI:** English + 7 more languages, lazy-loaded.
+- **Multilingual UI:** English + 9 more languages, lazy-loaded.
 - **Mobile Friendly:** Fully responsive, installable as a PWA.
 - **Metronome:** Built-in Web Audio metronome with per-song presets, accent patterns, custom audio output device, an optional visual beat flash (screen-edge glow), a needle that swings in time with the beat, keeps running when you switch songs (stops if the next one has no BPM), and configurable defaults (click sound, tempo, time signature) for songs without their own.
 - **Play Mode:** A stage view for a song — toolbar tucked away until you tap, big hold-to-confirm prev/next buttons, a big metronome play/pause, and auto-scroll. Songs opened from a setlist are numbered (`№3/12`).
@@ -148,7 +148,19 @@ Contributions are welcome! If you have ideas for new features or improvements:
 
 ## 🏷 Releases & Changelog
 
-Releases are cut with [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) (config: `.versionrc.cjs`), which builds `CHANGELOG.md` from [Conventional Commits](https://www.conventionalcommits.org/) — `type(scope): subject`, e.g. `feat(Metronome): add tap tempo`. Known types (`feat`, `fix`, `hotfix`, `perf`, `refactor`, `docs`, `style`, `test`, `build`, `ci`) get their own sections; anything else still shows up under **Other**.
+Write commit messages as [Conventional Commits](https://www.conventionalcommits.org/):
+
+```
+type(scope): #N subject
+```
+
+- `#N` is the GitHub issue number. It is optional: `type(scope): subject`.
+- `#N` only links the issue. To close the issue on push to `main`, add `Closes #N` in the commit body.
+- For the types and their changelog sections, see `types` in `.versionrc.cjs`. A commit with another type shows up under **Other**.
+
+Example: `feat(i18n): #2 add English language`
+
+Releases are cut with [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) (config: `.versionrc.cjs`), which builds `CHANGELOG.md` from these messages.
 
 `npm run release` (or `release:patch` / `:minor` / `:major` / `:alpha` / `:prerelease`) bumps the version, rebuilds `docs/`, writes the changelog and makes the release commit + `vX.Y.Z` tag locally. Push with `git push --follow-tags origin main`. Add `-- --dry-run` to preview without changing anything.
 

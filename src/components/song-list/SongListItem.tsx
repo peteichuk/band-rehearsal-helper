@@ -69,7 +69,7 @@ export function SongListItem({
           }
         }}
         className={cn(
-          'w-full px-2 py-1 border-l-4 transition-colors cursor-pointer',
+          'w-full px-2 py-1 border-s-4 transition-colors cursor-pointer',
           isSelected
             ? 'border-blue-500 dark:border-blue-400 bg-blue-50 dark:bg-gray-700 text-blue-900 dark:text-blue-100'
             : 'border-transparent hover:bg-gray-50 dark:hover:bg-gray-800/60'
@@ -124,14 +124,20 @@ export function SongListItem({
                   )}
                 >
                   {song.Name ? (
-                    <HighlightedText text={song.Name} query={highlightQuery ?? ''} />
+                    <bdi>
+                      <HighlightedText text={song.Name} query={highlightQuery ?? ''} />
+                    </bdi>
                   ) : (
                     t('Untitled')
                   )}
                 </span>
                 {(song.Tonality || song.BPM != null) && (
                   <span className="text-xs font-normal whitespace-nowrap">
-                    {song.Tonality && <span className={TONALITY_TEXT_CLASS}>{song.Tonality}</span>}
+                    {song.Tonality && (
+                      <span dir="ltr" className={TONALITY_TEXT_CLASS}>
+                        {song.Tonality}
+                      </span>
+                    )}
                     {song.Tonality && song.BPM != null && (
                       <span className="text-gray-400 dark:text-gray-500"> · </span>
                     )}
@@ -150,7 +156,7 @@ export function SongListItem({
                 title={myGroups.length > 0 ? t('Edit labels') : t('Add a label')}
                 aria-label={myGroups.length > 0 ? t('Edit labels') : t('Add a label')}
                 className={cn(
-                  'inline-flex items-center gap-1 flex-wrap text-left text-xs p-1 -m-1 rounded-md',
+                  'inline-flex items-center gap-1 flex-wrap text-start text-xs p-1 -m-1 rounded-md',
                   myGroups.length === 0
                     ? 'text-gray-400 dark:text-gray-500 hover:text-teal-600 dark:hover:text-teal-400'
                     : 'hover:bg-gray-100 dark:hover:bg-gray-800'
@@ -165,13 +171,17 @@ export function SongListItem({
                 />
                 {myGroups.map(group => (
                   <span key={group} className={LABEL_CHIP_CLASS}>
-                    <HighlightedText text={group} query={highlightQuery ?? ''} />
+                    <bdi>
+                      <HighlightedText text={group} query={highlightQuery ?? ''} />
+                    </bdi>
                   </span>
                 ))}
               </button>
               {song.GroupBy && (
                 <span className={cn('inline-block w-fit', GROUP_CHIP_CLASS)}>
-                  <HighlightedText text={song.GroupBy} query={highlightQuery ?? ''} />
+                  <bdi>
+                    <HighlightedText text={song.GroupBy} query={highlightQuery ?? ''} />
+                  </bdi>
                 </span>
               )}
             </div>
@@ -179,7 +189,9 @@ export function SongListItem({
           <div className="shrink-0 flex items-center gap-1 text-xs mt-1">
             {song.Language && (
               <span className="text-gray-500 dark:text-gray-400">
-                <HighlightedText text={song.Language} query={highlightQuery ?? ''} />
+                <bdi>
+                  <HighlightedText text={song.Language} query={highlightQuery ?? ''} />
+                </bdi>
               </span>
             )}
             <SongActionsMenu song={song} canEdit={canEdit} onEdit={() => onEdit(song)} />
@@ -188,7 +200,9 @@ export function SongListItem({
 
         {matchingLine && (
           <p className="mt-1 text-xs text-gray-500 dark:text-gray-400 break-words">
-            <HighlightedText text={matchingLine} query={highlightQuery ?? ''} />
+            <bdi>
+              <HighlightedText text={matchingLine} query={highlightQuery ?? ''} />
+            </bdi>
           </p>
         )}
       </div>

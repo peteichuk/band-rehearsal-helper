@@ -134,7 +134,7 @@ function ChordPopoverBody({
 
   return (
     <div className="flex flex-col items-center gap-1">
-      <strong className="text-base text-blue-600 dark:text-blue-400">
+      <strong dir="ltr" className="text-base text-blue-600 dark:text-blue-400">
         {formatChordNotation(chord, chordNotation)}
       </strong>
       <ChordDiagram chord={chord} instrument={instrument} width={width} positionIndex={current} />
@@ -148,9 +148,9 @@ function ChordPopoverBody({
               aria-label={t('Previous position')}
               onClick={() => step(-1)}
             >
-              <ChevronLeft />
+              <ChevronLeft className="rtl:-scale-x-100" />
             </Button>
-            <span className="min-w-12 text-center text-sm tabular-nums">
+            <span dir="ltr" className="min-w-12 text-center text-sm tabular-nums">
               {current + 1} / {total}
             </span>
             <Button
@@ -160,7 +160,7 @@ function ChordPopoverBody({
               aria-label={t('Next position')}
               onClick={() => step(1)}
             >
-              <ChevronRight />
+              <ChevronRight className="rtl:-scale-x-100" />
             </Button>
           </div>
           <div className="flex w-full items-center gap-2">

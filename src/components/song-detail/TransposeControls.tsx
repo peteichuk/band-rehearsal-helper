@@ -9,6 +9,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { getTransposeOptions, type TransposeOption } from '@/lib/chords/transpose';
+import { isolate } from '@/lib/textDirection';
 
 interface TransposeControlsProps {
   originalTonality: string;
@@ -82,9 +83,11 @@ export function TransposeControls({
         <SelectContent>
           {options.map((option, index) => (
             <SelectItem key={option.tonalityName + index} value={String(index)}>
-              {option.isOriginal
-                ? t('{{tonality}} (Original)', { tonality: option.tonalityName })
-                : option.tonalityName}
+              {option.isOriginal ? (
+                t('{{tonality}} (Original)', { tonality: isolate(option.tonalityName) })
+              ) : (
+                <bdi dir="ltr">{option.tonalityName}</bdi>
+              )}
             </SelectItem>
           ))}
         </SelectContent>

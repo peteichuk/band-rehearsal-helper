@@ -35,7 +35,7 @@ export function SongNavigation({
             : 'bg-blue-600 dark:bg-blue-700 hover:bg-blue-500 dark:hover:bg-blue-600 text-white')
         }
       >
-        <span className="flex-shrink-0">&larr;</span>
+        <span className="flex-shrink-0 rtl:-scale-x-100">&larr;</span>
         <span className="truncate">
           {prev ? numberedTitle(prev.Name, prevNumber, total) : '...'}
         </span>
@@ -55,7 +55,7 @@ export function SongNavigation({
         <span className="truncate">
           {next ? numberedTitle(next.Name, nextNumber, total) : '...'}
         </span>
-        <span className="flex-shrink-0">&rarr;</span>
+        <span className="flex-shrink-0 rtl:-scale-x-100">&rarr;</span>
       </button>
     </div>
   );

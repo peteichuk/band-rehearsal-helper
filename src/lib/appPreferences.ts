@@ -7,7 +7,18 @@ import type { ClickSoundId } from '@/components/metronome/sounds';
 
 export type FlashIntensity = 'low' | 'normal' | 'high';
 export type ThemePreference = 'light' | 'dark' | 'auto';
-export type LocalePreference = 'auto' | 'en' | 'uk' | 'pl' | 'ja' | 'es' | 'pt' | 'hi' | 'bn';
+export type LocalePreference =
+  | 'auto'
+  | 'en'
+  | 'uk'
+  | 'pl'
+  | 'ja'
+  | 'es'
+  | 'pt'
+  | 'hi'
+  | 'bn'
+  | 'ar'
+  | 'he';
 
 /**
  * Small, low-volume "how does the UI look" preferences, kept in one key

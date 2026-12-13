@@ -1,7 +1,27 @@
 import type { LocalePreference } from '@/lib/appPreferences';
 
-export const SUPPORTED_LOCALES = ['en', 'uk', 'pl', 'ja', 'es', 'pt', 'hi', 'bn'] as const;
+export const SUPPORTED_LOCALES = [
+  'en',
+  'uk',
+  'pl',
+  'ja',
+  'es',
+  'pt',
+  'hi',
+  'bn',
+  'ar',
+  'he',
+] as const;
 export type Locale = (typeof SUPPORTED_LOCALES)[number];
+
+export type TextDirection = 'ltr' | 'rtl';
+
+// The early script in index.html repeats this list.
+export const RTL_LOCALES: readonly Locale[] = ['ar', 'he'];
+
+export function localeDirection(locale: string): TextDirection {
+  return (RTL_LOCALES as readonly string[]).includes(locale) ? 'rtl' : 'ltr';
+}
 
 /**
  * Each language written in its own name — shown as-is in a picker so it
@@ -17,8 +37,10 @@ export interface LocaleOption {
 }
 
 export const LOCALE_OPTIONS: LocaleOption[] = [
+  { value: 'ar', flag: '🇪🇬', code: 'AR', label: 'العربية' },
   { value: 'bn', flag: '🇧🇩', code: 'BN', label: 'বাংলা' },
   { value: 'en', flag: '🇺🇸', code: 'EN', label: 'English' },
+  { value: 'he', flag: '🇮🇱', code: 'HE', label: 'עברית' },
   { value: 'hi', flag: '🇮🇳', code: 'HI', label: 'हिन्दी' },
   { value: 'ja', flag: '🇯🇵', code: 'JA', label: '日本語' },
   { value: 'pl', flag: '🇵🇱', code: 'PL', label: 'Polski' },
@@ -39,6 +61,8 @@ const NEAR_UKRAINIAN_LOCALES = ['ru', 'be'];
 /** `navigator.language` is e.g. "uk-UA" — only the primary subtag matters for matching. */
 export function resolveSystemLocale(): Locale {
   const primary = window.navigator.language?.split('-')[0];
+  // Some older systems report Hebrew with its old code.
+  if (primary === 'iw') return 'he';
   if (primary && isSupportedLocale(primary)) return primary;
   if (primary && NEAR_UKRAINIAN_LOCALES.includes(primary)) return 'uk';
   return 'en';

@@ -26,6 +26,7 @@ import type { RootOutletContext } from '@/App';
 import { NEUTRAL_ICON_BUTTON_CLASS } from '@/components/shared/iconButtonStyles';
 import { cn } from '@/lib/utils';
 import { confirmAction } from '@/lib/confirm';
+import { isolate } from '@/lib/textDirection';
 
 export function SetlistDetailPage() {
   const { t } = useTranslation();
@@ -80,7 +81,9 @@ export function SetlistDetailPage() {
     if (!setlist) return;
     if (
       await confirmAction(
-        t('Delete "{{name}}"? This only removes it from this device.', { name: setlist.name }),
+        t('Delete "{{name}}"? This only removes it from this device.', {
+          name: isolate(setlist.name),
+        }),
         { confirmLabel: t('Delete') }
       )
     ) {
@@ -95,8 +98,8 @@ export function SetlistDetailPage() {
     removeSongFromSetlist(setlistId, songName);
     showToast(
       t('Removed "{{songName}}" from "{{setlistName}}".', {
-        songName,
-        setlistName: setlist?.name,
+        songName: isolate(songName),
+        setlistName: isolate(setlist?.name),
       }),
       'success'
     );
@@ -125,7 +128,9 @@ export function SetlistDetailPage() {
     <div className="p-2 py-4">
       <div className="sticky top-14 z-20 -mx-2 px-2 bg-white dark:bg-gray-900 pt-2 pb-2 mb-2">
         <div className="flex items-center justify-between gap-2">
-          <span className="truncate text-xl font-bold min-w-0 flex-1">{setlist.name}</span>
+          <span className="truncate text-xl font-bold min-w-0 flex-1">
+            <bdi>{setlist.name}</bdi>
+          </span>
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>

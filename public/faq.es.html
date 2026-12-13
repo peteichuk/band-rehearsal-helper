@@ -18,6 +18,8 @@
     <link rel="alternate" hreflang="ja" href="https://peteichuk.github.io/band-rehearsal-helper/faq.ja.html" />
     <link rel="alternate" hreflang="hi" href="https://peteichuk.github.io/band-rehearsal-helper/faq.hi.html" />
     <link rel="alternate" hreflang="bn" href="https://peteichuk.github.io/band-rehearsal-helper/faq.bn.html" />
+    <link rel="alternate" hreflang="ar" href="https://peteichuk.github.io/band-rehearsal-helper/faq.ar.html" />
+    <link rel="alternate" hreflang="he" href="https://peteichuk.github.io/band-rehearsal-helper/faq.he.html" />
     <link rel="alternate" hreflang="x-default" href="https://peteichuk.github.io/band-rehearsal-helper/faq.html" />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:locale:alternate" content="en_US" />
@@ -27,6 +29,8 @@
     <meta property="og:locale:alternate" content="ja_JP" />
     <meta property="og:locale:alternate" content="hi_IN" />
     <meta property="og:locale:alternate" content="bn_BD" />
+    <meta property="og:locale:alternate" content="ar_AR" />
+    <meta property="og:locale:alternate" content="he_IL" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Band Rehearsal Helper" />
     <meta property="og:url" content="https://peteichuk.github.io/band-rehearsal-helper/faq.es.html" />
@@ -219,6 +223,11 @@
         max-width: 48ch;
       }
 
+      /* Letter spacing breaks the joined letters of Arabic. */
+      html[dir='rtl'] .eyebrow {
+        letter-spacing: 0;
+      }
+
       /* FAQ groups */
       main.wrap {
         padding-bottom: 3.5rem;
@@ -324,8 +333,8 @@
       /* Language switcher (identical in every localized copy) */
       .lang-switch {
         position: relative;
-        margin-left: auto;
-        margin-right: 1.25rem;
+        margin-inline-start: auto;
+        margin-inline-end: 1.25rem;
       }
       .lang-switch summary {
         list-style: none;
@@ -351,9 +360,13 @@
         width: 18px;
         height: 18px;
       }
+      .lang-flag {
+        font-size: 1.1rem;
+        line-height: 1;
+      }
       .lang-switch ul {
         position: absolute;
-        right: 0;
+        inset-inline-end: 0;
         top: calc(100% + 0.4rem);
         z-index: 60;
         list-style: none;
@@ -366,72 +379,9 @@
         box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.35);
       }
       .lang-switch li a {
-        display: block;
-        padding: 0.45rem 0.7rem;
-        border-radius: 6px;
-        color: var(--text);
-        text-decoration: none;
-        font-size: 0.9rem;
-      }
-      .lang-switch li a:hover {
-        background: var(--bg-alt);
-      }
-      .lang-switch li a[aria-current] {
-        color: var(--accent);
-        font-weight: 700;
-      }
-      @media (max-width: 860px) {
-        .lang-switch {
-          margin-right: 0.75rem;
-        }
-      }
-
-      /* Language switcher (identical in every localized copy) */
-      .lang-switch {
-        position: relative;
-        margin-left: auto;
-        margin-right: 1.25rem;
-      }
-      .lang-switch summary {
-        list-style: none;
-        display: inline-flex;
+        display: flex;
         align-items: center;
-        gap: 0.35rem;
-        padding: 0.35rem 0.5rem;
-        border-radius: 8px;
-        color: var(--text-muted);
-        font-size: 0.85rem;
-        font-weight: 500;
-        cursor: pointer;
-        user-select: none;
-      }
-      .lang-switch summary::-webkit-details-marker {
-        display: none;
-      }
-      .lang-switch summary:hover,
-      .lang-switch[open] summary {
-        color: var(--text);
-      }
-      .lang-switch summary svg {
-        width: 18px;
-        height: 18px;
-      }
-      .lang-switch ul {
-        position: absolute;
-        right: 0;
-        top: calc(100% + 0.4rem);
-        z-index: 60;
-        list-style: none;
-        margin: 0;
-        padding: 0.35rem;
-        min-width: 10rem;
-        background: var(--card-bg);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.35);
-      }
-      .lang-switch li a {
-        display: block;
+        gap: 0.55rem;
         padding: 0.45rem 0.7rem;
         border-radius: 6px;
         color: var(--text);
@@ -447,158 +397,12 @@
       }
       @media (max-width: 860px) {
         .lang-switch {
-          margin-right: 0.75rem;
-        }
-      }
-      @media (max-width: 400px) {
-        .lang-switch summary span {
-          display: none;
-        }
-      }
-
-      /* Language switcher (identical in every localized copy) */
-      .lang-switch {
-        position: relative;
-        margin-left: auto;
-        margin-right: 1.25rem;
-      }
-      .lang-switch summary {
-        list-style: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.35rem;
-        padding: 0.35rem 0.5rem;
-        border-radius: 8px;
-        color: var(--text-muted);
-        font-size: 0.85rem;
-        font-weight: 500;
-        cursor: pointer;
-        user-select: none;
-      }
-      .lang-switch summary::-webkit-details-marker {
-        display: none;
-      }
-      .lang-switch summary:hover,
-      .lang-switch[open] summary {
-        color: var(--text);
-      }
-      .lang-switch summary svg {
-        width: 18px;
-        height: 18px;
-      }
-      .lang-switch ul {
-        position: absolute;
-        right: 0;
-        top: calc(100% + 0.4rem);
-        z-index: 60;
-        list-style: none;
-        margin: 0;
-        padding: 0.35rem;
-        min-width: 10rem;
-        background: var(--card-bg);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.35);
-      }
-      .lang-switch li a {
-        display: block;
-        padding: 0.45rem 0.7rem;
-        border-radius: 6px;
-        color: var(--text);
-        text-decoration: none;
-        font-size: 0.9rem;
-      }
-      .lang-switch li a:hover {
-        background: var(--bg-alt);
-      }
-      .lang-switch li a[aria-current] {
-        color: var(--accent);
-        font-weight: 700;
-      }
-      @media (max-width: 860px) {
-        .lang-switch {
-          margin-right: 0.75rem;
+          margin-inline-end: 0.75rem;
         }
       }
       @media (max-width: 540px) {
         .lang-switch {
-          margin-right: 0.25rem;
-        }
-        .lang-switch summary {
-          padding: 0.35rem;
-        }
-        .lang-switch summary span {
-          display: none;
-        }
-      }
-
-      /* Language switcher (identical in every localized copy) */
-      .lang-switch {
-        position: relative;
-        margin-left: auto;
-        margin-right: 1.25rem;
-      }
-      .lang-switch summary {
-        list-style: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.35rem;
-        padding: 0.35rem 0.5rem;
-        border-radius: 8px;
-        color: var(--text-muted);
-        font-size: 0.85rem;
-        font-weight: 500;
-        cursor: pointer;
-        user-select: none;
-      }
-      .lang-switch summary::-webkit-details-marker {
-        display: none;
-      }
-      .lang-switch summary:hover,
-      .lang-switch[open] summary {
-        color: var(--text);
-      }
-      .lang-switch summary svg {
-        width: 18px;
-        height: 18px;
-      }
-      .lang-switch ul {
-        position: absolute;
-        right: 0;
-        top: calc(100% + 0.4rem);
-        z-index: 60;
-        list-style: none;
-        margin: 0;
-        padding: 0.35rem;
-        min-width: 10rem;
-        background: var(--card-bg);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.35);
-      }
-      .lang-switch li a {
-        display: block;
-        padding: 0.45rem 0.7rem;
-        border-radius: 6px;
-        color: var(--text);
-        text-decoration: none;
-        font-size: 0.9rem;
-      }
-      .lang-switch li a:hover {
-        background: var(--bg-alt);
-      }
-      .lang-switch li a[aria-current] {
-        color: var(--accent);
-        font-weight: 700;
-      }
-      @media (max-width: 860px) {
-        .lang-switch {
-          margin-right: 0.75rem;
-        }
-      }
-      @media (max-width: 540px) {
-        .lang-switch {
-          margin-right: 0.25rem;
+          margin-inline-end: 0.25rem;
         }
         .lang-switch summary {
           padding: 0.35rem;
@@ -617,6 +421,7 @@
           white-space: nowrap;
         }
       }
+      /* End of language switcher */
     </style>
   </head>
   <body>
@@ -632,14 +437,16 @@
         <details class="lang-switch">
           <summary aria-label="Idioma" title="Idioma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" /></svg><span>ES</span></summary>
           <ul>
-            <li><a href="faq.html" hreflang="en" lang="en">English</a></li>
-            <li><a href="faq.uk.html" hreflang="uk" lang="uk">Українська</a></li>
-            <li><a href="faq.pl.html" hreflang="pl" lang="pl">Polski</a></li>
-            <li><a href="faq.es.html" hreflang="es" lang="es" aria-current="page">Español</a></li>
-            <li><a href="faq.pt.html" hreflang="pt" lang="pt">Português</a></li>
-            <li><a href="faq.ja.html" hreflang="ja" lang="ja">日本語</a></li>
-            <li><a href="faq.hi.html" hreflang="hi" lang="hi">हिन्दी</a></li>
-            <li><a href="faq.bn.html" hreflang="bn" lang="bn">বাংলা</a></li>
+            <li><a href="faq.html" hreflang="en" lang="en"><span class="lang-flag" aria-hidden="true">🇺🇸</span>English</a></li>
+            <li><a href="faq.uk.html" hreflang="uk" lang="uk"><span class="lang-flag" aria-hidden="true">🇺🇦</span>Українська</a></li>
+            <li><a href="faq.pl.html" hreflang="pl" lang="pl"><span class="lang-flag" aria-hidden="true">🇵🇱</span>Polski</a></li>
+            <li><a href="faq.es.html" hreflang="es" lang="es" aria-current="page"><span class="lang-flag" aria-hidden="true">🇪🇸</span>Español</a></li>
+            <li><a href="faq.pt.html" hreflang="pt" lang="pt"><span class="lang-flag" aria-hidden="true">🇧🇷</span>Português</a></li>
+            <li><a href="faq.ja.html" hreflang="ja" lang="ja"><span class="lang-flag" aria-hidden="true">🇯🇵</span>日本語</a></li>
+            <li><a href="faq.hi.html" hreflang="hi" lang="hi"><span class="lang-flag" aria-hidden="true">🇮🇳</span>हिन्दी</a></li>
+            <li><a href="faq.bn.html" hreflang="bn" lang="bn"><span class="lang-flag" aria-hidden="true">🇧🇩</span>বাংলা</a></li>
+            <li><a href="faq.ar.html" hreflang="ar" lang="ar"><span class="lang-flag" aria-hidden="true">🇪🇬</span>العربية</a></li>
+            <li><a href="faq.he.html" hreflang="he" lang="he"><span class="lang-flag" aria-hidden="true">🇮🇱</span>עברית</a></li>
           </ul>
         </details>
         <nav class="nav-links">
@@ -1070,7 +877,10 @@
           </summary>
           <div class="faq-answer">
             <p>
-              English, Українська, Polski, 日本語, Español, Português (Brasil), हिन्दी y বাংলা: por defecto el idioma del navegador o sistema, y puedes cambiarlo en Ajustes → Idioma. Solo se traduce la interfaz; el contenido de las canciones (letras, títulos, etiquetas) queda exactamente como está en la hoja.
+              English, Українська, Polski, 日本語, Español, Português (Brasil), हिन्दी, বাংলা, العربية y עברית: por defecto el idioma del navegador o sistema, y puedes cambiarlo en Ajustes → Idioma. Solo se traduce la interfaz; el contenido de las canciones (letras, títulos, etiquetas) queda exactamente como está en la hoja.
+            </p>
+            <p>
+              Con árabe o hebreo, la aplicación cambia a un diseño de derecha a izquierda. Las canciones de derecha a izquierda también se leen bien: en las letras con acordes escritas en estos idiomas, cada acorde queda encima de su palabra.
             </p>
           </div>
         </details>

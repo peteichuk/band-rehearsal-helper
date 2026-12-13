@@ -10,7 +10,7 @@
     />
     <meta
       name="keywords"
-      content="band rehearsal, chords, lyrics, chord sheet, setlist, transpose, capo, metronome, worship team, Google Sheets, songbook, band rehearsal app, chords and lyrics, transpose chords, setlist app, Google Sheets songbook, band song library, chord diagrams, guitar chords, ukulele chords, piano chords, auto-scroll lyrics, print chord sheets, share setlist, web app without database, no backend, offline, free, no sign-up"
+      content="band rehearsal, chords, lyrics, chord sheet, setlist, transpose, capo, metronome, worship team, Google Sheets, songbook, band rehearsal app, chords and lyrics, transpose chords, setlist app, Google Sheets songbook, band song library, chord diagrams, guitar chords, ukulele chords, piano chords, Arabic and Hebrew lyrics with chords, right-to-left layout, auto-scroll lyrics, print chord sheets, share setlist, web app without database, no backend, offline, free, no sign-up"
     />
     <meta name="author" content="Mykhailo Peteichuk" />
     <meta name="application-name" content="Band Rehearsal Helper" />
@@ -105,6 +105,21 @@
             theme === 'dark' ||
             (theme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
           if (dark) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+
+    <!--
+      Sets the RTL direction before the first paint, for the launch splash.
+      Keep the codes in step with RTL_LOCALES in src/lib/locale.ts ('iw' is
+      the old code for Hebrew).
+    -->
+    <script>
+      (function () {
+        try {
+          var locale = (JSON.parse(localStorage.getItem('appPreferences') || '{}') || {}).locale;
+          if (!locale || locale === 'auto') locale = (navigator.language || '').split('-')[0];
+          if (/^(ar|he|iw)$/.test(locale)) document.documentElement.dir = 'rtl';
         } catch (e) {}
       })();
     </script>
@@ -900,7 +915,9 @@
         <a href="landing.pt.html" hreflang="pt" lang="pt">Português</a> ·
         <a href="landing.ja.html" hreflang="ja" lang="ja">日本語</a> ·
         <a href="landing.hi.html" hreflang="hi" lang="hi">हिन्दी</a> ·
-        <a href="landing.bn.html" hreflang="bn" lang="bn">বাংলা</a>
+        <a href="landing.bn.html" hreflang="bn" lang="bn">বাংলা</a> ·
+        <a href="landing.ar.html" hreflang="ar" lang="ar">العربية</a> ·
+        <a href="landing.he.html" hreflang="he" lang="he">עברית</a>
       </p>
     </div>
     <script type="module" src="/src/main.tsx"></script>

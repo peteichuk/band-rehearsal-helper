@@ -20,6 +20,7 @@ import { numberedTitle } from '@/lib/songs/songNumber';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { useSongNavigation } from '@/hooks/useSongNavigation';
 import { useSwipeNavigation } from '@/hooks/useSwipeNavigation';
+import { useTextDirection } from '@/hooks/useTextDirection';
 import { useSongDisplayConfig } from '@/hooks/useSongDisplayConfig';
 import { useGlobalDisplayDefaults } from '@/hooks/useGlobalDisplayDefaults';
 import { usePinOverrides, useEffectivePinsSet } from '@/hooks/useEffectivePins';
@@ -204,11 +205,13 @@ export function SongDetailPage() {
     });
   };
 
+  const dir = useTextDirection();
   // Play mode switches songs only through the hold-to-confirm buttons — a
   // stray swipe mid-song must never flip the page.
   const swipeHandlers = useSwipeNavigation({
-    onSwipeLeft: () => !isPlayMode && navigation.next && goToSong(navigation.next),
-    onSwipeRight: () => !isPlayMode && navigation.prev && goToSong(navigation.prev),
+    dir,
+    onNext: () => !isPlayMode && navigation.next && goToSong(navigation.next),
+    onPrev: () => !isPlayMode && navigation.prev && goToSong(navigation.prev),
     hasNext: !isPlayMode && Boolean(navigation.next),
     hasPrev: !isPlayMode && Boolean(navigation.prev),
   });
@@ -311,13 +314,17 @@ export function SongDetailPage() {
               {t('Tonality:')}{' '}
               {transpose && !transpose.isOriginal ? (
                 <>
-                  <span className="line-through text-purple-600 dark:text-purple-400">
+                  <span dir="ltr" className="line-through text-purple-600 dark:text-purple-400">
                     {song.Tonality || '-'}
                   </span>{' '}
-                  <span className="font-semibold">{transpose.tonalityName}</span>
+                  <span dir="ltr" className="font-semibold">
+                    {transpose.tonalityName}
+                  </span>
                 </>
               ) : (
-                <span className="font-semibold">{song.Tonality || '-'}</span>
+                <span dir="ltr" className="font-semibold">
+                  {song.Tonality || '-'}
+                </span>
               )}
             </span>
             <span className={cn('text-xs', BPM_TEXT_CLASS)}>
@@ -377,7 +384,7 @@ export function SongDetailPage() {
                   />
                   {myGroups.map(group => (
                     <span key={group} className={LABEL_CHIP_CLASS}>
-                      {group}
+                      <bdi>{group}</bdi>
                     </span>
                   ))}
                 </button>
@@ -385,7 +392,9 @@ export function SongDetailPage() {
             )}
 
             {!isPlayMode && song.GroupBy && (
-              <span className={GROUP_CHIP_CLASS}>{song.GroupBy}</span>
+              <span className={GROUP_CHIP_CLASS}>
+                <bdi>{song.GroupBy}</bdi>
+              </span>
             )}
           </div>
         </div>

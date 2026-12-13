@@ -30,6 +30,13 @@ translation. The keys stay the same and in the same order as in `uk.json`.
    match, English text left untranslated, structure differences and stale
    output.
 
+## Right-to-left languages
+
+`config.json` → `languages.<code>.dir: "rtl"` makes the generator write
+`dir="rtl"`. In the English pages and in `switcher.mjs`, use logical CSS
+properties (`margin-inline-start`, `inset-inline-end`, `text-align: start`).
+Mark content that stays left to right (the demo song) with `dir="ltr"`.
+
 ## Translation rules
 
 - Write feature, button and Settings names exactly as in

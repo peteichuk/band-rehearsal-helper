@@ -46,6 +46,7 @@ export function SetlistSongPickerDialog({
 
         <input
           type="text"
+          dir={query ? 'auto' : undefined}
           value={query}
           onChange={e => setQuery(e.target.value)}
           placeholder={t('Search songs…')}
@@ -67,11 +68,13 @@ export function SetlistSongPickerDialog({
                   type="button"
                   onClick={() => toggle(song.Name)}
                   className={cn(
-                    'w-full flex items-center gap-2 px-2 py-1.5 text-sm text-left hover:bg-gray-100 dark:hover:bg-gray-700',
+                    'w-full flex items-center gap-2 px-2 py-1.5 text-sm text-start hover:bg-gray-100 dark:hover:bg-gray-700',
                     isMember && 'text-teal-700 dark:text-teal-400'
                   )}
                 >
-                  <span className="flex-1 truncate">{song.Name || t('Untitled')}</span>
+                  <span className="flex-1 truncate">
+                    <bdi>{song.Name || t('Untitled')}</bdi>
+                  </span>
                   {isMember && <Check className="w-4 h-4 shrink-0" />}
                 </button>
               </li>

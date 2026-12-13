@@ -1,5 +1,6 @@
 import { useRef, useState, type TouchEvent } from 'react';
 import { beginInteraction, endInteraction } from '@/lib/interactionLock';
+import type { TextDirection } from '@/lib/locale';
 
 const REVEAL_WIDTH_PX = 84;
 const AXIS_LOCK_PX = 10;
@@ -11,8 +12,12 @@ const OPEN_THRESHOLD_PX = REVEAL_WIDTH_PX / 2;
  * (ignoring the rest of the drag), anything short of that snaps back closed.
  * A second, deliberate tap on the revealed button is what actually deletes —
  * this hook only manages the open/closed reveal state.
+ *
+ * In an RTL UI the gesture mirrors: the row moves to the right, and the button
+ * is on the left. `dragX` is the offset in the LTR sense (0 or negative).
  */
-export function useSwipeToReveal() {
+export function useSwipeToReveal(dir: TextDirection) {
+  const sign = dir === 'rtl' ? -1 : 1;
   const [isOpen, setIsOpen] = useState(false);
   const [dragX, setDragX] = useState(0);
   const touchStartX = useRef<number | null>(null);
@@ -40,7 +45,7 @@ export function useSwipeToReveal() {
 
     const x = event.touches[0]?.clientX ?? touchStartX.current;
     const y = event.touches[0]?.clientY ?? touchStartY.current;
-    const dx = x - touchStartX.current;
+    const dx = (x - touchStartX.current) * sign;
     const dy = y - touchStartY.current;
 
     if (axisLocked.current === null) {
@@ -80,7 +85,7 @@ export function useSwipeToReveal() {
     isOpen,
     revealWidth: REVEAL_WIDTH_PX,
     style: {
-      transform: `translateX(${isOpen ? -REVEAL_WIDTH_PX : dragX}px)`,
+      transform: `translateX(${(isOpen ? -REVEAL_WIDTH_PX : dragX) * sign}px)`,
       transition: touchStartX.current == null ? 'transform 180ms ease-out' : 'none',
     },
     close,

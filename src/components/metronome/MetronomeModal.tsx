@@ -79,7 +79,7 @@ export function MetronomeModal({
           !open && 'hidden'
         )}
       >
-        <DialogTitle className="pl-10 text-center">{t('Metronome')}</DialogTitle>
+        <DialogTitle className="ps-10 text-center">{t('Metronome')}</DialogTitle>
 
         <div className="flex flex-col gap-4 min-h-0 overflow-y-auto">
           <MetronomePanel

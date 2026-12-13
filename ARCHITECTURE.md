@@ -66,13 +66,15 @@ import merges (`deepMerge.ts`).
 
 Each area has its own notes, loaded by `.claude/rules/*.md` when you open its
 files: metronome/audio (`src/components/metronome/README.md`), chords
-(`src/lib/chords/README.md`), splash/logo (`src/lib/splash.md`), UI
+(`src/lib/chords/README.md`), splash/logo (`src/lib/splash.md`), RTL
+(`src/lib/rtl.md`), UI
 (`src/components/ui/README.md`), static pages (`static-i18n` and `seo` skills).
 
 ## i18n and static pages
 
 - `react-i18next` (`src/lib/i18n.ts`); the English string is the key (no
-  `en.json`), 7 locales.
+  `en.json`), 9 locales. Arabic and Hebrew are right-to-left: see
+  `src/lib/rtl.md`.
 - `public/` `landing`, `faq`, `privacy`, `terms`: standalone pages the build
   copies into `docs/`. `faq.html` holds the detail too long for README (one
   line per feature and a link).

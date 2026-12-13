@@ -4,43 +4,65 @@
   "languages": {
     "en": {
       "name": "English",
+      "flag": "🇺🇸",
       "short": "EN",
       "ogLocale": "en_US"
     },
     "uk": {
       "name": "Українська",
+      "flag": "🇺🇦",
       "short": "UA",
       "ogLocale": "uk_UA"
     },
     "pl": {
       "name": "Polski",
+      "flag": "🇵🇱",
       "short": "PL",
       "ogLocale": "pl_PL"
     },
     "es": {
       "name": "Español",
+      "flag": "🇪🇸",
       "short": "ES",
       "ogLocale": "es_ES"
     },
     "pt": {
       "name": "Português",
+      "flag": "🇧🇷",
       "short": "PT",
       "ogLocale": "pt_BR"
     },
     "ja": {
       "name": "日本語",
+      "flag": "🇯🇵",
       "short": "JA",
       "ogLocale": "ja_JP"
     },
     "hi": {
       "name": "हिन्दी",
+      "flag": "🇮🇳",
       "short": "HI",
       "ogLocale": "hi_IN"
     },
     "bn": {
       "name": "বাংলা",
+      "flag": "🇧🇩",
       "short": "BN",
       "ogLocale": "bn_BD"
+    },
+    "ar": {
+      "name": "العربية",
+      "flag": "🇪🇬",
+      "short": "AR",
+      "ogLocale": "ar_AR",
+      "dir": "rtl"
+    },
+    "he": {
+      "name": "עברית",
+      "flag": "🇮🇱",
+      "short": "HE",
+      "ogLocale": "he_IL",
+      "dir": "rtl"
     }
   },
   "pages": {

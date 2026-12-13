@@ -54,6 +54,7 @@ import {
   getMetronomePresetsSnapshot,
 } from '@/lib/metronomePresets';
 import type { Song } from '@/types/song';
+import { isolate } from '@/lib/textDirection';
 
 /** The per-song categories that get an edit list (name + edit + remove) — Favorites/Setlists/Appearance aren't per-song caches in the same shape. */
 type SongListCategory = 'pins' | 'tags' | 'tonality' | 'lineNotes' | 'metronomePresets';
@@ -218,19 +219,23 @@ export function SettingsMyDataSection({ allSongs }: { allSongs: Song[] }) {
       case 'pins':
         return t(
           'Remove the pin override for "{{songName}}"? It\'ll go back to the sheet\'s own PinedByDefault.',
-          { songName }
+          { songName: isolate(songName) }
         );
       case 'tags':
-        return t('Remove all labels from "{{songName}}"?', { songName });
+        return t('Remove all labels from "{{songName}}"?', { songName: isolate(songName) });
       case 'tonality':
         return t(
           'Reset the tonality/capo choice for "{{songName}}"? It\'ll go back to the song\'s original key.',
-          { songName }
+          { songName: isolate(songName) }
         );
       case 'lineNotes':
-        return t('Delete all line notes for "{{songName}}"? This cannot be undone.', { songName });
+        return t('Delete all line notes for "{{songName}}"? This cannot be undone.', {
+          songName: isolate(songName),
+        });
       case 'metronomePresets':
-        return t('Delete the saved metronome preset for "{{songName}}"?', { songName });
+        return t('Delete the saved metronome preset for "{{songName}}"?', {
+          songName: isolate(songName),
+        });
     }
   };
 

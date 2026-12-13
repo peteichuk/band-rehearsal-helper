@@ -29,7 +29,8 @@ const stripI18n = html =>
     .replace(/ {8}<details class="lang-switch">[\s\S]*?<\/details>\n/g, '')
     .replace(/ {4}<link rel="alternate" hreflang="[^"]+" href="[^"]+" \/>\n/g, '')
     .replace(/ {4}<meta property="og:locale(?::alternate)?" content="[^"]+" \/>\n/g, '')
-    .replaceAll(CSS, '')
+    // By markers, not by exact text: a copy from an older CSS version must go too.
+    .replace(/\n {6}\/\* Language switcher[\s\S]*?\/\* End of language switcher \*\/\n/g, '')
     .replaceAll(CLOSE_SCRIPT, '');
 
 function headLinks(page, lang) {
@@ -64,6 +65,7 @@ function addI18n(html, page, lang, label) {
       href: fileName(page, l),
       lang: l,
       name: config.languages[l].name,
+      flag: config.languages[l].flag,
       current: l === lang,
     })),
   });
@@ -123,7 +125,8 @@ function render(page, lang) {
   if (lang === 'en') return { html: addI18n(html, page, lang, 'Language'), missing: [] };
   const locale = readLocale(lang);
   const pairs = Object.entries({ ...locale.common, ...locale[page] });
-  const result = translate(html.replace('<html lang="en">', `<html lang="${lang}">`), pairs);
+  const dir = config.languages[lang].dir === 'rtl' ? ' dir="rtl"' : '';
+  const result = translate(html.replace('<html lang="en">', `<html lang="${lang}"${dir}>`), pairs);
   const label = locale.ui.Language || 'Language';
   return {
     html: addI18n(relink(result.html, lang), page, lang, label),
@@ -264,7 +267,7 @@ function check() {
 
 function addLang(lang) {
   if (!config.languages[lang])
-    throw new Error(`add "${lang}" (name, short, ogLocale) to config.json → languages first`);
+    throw new Error(`add "${lang}" (name, flag, short, ogLocale) to config.json → languages first`);
   if (existsSync(localeFile(lang))) throw new Error(`locales/${lang}.json already exists`);
   const skeleton = Object.fromEntries(
     Object.entries(readLocale(config.referenceLocale)).map(([section, pairs]) => [

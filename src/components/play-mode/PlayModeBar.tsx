@@ -174,7 +174,7 @@ export function PlayModeBar({
           {!autoScroll.enabled && (
             <span
               aria-hidden="true"
-              className="ml-1 max-w-[4.5rem] whitespace-pre-line text-center text-xs leading-tight text-muted-foreground"
+              className="ms-1 max-w-[4.5rem] whitespace-pre-line text-center text-xs leading-tight text-muted-foreground"
             >
               {t('Auto-scroll').replace('-', '\n')}
             </span>
@@ -229,7 +229,7 @@ export function PlayModeBar({
           />
           {isPlaying ? <Pause className="size-9" /> : <Play className="size-9" />}
           {metronome && (
-            <span className={cn('text-xs tabular-nums', !noOwnTempo && 'opacity-90')}>
+            <span dir="ltr" className={cn('text-xs tabular-nums', !noOwnTempo && 'opacity-90')}>
               {/* No tempo of its own: a red dash instead of the default BPM. */}
               {metronome.hasOwnTempo ? (
                 metronome.bpm
@@ -282,7 +282,7 @@ function NavButton({
           : 'bg-gray-200 text-gray-400 dark:bg-gray-700'
       )}
     >
-      <Icon className="size-7 shrink-0" />
+      <Icon className="size-7 shrink-0 rtl:-scale-x-100" />
       <span className="line-clamp-2 max-w-full whitespace-normal text-center text-xs leading-tight">
         {song ? label : '...'}
       </span>

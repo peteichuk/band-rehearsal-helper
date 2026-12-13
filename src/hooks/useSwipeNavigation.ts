@@ -1,4 +1,5 @@
 import { useRef, type TouchEvent } from 'react';
+import type { TextDirection } from '@/lib/locale';
 
 const MIN_SWIPE_DISTANCE_PX = 60;
 const AXIS_LOCK_PX = 10;
@@ -16,8 +17,10 @@ function hasTextSelection() {
 const SLIDE_TRANSITION = 'transform 180ms ease-out, opacity 180ms ease-out';
 
 interface UseSwipeNavigationOptions {
-  onSwipeLeft?: () => void;
-  onSwipeRight?: () => void;
+  onNext?: () => void;
+  onPrev?: () => void;
+  /** UI direction. LTR: a swipe to the left opens the next song. RTL: to the right. */
+  dir: TextDirection;
   /** Whether there's a next/prev song to navigate to — drives rubber-band resistance. */
   hasNext?: boolean;
   hasPrev?: boolean;
@@ -31,8 +34,9 @@ interface UseSwipeNavigationOptions {
  * drag stays smooth regardless of how heavy the song content is to render.
  */
 export function useSwipeNavigation({
-  onSwipeLeft,
-  onSwipeRight,
+  onNext,
+  onPrev,
+  dir,
   hasNext = true,
   hasPrev = true,
 }: UseSwipeNavigationOptions) {
@@ -40,6 +44,8 @@ export function useSwipeNavigation({
   const touchStartX = useRef<number | null>(null);
   const touchStartY = useRef<number | null>(null);
   const axisLocked = useRef<'horizontal' | 'vertical' | null>(null);
+  // Sign of the horizontal movement that goes to the next song.
+  const nextSign = dir === 'rtl' ? 1 : -1;
 
   const applyStyle = (x: number, opacity: number, withTransition: boolean) => {
     const el = elementRef.current;
@@ -116,7 +122,7 @@ export function useSwipeNavigation({
       if (axisLocked.current === 'vertical') return;
     }
 
-    const movingToNext = dx < 0;
+    const movingToNext = Math.sign(dx) === nextSign;
     const canMove = movingToNext ? hasNext : hasPrev;
     const dragX = canMove ? dx : dx * RESISTANCE;
     const opacity = Math.max(1 - Math.abs(dragX) / 500, 0.7);
@@ -148,13 +154,17 @@ export function useSwipeNavigation({
       return;
     }
 
-    if (delta < 0 && hasNext && onSwipeLeft) {
-      slideOutThenIn('left', onSwipeLeft);
+    // The slide direction is physical: the content leaves where the finger went.
+    const exitSide = delta < 0 ? 'left' : 'right';
+    const toNext = Math.sign(delta) === nextSign;
+
+    if (toNext && hasNext && onNext) {
+      slideOutThenIn(exitSide, onNext);
       return;
     }
 
-    if (delta > 0 && hasPrev && onSwipeRight) {
-      slideOutThenIn('right', onSwipeRight);
+    if (!toNext && hasPrev && onPrev) {
+      slideOutThenIn(exitSide, onPrev);
       return;
     }
 

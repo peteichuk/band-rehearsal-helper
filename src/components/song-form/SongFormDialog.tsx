@@ -25,6 +25,7 @@ import { showToast } from '@/lib/toast';
 import { useTranslation } from 'react-i18next';
 import { TIME_SIGNATURES } from '@/components/metronome/timeSignatures';
 import type { Song } from '@/types/song';
+import { detectSongDirection, isolate } from '@/lib/textDirection';
 
 interface SongFormDialogProps {
   open: boolean;
@@ -123,7 +124,9 @@ export function SongFormDialog({
       onOpenChange(false);
       const name = String(values.Name ?? '');
       showToast(
-        initialSong ? t('"{{name}}" updated.', { name }) : t('"{{name}}" added.', { name }),
+        initialSong
+          ? t('"{{name}}" updated.', { name: isolate(name) })
+          : t('"{{name}}" added.', { name: isolate(name) }),
         'success'
       );
     } catch (err) {
@@ -156,7 +159,7 @@ export function SongFormDialog({
         }}
       >
         <DialogTitle>
-          {initialSong ? t('Edit "{{name}}"', { name: initialSong.Name }) : t('Add Song')}
+          {initialSong ? t('Edit "{{name}}"', { name: isolate(initialSong.Name) }) : t('Add Song')}
         </DialogTitle>
 
         <div className="space-y-3 min-h-0 overflow-y-auto">
@@ -335,6 +338,8 @@ function Field({
       <textarea
         ref={fieldRef as RefObject<HTMLTextAreaElement | null>}
         value={String(value ?? '')}
+        // Same rule as the song view. `dir="auto"` would read the first chord line.
+        dir={value ? detectSongDirection(String(value)) : undefined}
         onChange={e => update(e.target.value)}
         placeholder={t(TEXT_PLACEHOLDER_KEY)}
         style={{ fontSize: `${textFontSize}px` }}
@@ -365,7 +370,7 @@ function Field({
         <SelectContent>
           {DISPLAY_SCALE.map(note => (
             <SelectItem key={note} value={note}>
-              {note}
+              <bdi dir="ltr">{note}</bdi>
             </SelectItem>
           ))}
         </SelectContent>
@@ -406,6 +411,7 @@ function Field({
     <input
       ref={fieldRef as RefObject<HTMLInputElement | null>}
       type="text"
+      dir={value ? 'auto' : undefined}
       value={String(value ?? '')}
       onChange={e => update(e.target.value)}
       placeholder={t(FIELD_PLACEHOLDERS[header])}

@@ -14,7 +14,7 @@ export function SongListSkeleton({ rows = 8 }: { rows?: number }) {
             // Varied widths so it reads as a list of titles, not a grid.
             style={{ width: `${40 + ((index * 37) % 45)}%` }}
           />
-          <div className="ml-auto h-3 w-8 rounded bg-gray-200 dark:bg-gray-700 animate-pulse" />
+          <div className="ms-auto h-3 w-8 rounded bg-gray-200 dark:bg-gray-700 animate-pulse" />
         </div>
       ))}
     </div>

@@ -127,15 +127,14 @@ export function HoldButton({
     >
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-white/35"
+        className="pointer-events-none absolute inset-0 origin-left bg-white/35 rtl:origin-right"
         // A transform (not width) so it animates on the compositor and
         // keeps running smoothly even while the song switch renders. Fills
-        // left→right over the hold, then rewinds back to the left (same
-        // origin both ways, so it reads as progress going backwards — a
-        // right-side origin looked like the fill just kept sweeping on).
+        // from the start side over the hold, then rewinds to the same side
+        // (same origin both ways, so it reads as progress going backwards —
+        // the opposite origin looked like the fill just kept sweeping on).
         style={{
           transform: holding ? 'scaleX(1)' : 'scaleX(0)',
-          transformOrigin: 'left',
           transition: holding ? `transform ${holdMs}ms linear` : `transform ${drainMs}ms ease-out`,
         }}
       />

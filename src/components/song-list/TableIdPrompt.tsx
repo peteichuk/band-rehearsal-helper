@@ -21,6 +21,7 @@ export function TableIdPrompt({ initialValue, onLoad, loading = false }: TableId
     <div className="flex items-center gap-2 max-w-md w-full">
       <input
         type="text"
+        dir={value ? 'ltr' : undefined}
         placeholder={t('Google Sheets ID or URL')}
         value={value}
         onChange={e => setValue(e.target.value)}

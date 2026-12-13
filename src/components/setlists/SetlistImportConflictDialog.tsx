@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
+import { isolate } from '@/lib/textDirection';
 
 export type ImportConflictChoice = 'cancel' | 'merge' | 'replace';
 
@@ -36,7 +37,7 @@ export function SetlistImportConflictDialog({
         <p className="text-sm text-gray-600 dark:text-gray-300">
           {t(
             'A setlist named "{{setlistName}}" already exists. Merge adds the imported songs into it; replace overwrites it completely.',
-            { setlistName }
+            { setlistName: isolate(setlistName) }
           )}
         </p>
         <label className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-200">

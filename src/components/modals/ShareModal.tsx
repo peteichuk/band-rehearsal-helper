@@ -65,6 +65,7 @@ export function ShareModal({ open, onOpenChange, title }: ShareModalProps) {
             <input
               ref={inputRef}
               readOnly
+              dir="ltr"
               value={shareUrl}
               className="flex-1 px-2 py-1 rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-sm"
             />

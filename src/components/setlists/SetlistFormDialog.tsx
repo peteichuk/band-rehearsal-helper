@@ -38,6 +38,7 @@ export function SetlistFormDialog({
 
         <input
           type="text"
+          dir={name ? 'auto' : undefined}
           autoFocus
           value={name}
           onChange={e => setName(e.target.value.replace(/[\r\n]+/g, ' '))}

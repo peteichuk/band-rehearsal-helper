@@ -55,9 +55,9 @@ export function CachedSongListModal({
                 <button
                   type="button"
                   onClick={() => onSongClick(songName)}
-                  className="min-w-0 flex-1 truncate text-left text-sm text-blue-600 hover:underline dark:text-blue-400"
+                  className="min-w-0 flex-1 truncate text-start text-sm text-blue-600 hover:underline dark:text-blue-400"
                 >
-                  {songName}
+                  <bdi>{songName}</bdi>
                 </button>
                 <div className="flex shrink-0 items-center gap-1">
                   {onEdit && (
