@@ -30,6 +30,11 @@ Don't run `npm run build` after changes: it is slow and heavy, and the user runs
   **All 7 `src/locales/*.json` stay line-for-line in sync**: follow the
   `app-i18n` skill.
 - A user-visible feature or page also goes through the `seo` skill.
+- Write all new documentation, code comments and other descriptions (docs,
+  `AGENTS.md`, skills, `.claude/rules/`, agent prompts) in
+  ASD-STE100 Simplified Technical English: short sentences, one word for one
+  meaning, active voice. User-facing app strings are not included: they follow
+  the `t(...)` rule above.
 
 ## Git commits
 
