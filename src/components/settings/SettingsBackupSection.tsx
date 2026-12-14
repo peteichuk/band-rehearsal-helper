@@ -4,41 +4,53 @@ import { Download, Upload } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { applyBackupAppPreferences, getBackupAppPreferences } from '@/lib/appPreferences';
 import { showToast } from '@/lib/toast';
-import { getLocalFavorites, setLocalFavorites } from '@/lib/localFavorites';
-import { getPinOverrides, setPinOverrides } from '@/lib/localPins';
-import { getAllLocalGroups, setAllLocalGroups, type LocalGroups } from '@/lib/localGroups';
-import { getAllSongTonalityPrefs, mergeSongTonalityPrefs } from '@/lib/songKeyPrefs';
 import { getChordPositionsBackup, mergeChordPositions } from '@/lib/chordPositions';
-import { getSongLineNotesSnapshot, mergeSongLineNotes } from '@/lib/songLineNotes';
-import { getMetronomePresetsSnapshot, mergeMetronomePresets } from '@/lib/metronomePresets';
-import { getAllSetlists, mergeImportedSetlists } from '@/lib/localSetlists';
 import { getAllGlobalDefaults, mergeGlobalDefaults } from '@/lib/songDisplayConfig';
-import type { ExportedSettings } from '@/lib/settingsBackupFormat';
+import { getAllSavedSheets, mergeSavedSheets } from '@/lib/savedSheets';
+import { sheetScope, withScope } from '@/lib/storageScope';
+import {
+  SHEET_DATA_CATEGORIES,
+  SHEET_DATA_CATEGORY_LABEL_KEY,
+  applySheetData,
+  presentSheetDataOf,
+  pickSheetData,
+  readActiveSheetData,
+  readSheetDataFromStorage,
+  type SheetDataCategory,
+  type SheetDataSelection,
+} from '@/lib/sheetDataTransfer';
+import { useSavedSheets, useSheetDisplayName } from '@/hooks/useSavedSheets';
+import type { ExportedSettings, ExportedSheet } from '@/lib/settingsBackupFormat';
 
-type BackupCategory =
-  | 'favorites'
-  | 'pins'
-  | 'tags'
-  | 'tonality'
-  | 'lineNotes'
-  | 'setlists'
-  | 'appearance'
-  | 'appPreferences'
-  | 'metronomePresets'
-  | 'chordPositions';
+/** The `sheets` of an all-sheets file, without entries that have no valid ID (a hand-edited file). */
+function validSheetsOf(parsed: Partial<ExportedSettings>): ExportedSheet[] | null {
+  if (!Array.isArray(parsed.sheets)) return null;
+  return parsed.sheets.filter(
+    (sheet): sheet is ExportedSheet =>
+      Boolean(sheet) &&
+      typeof sheet.id === 'string' &&
+      sheet.id.trim() !== '' &&
+      Boolean(sheet.data) &&
+      typeof sheet.data === 'object'
+  );
+}
+
+/** Per-song categories (one copy per sheet) + the global ones. */
+type BackupCategory = SheetDataCategory | 'appearance' | 'appPreferences';
 
 const BACKUP_CATEGORY_KEYS: BackupCategory[] = [
-  'favorites',
-  'pins',
-  'tags',
-  'tonality',
-  'lineNotes',
-  'setlists',
+  ...SHEET_DATA_CATEGORIES,
   'appearance',
   'appPreferences',
-  'metronomePresets',
-  'chordPositions',
 ];
+
+const BACKUP_CATEGORY_LABEL_KEY: Record<BackupCategory, string> = {
+  ...SHEET_DATA_CATEGORY_LABEL_KEY,
+  appearance: 'Appearance settings',
+  appPreferences: 'App preferences (chord diagrams, metronome, song display)',
+};
+
+type ExportScope = 'sheet' | 'all';
 
 function selectionOf(value: boolean): Record<BackupCategory, boolean> {
   return Object.fromEntries(BACKUP_CATEGORY_KEYS.map(key => [key, value])) as Record<
@@ -47,27 +59,33 @@ function selectionOf(value: boolean): Record<BackupCategory, boolean> {
   >;
 }
 
+function sheetSelectionOf(selection: Record<BackupCategory, boolean>): SheetDataSelection {
+  return Object.fromEntries(
+    SHEET_DATA_CATEGORIES.map(key => [key, selection[key]])
+  ) as SheetDataSelection;
+}
+
 /** Which categories a parsed file actually has data for — drives which import toggles are even selectable. */
 function presentCategoriesOf(parsed: Partial<ExportedSettings>): Record<BackupCategory, boolean> {
-  return {
-    favorites: Array.isArray(parsed.favorites),
-    pins: Boolean(parsed.pinOverrides && typeof parsed.pinOverrides === 'object'),
-    tags: Boolean(parsed.customGroups && typeof parsed.customGroups === 'object'),
-    tonality: Boolean(parsed.tonalityPrefs && typeof parsed.tonalityPrefs === 'object'),
-    lineNotes: Boolean(parsed.lineNotes && typeof parsed.lineNotes === 'object'),
-    setlists: Array.isArray(parsed.setlists),
-    appearance: Boolean(parsed.appearanceDefaults),
-    appPreferences: Boolean(parsed.appPreferences && typeof parsed.appPreferences === 'object'),
-    metronomePresets: Boolean(
-      parsed.metronomePresets && typeof parsed.metronomePresets === 'object'
-    ),
-    chordPositions: Boolean(parsed.chordPositions && typeof parsed.chordPositions === 'object'),
-  };
+  const present = selectionOf(false);
+  const sources: Array<Partial<ExportedSettings>> = (validSheetsOf(parsed) ?? []).map(
+    sheet => sheet.data
+  );
+  sources.push(parsed);
+  for (const source of sources) {
+    const sheetPresent = presentSheetDataOf(source ?? {});
+    for (const key of SHEET_DATA_CATEGORIES) present[key] ||= sheetPresent[key];
+  }
+  present.appearance = Boolean(parsed.appearanceDefaults);
+  present.appPreferences = Boolean(
+    parsed.appPreferences && typeof parsed.appPreferences === 'object'
+  );
+  return present;
 }
 
 type BackupStep =
   | { kind: 'idle' }
-  | { kind: 'export'; selection: Record<BackupCategory, boolean> }
+  | { kind: 'export'; scope: ExportScope; selection: Record<BackupCategory, boolean> }
   | {
       kind: 'import';
       parsed: Partial<ExportedSettings>;
@@ -75,24 +93,20 @@ type BackupStep =
       selection: Record<BackupCategory, boolean>;
     };
 
-const BACKUP_CATEGORY_LABEL_KEY: Record<BackupCategory, string> = {
-  favorites: 'Favorites',
-  pins: 'Pinned overrides',
-  tags: 'Labels',
-  tonality: 'Tonality/Capo choices',
-  lineNotes: 'Line/label notes',
-  setlists: 'Setlists',
-  appearance: 'Appearance settings',
-  appPreferences: 'App preferences (chord diagrams, metronome, song display)',
-  metronomePresets: 'Metronome presets',
-  chordPositions: 'Chord positions',
-};
-
-/** Settings → Backup: export/import of every local data category as one JSON file. */
-export function SettingsBackupSection() {
+/**
+ * Settings → Backup: export/import of the local data as one JSON file —
+ * the data of the open sheet, or of every saved sheet (one file to move all
+ * data to another device or site).
+ */
+export function SettingsBackupSection({ tableId }: { tableId: string | null }) {
   const { t } = useTranslation();
+  const displayName = useSheetDisplayName();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [backupStep, setBackupStep] = useState<BackupStep>({ kind: 'idle' });
+  // Subscribed, so a rename or a new sheet shows at once.
+  const savedSheets = useSavedSheets();
+  const currentSheet = savedSheets.find(sheet => sheet.id === tableId);
+  const savedSheetCount = savedSheets.length;
 
   const toggleCategory = (key: BackupCategory) => {
     setBackupStep(prev => {
@@ -102,37 +116,57 @@ export function SettingsBackupSection() {
     });
   };
 
+  const setExportScope = (scope: ExportScope) =>
+    setBackupStep(prev => (prev.kind === 'export' ? { ...prev, scope } : prev));
+
   const startExport = () =>
     setBackupStep({
       kind: 'export',
+      scope: 'sheet',
       selection: { ...selectionOf(true), appearance: false, chordPositions: false },
     });
   const cancelBackupStep = () => setBackupStep({ kind: 'idle' });
 
   const confirmExport = () => {
     if (backupStep.kind !== 'export') return;
-    const { selection } = backupStep;
-    const data: ExportedSettings = {
-      version: 2,
-      exportedAt: new Date().toISOString(),
-      ...(selection.favorites && { favorites: getLocalFavorites() }),
-      ...(selection.pins && { pinOverrides: getPinOverrides() }),
-      ...(selection.tags && { customGroups: getAllLocalGroups() }),
-      ...(selection.tonality && { tonalityPrefs: getAllSongTonalityPrefs() }),
-      ...(selection.lineNotes && { lineNotes: getSongLineNotesSnapshot() }),
-      ...(selection.setlists && {
-        setlists: getAllSetlists().map(setlist => ({ name: setlist.name, songs: setlist.songs })),
-      }),
+    const { selection, scope } = backupStep;
+    const sheetSelection = sheetSelectionOf(selection);
+    const globalPart: Partial<ExportedSettings> = {
       ...(selection.appearance && { appearanceDefaults: getAllGlobalDefaults() }),
       ...(selection.appPreferences && { appPreferences: getBackupAppPreferences() }),
-      ...(selection.metronomePresets && { metronomePresets: getMetronomePresetsSnapshot() }),
-      ...(selection.chordPositions && { chordPositions: getChordPositionsBackup() }),
     };
+    let data: ExportedSettings;
+    if (scope === 'all') {
+      const sheets: ExportedSheet[] = getAllSavedSheets().map(sheet => ({
+        id: sheet.id,
+        name: sheet.name,
+        data: pickSheetData(readSheetDataFromStorage(sheetScope(sheet.id)), sheetSelection),
+      }));
+      data = {
+        version: 3,
+        exportedAt: new Date().toISOString(),
+        sheets,
+        ...globalPart,
+        // The global chord picks are for all sheets; the per-song picks are in `sheets`.
+        ...(selection.chordPositions && {
+          chordPositions: { global: getChordPositionsBackup().global, bySong: {} },
+        }),
+      };
+    } else {
+      data = {
+        version: 3,
+        exportedAt: new Date().toISOString(),
+        ...(tableId && { sheet: { id: tableId, name: currentSheet?.name ?? '' } }),
+        ...readActiveSheetData(sheetSelection),
+        ...globalPart,
+        ...(selection.chordPositions && { chordPositions: getChordPositionsBackup() }),
+      };
+    }
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `band-rehearsal-helper-settings-${new Date().toISOString().slice(0, 10)}.json`;
+    link.download = `band-rehearsal-helper-${scope === 'all' ? 'all-sheets' : 'settings'}-${new Date().toISOString().slice(0, 10)}.json`;
     link.click();
     URL.revokeObjectURL(url);
     setBackupStep({ kind: 'idle' });
@@ -162,55 +196,30 @@ export function SettingsBackupSection() {
   const confirmImport = () => {
     if (backupStep.kind !== 'import') return;
     const { parsed, selection } = backupStep;
+    const sheetSelection = sheetSelectionOf(selection);
     const imported: string[] = [];
 
-    if (selection.favorites && Array.isArray(parsed.favorites)) {
-      const merged = new Set([...getLocalFavorites(), ...parsed.favorites]);
-      setLocalFavorites(Array.from(merged));
-      imported.push(t('{{count}} favorite(s)', { count: parsed.favorites.length }));
-    }
-
-    if (selection.pins && parsed.pinOverrides) {
-      setPinOverrides({ ...getPinOverrides(), ...parsed.pinOverrides });
-      imported.push(
-        t('{{count}} pin override(s)', { count: Object.keys(parsed.pinOverrides).length })
+    const fileSheets = validSheetsOf(parsed);
+    if (fileSheets) {
+      // A file with every saved sheet: each sheet's data goes to that sheet.
+      mergeSavedSheets(
+        fileSheets.map(sheet => ({
+          id: sheet.id,
+          name: typeof sheet.name === 'string' ? sheet.name : '',
+        }))
       );
-    }
-
-    if (selection.tags && parsed.customGroups) {
-      const merged: LocalGroups = { ...getAllLocalGroups() };
-      for (const [songName, labels] of Object.entries(parsed.customGroups)) {
-        const existing = merged[songName] ?? [];
-        const toAdd = labels.filter(
-          label => !existing.some(e => e.toLowerCase() === label.toLowerCase())
+      for (const sheet of fileSheets) {
+        withScope(sheetScope(sheet.id), () =>
+          applySheetData(sheet.data ?? {}, sheetSelection, 'merge', t)
         );
-        merged[songName] = [...existing, ...toAdd];
       }
-      setAllLocalGroups(merged);
-      imported.push(
-        t('{{count}} song(s) with labels', {
-          count: Object.keys(parsed.customGroups).length,
-        })
-      );
-    }
-
-    if (selection.tonality && parsed.tonalityPrefs) {
-      mergeSongTonalityPrefs(parsed.tonalityPrefs);
-      imported.push(
-        t('{{count}} tonality/capo choice(s)', { count: Object.keys(parsed.tonalityPrefs).length })
-      );
-    }
-
-    if (selection.lineNotes && parsed.lineNotes) {
-      mergeSongLineNotes(parsed.lineNotes);
-      imported.push(
-        t('{{count}} song(s) with line notes', { count: Object.keys(parsed.lineNotes).length })
-      );
-    }
-
-    if (selection.setlists && parsed.setlists) {
-      const added = mergeImportedSetlists(parsed.setlists);
-      imported.push(t('{{count}} new setlist(s) (existing names skipped)', { count: added }));
+      imported.push(t('{{count}} sheet(s)', { count: fileSheets.length }));
+      if (selection.chordPositions && parsed.chordPositions?.global) {
+        mergeChordPositions({ global: parsed.chordPositions.global });
+      }
+    } else {
+      // One set of data (one sheet, or a file from an older version): it goes to the open sheet.
+      imported.push(...applySheetData(parsed, sheetSelection, 'merge', t));
     }
 
     if (selection.appearance && parsed.appearanceDefaults) {
@@ -221,18 +230,6 @@ export function SettingsBackupSection() {
     if (selection.appPreferences && parsed.appPreferences) {
       applyBackupAppPreferences(parsed.appPreferences);
       imported.push(t('app preferences'));
-    }
-
-    if (selection.metronomePresets && parsed.metronomePresets) {
-      mergeMetronomePresets(parsed.metronomePresets);
-      imported.push(
-        t('{{count}} metronome preset(s)', { count: Object.keys(parsed.metronomePresets).length })
-      );
-    }
-
-    if (selection.chordPositions && parsed.chordPositions) {
-      mergeChordPositions(parsed.chordPositions);
-      imported.push(t('chord positions'));
     }
 
     showToast(
@@ -253,6 +250,11 @@ export function SettingsBackupSection() {
               'Export picks which categories to include; import reads the file first and only lets you bring in what it actually contains.'
             )}
           </p>
+          {tableId && (
+            <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">
+              {t('Current sheet:')} <bdi>{displayName(currentSheet)}</bdi>
+            </p>
+          )}
           <div className="flex gap-2">
             <Button type="button" variant="outline" onClick={startExport}>
               <Upload />
@@ -273,6 +275,58 @@ export function SettingsBackupSection() {
               ? t('Choose what to include in the exported file:')
               : t("Choose what to bring in — greyed-out categories aren't in this file:")}
           </p>
+          {backupStep.kind === 'export' && (
+            <fieldset className="mb-3 space-y-1">
+              <legend className="sr-only">{t('Which sheets')}</legend>
+              <label className="flex items-center gap-1.5 text-xs text-gray-700 dark:text-gray-300">
+                <input
+                  type="radio"
+                  name="backup-export-scope"
+                  checked={backupStep.scope === 'sheet'}
+                  onChange={() => setExportScope('sheet')}
+                  className="h-3.5 w-3.5 accent-blue-600"
+                />
+                <span>
+                  {t('This sheet:')} <bdi>{displayName(currentSheet)}</bdi>
+                </span>
+              </label>
+              <label className="flex items-center gap-1.5 text-xs text-gray-700 dark:text-gray-300">
+                <input
+                  type="radio"
+                  name="backup-export-scope"
+                  checked={backupStep.scope === 'all'}
+                  onChange={() => setExportScope('all')}
+                  disabled={savedSheetCount === 0}
+                  className="h-3.5 w-3.5 accent-blue-600"
+                />
+                {t('All saved sheets ({{count}})', { count: savedSheetCount })}
+              </label>
+            </fieldset>
+          )}
+          {backupStep.kind === 'import' && validSheetsOf(backupStep.parsed) && (
+            <p className="text-xs text-gray-700 dark:text-gray-300 mb-2">
+              {t(
+                'This file has the data of {{count}} sheet(s). The data of each sheet goes to that sheet.',
+                { count: validSheetsOf(backupStep.parsed)?.length ?? 0 }
+              )}
+            </p>
+          )}
+          {backupStep.kind === 'import' && !validSheetsOf(backupStep.parsed) && (
+            <div className="text-xs text-gray-700 dark:text-gray-300 mb-2 space-y-0.5">
+              {/* One set of data: it goes to the current sheet, not to the sheet in the file. */}
+              <p>
+                {t('Current sheet:')} <bdi className="font-medium">{displayName(currentSheet)}</bdi>
+              </p>
+              {backupStep.parsed.sheet && backupStep.parsed.sheet.id !== tableId && (
+                <p className="text-amber-700 dark:text-amber-400">
+                  {t('This file is from another sheet:')}{' '}
+                  <bdi className="font-medium">
+                    {backupStep.parsed.sheet.name || t('Untitled sheet')}
+                  </bdi>
+                </p>
+              )}
+            </div>
+          )}
           <div className="grid grid-cols-2 gap-x-2 gap-y-1 mb-3">
             {BACKUP_CATEGORY_KEYS.map(key => {
               const disabled = backupStep.kind === 'import' && !backupStep.present[key];

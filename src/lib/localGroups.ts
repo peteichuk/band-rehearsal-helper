@@ -1,11 +1,13 @@
-const STORAGE_KEY = 'localGroups';
+import { registerScopedStore, scopedKey } from '@/lib/storageScope';
+
+const STORAGE_KEY = 'localGroups' as const;
 
 type Listener = () => void;
 export type LocalGroups = Record<string, string[]>; // songName -> group labels
 
 function loadFromStorage(): LocalGroups {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(scopedKey(STORAGE_KEY));
     return raw ? (JSON.parse(raw) as LocalGroups) : {};
   } catch {
     return {};
@@ -15,9 +17,15 @@ function loadFromStorage(): LocalGroups {
 let groups = loadFromStorage();
 const listeners = new Set<Listener>();
 
+// Another sheet is open: show its data.
+registerScopedStore(() => {
+  groups = loadFromStorage();
+  listeners.forEach(listener => listener());
+});
+
 function persist() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(groups));
+    localStorage.setItem(scopedKey(STORAGE_KEY), JSON.stringify(groups));
   } catch {
     // ignore (e.g. storage disabled/full)
   }

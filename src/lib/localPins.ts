@@ -1,11 +1,13 @@
-const STORAGE_KEY = 'localPinOverrides';
+import { registerScopedStore, scopedKey } from '@/lib/storageScope';
+
+const STORAGE_KEY = 'localPinOverrides' as const;
 
 type Listener = () => void;
 export type PinOverrides = Record<string, boolean>;
 
 function loadFromStorage(): PinOverrides {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(scopedKey(STORAGE_KEY));
     return raw ? (JSON.parse(raw) as PinOverrides) : {};
   } catch {
     return {};
@@ -15,9 +17,15 @@ function loadFromStorage(): PinOverrides {
 let overrides = loadFromStorage();
 const listeners = new Set<Listener>();
 
+// Another sheet is open: show its data.
+registerScopedStore(() => {
+  overrides = loadFromStorage();
+  listeners.forEach(listener => listener());
+});
+
 function persist() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(overrides));
+    localStorage.setItem(scopedKey(STORAGE_KEY), JSON.stringify(overrides));
   } catch {
     // ignore (e.g. storage disabled/full)
   }

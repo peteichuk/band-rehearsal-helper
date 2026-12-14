@@ -848,8 +848,8 @@
             <p>
               Tap any lyric/chord line, or a section label like "Chorus"/"Intro", to attach a
               personal cue (e.g. "I come in here"). It shows up right away, inline under the line or
-              label — stored locally in your browser only, per device, never written to the shared
-              sheet.
+              label — stored locally in your browser only, per device and per sheet, never written to
+              the shared sheet.
             </p>
           </div>
         </details>
@@ -867,6 +867,11 @@
               the file actually contains, and merges with what you already have rather than
               overwriting it.
             </p>
+            <p>
+              If you saved several Google Sheets, you can export "This sheet" or "All saved sheets".
+              A file with several sheets holds the data of each sheet, and importing it sends the
+              data of each sheet to that sheet.
+            </p>
           </div>
         </details>
 
@@ -877,10 +882,31 @@
           </summary>
           <div class="faq-answer">
             <p>
-              Not yet — Favorites, Pins, Setlists, Notes, and Appearance are stored per device in
-              your browser's local storage. Use Settings → Backup to export from one device and
+              Not yet — Favorites, Pins, Setlists, Notes, and Appearance are stored per device and per
+              sheet in your browser's local storage. Use Settings → Backup to export from one device and
               import on another in the meantime. Automatic multi-device sync is on the
               <a href="https://github.com/peteichuk/band-rehearsal-helper#-roadmap">roadmap</a>.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            Can I use several Google Sheets, for example one songbook per band?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Yes. Save as many Google Sheets as you like on a device, and switch between them from
+              the menu. Each sheet keeps its own Favorites, Pins, labels, Setlists, Tonality/Capo
+              choices, line notes, Metronome presets, chord positions and song layout on that
+              device, so every band gets its own songbook.
+            </p>
+            <p>
+              Name your sheets, rename them, or remove them in Settings → Google Sheets. To reuse
+              the choices you made for another sheet, use "Copy settings from another sheet…" there
+              and pick Merge or Replace. In Settings → Backup, "All saved sheets" puts every sheet
+              in one backup file.
             </p>
           </div>
         </details>

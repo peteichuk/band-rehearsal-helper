@@ -67,7 +67,7 @@ flowchart TD
     Detail --> SongContent[SongContent + ChordLine]
     Detail --> Controls[SongControlsPanel<br/>transpose, capo, zoom, columns]
     Detail --> Play[Play mode<br/>PlayModeBar, auto-scroll]
-    Settings --> Sections["Appearance, Language, Song display,<br/>Chord diagrams, Metronome,<br/>My data, Backup, About"]
+    Settings --> Sections["Appearance, Language, Song display,<br/>Chord diagrams, Metronome,<br/>Google Sheets, My data, Backup, About"]
 ```
 
 ## 3. Layers of the code
@@ -313,12 +313,35 @@ flowchart LR
 | Display defaults           | `songDisplayConfig.ts` | `useSongDisplayConfig`, `useGlobalDisplayDefaults` |
 | Appearance                 | `appPreferences.ts`    | `useDarkMode`, `useLocale`                         |
 | Saved chord fingerings     | `chordPositions.ts`    | `useChordPositions`                                |
+| Saved sheets (the list)    | `savedSheets.ts`       | `useSavedSheets`                                   |
+
+### Storage scopes: data per sheet
+
+Each saved sheet has its own per-song data. The per-song stores read and write
+`<key>::sheet:<tableId>` (`storageScope.ts`). Global: appearance, audio output,
+global chord positions, `songsCache`, `savedSheets`.
+
+```mermaid
+sequenceDiagram
+    participant URL as URL ?tableId
+    participant R as RootLayout
+    participant SC as storageScope
+    participant S as Per-song stores
+    participant SS as savedSheets
+    Note over SC: start-up: scope from the URL,<br/>one-time copy of old unscoped keys
+    URL->>R: tableId changes (menu, Settings, link)
+    R->>SC: setActiveScope("sheet:" + tableId)<br/>(layout effect)
+    SC->>S: reload() of each registered store
+    S-->>R: listeners: pages re-render with the new sheet's data
+    R->>SS: markSheetOpened(tableId)
+    Note over R: Outlet key = tableId, pages remount
+```
 
 ## 12. Backup and sharing
 
 ```mermaid
 flowchart LR
-    Stores[(All local stores)] -- "Settings → Backup" --> Full["ExportedSettings v2 (JSON)<br/>favorites, pinOverrides, customGroups,<br/>tonalityPrefs, lineNotes, setlists,<br/>appearanceDefaults, appPreferences,<br/>metronomePresets, chordPositions"]
+    Stores[(All local stores)] -- "Settings → Backup" --> Full["ExportedSettings v3 (JSON)<br/>favorites, pinOverrides, customGroups,<br/>tonalityPrefs, lineNotes, setlists,<br/>metronomePresets, chordPositions, displayOverrides,<br/>appearanceDefaults, appPreferences<br/>+ sheet, or sheets[] for all saved sheets"]
     Stores -- "per song" --> One["songSettingsTransfer<br/>same format, filtered to one song"]
     Stores -- "per setlist" --> SLF[setlistFileTransfer]
     Full --> Import[Import]
@@ -329,6 +352,8 @@ flowchart LR
     Conf -- yes --> Dlg[SetlistImportConflictDialog]
     Conf -- no --> Add[importSetlist]
     Song[Song] --> Share[ShareModal<br/>song or filtered list]
+    Other[(Data of another sheet)] -- "Settings → Google Sheets<br/>Copy settings from…" --> Copy["applySheetData<br/>merge or replace"]
+    Copy --> Stores
 ```
 
 ## 13. Data model

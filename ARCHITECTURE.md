@@ -10,7 +10,7 @@ Static SPA (`HashRouter`).
 - **Shared data:** the public Google Sheet, read from the browser via gviz, no
   API key.
 - **Personal data** (everything else): per-device `localStorage`, never written
-  to the sheet.
+  to the sheet. Per-song data is also per sheet (see "Storage scopes" below).
 
 ## Pages and layout
 
@@ -39,22 +39,49 @@ Each category is one file in `src/lib/` with the same shape: module-level
 state + `localStorage` + a listener set (pub-sub), read through
 `useSyncExternalStore` in a matching hook in `src/hooks/`.
 
-| Category                   | Store (`src/lib/`)     | Hook                                               | UI                                        |
-| :------------------------- | :--------------------- | :------------------------------------------------- | :---------------------------------------- |
-| Favorites                  | `localFavorites.ts`    | `useLocalFavorites`                                | —                                         |
-| Pins (override)            | `localPins.ts`         | `useEffectivePins`                                 | —                                         |
-| Labels                     | `localGroups.ts`       | `useLocalGroups`                                   | `GroupEditorDialog.tsx`                   |
-| Setlists                   | `localSetlists.ts`     | `useLocalSetlists`                                 | `components/setlists/`                    |
-| Key/capo per song          | `songKeyPrefs.ts`      | — (read directly)                                  | `CapoSelect.tsx`, `TransposeControls.tsx` |
-| Line notes                 | `songLineNotes.ts`     | `useSongLineNotes`                                 | `InlineNote.tsx`                          |
-| Metronome presets per song | `metronomePresets.ts`  | `useSyncedMetronomePreset`                         | metronome                                 |
-| Display defaults           | `songDisplayConfig.ts` | `useSongDisplayConfig`, `useGlobalDisplayDefaults` | —                                         |
-| Appearance                 | `appPreferences.ts`    | `useDarkMode`, `useLocale`                         | `SettingsAppearanceSection.tsx`           |
+| Category                   | Store (`src/lib/`)     | Hook                                               | UI                                        | Per sheet           |
+| :------------------------- | :--------------------- | :------------------------------------------------- | :---------------------------------------- | :------------------ |
+| Favorites                  | `localFavorites.ts`    | `useLocalFavorites`                                | —                                         | yes                 |
+| Pins (override)            | `localPins.ts`         | `useEffectivePins`                                 | —                                         | yes                 |
+| Labels                     | `localGroups.ts`       | `useLocalGroups`                                   | `GroupEditorDialog.tsx`                   | yes                 |
+| Setlists                   | `localSetlists.ts`     | `useLocalSetlists`                                 | `components/setlists/`                    | yes                 |
+| Key/capo per song          | `songKeyPrefs.ts`      | — (read directly)                                  | `CapoSelect.tsx`, `TransposeControls.tsx` | yes                 |
+| Line notes                 | `songLineNotes.ts`     | `useSongLineNotes`                                 | `InlineNote.tsx`                          | yes                 |
+| Metronome presets per song | `metronomePresets.ts`  | `useSyncedMetronomePreset`                         | metronome                                 | yes                 |
+| Display defaults           | `songDisplayConfig.ts` | `useSongDisplayConfig`, `useGlobalDisplayDefaults` | —                                         | overrides only      |
+| Appearance                 | `appPreferences.ts`    | `useDarkMode`, `useLocale`                         | `SettingsAppearanceSection.tsx`           | no                  |
+| Saved chord fingerings     | `chordPositions.ts`    | `useChordPositions`                                | —                                         | per-song picks only |
+| Saved sheets (the list)    | `savedSheets.ts`       | `useSavedSheets`                                   | Settings → Google Sheets                  | no                  |
 
 All of them are viewed/reset in Settings → My data
 (`SettingsMyDataSection.tsx`, `CachedSongListModal.tsx`) and exported/imported
-via `settingsBackupFormat.ts`, `songSettingsTransfer.ts` (per song) and
+via `settingsBackupFormat.ts` (v3: one sheet or all saved sheets; shared logic in
+`sheetDataTransfer.ts`), `songSettingsTransfer.ts` (per song) and
 `setlistFileTransfer.ts` (per setlist).
+
+### Storage scopes (per sheet)
+
+The user can save many sheets (`savedSheets.ts`, `useSavedSheets`, Settings →
+Google Sheets). Each sheet keeps its own per-song data:
+
+- `storageScope.ts` holds the active scope `sheet:<tableId>` (or
+  `sheet:unassigned` with no `tableId`). A per-song store reads and writes
+  `scopedKey(base)` = `<base>::<scope>` and registers a reload function with
+  `registerScopedStore()`.
+- `RootLayout` calls `setActiveScope()` in a layout effect when `tableId`
+  changes, then each store reloads. The `Outlet` has `key={tableId}`, so pages
+  remount.
+- Per sheet: the stores in the table above with "per sheet" = yes. Global:
+  `appPreferences`, audio output, the global chord positions, `songsCache` and
+  `savedSheets`.
+- One-time migration at start-up: the unscoped keys of an older version are
+  copied into the scope of the sheet in the URL and of every
+  `songsCache` entry. The old keys stay as a backup for one release.
+- To read another sheet's data, use `readSheetDataFromStorage(scope)`
+  (`sheetDataTransfer.ts`; no store changes). To write it, use
+  `withScope(scope, fn)` in an event handler, never during render.
+- A new per-song store: add its base key to `SCOPED_STORAGE_KEYS`, use
+  `scopedKey`, register a reload, and add it to `sheetDataTransfer.ts`.
 
 **New category:** copy this shape rather than inventing a new one — store (with
 a `reset*` function) + hook + wiring in `SettingsMyDataSection.tsx` and
