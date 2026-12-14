@@ -1,5 +1,6 @@
-const STORAGE_KEY = 'localSetlists';
-const LEGACY_STORAGE_KEY = 'localAlbums';
+import { registerScopedStore, scopedKey } from '@/lib/storageScope';
+
+const STORAGE_KEY = 'localSetlists' as const;
 
 type Listener = () => void;
 
@@ -21,19 +22,11 @@ export interface Setlist {
 export type LocalSetlists = Record<string, Setlist>; // setlist id -> Setlist
 
 function loadFromStorage(): LocalSetlists {
+  // The data under the old key `localAlbums` moves into the first scope in
+  // storageScope.ts (one-time migration), so there is no fallback here.
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw) as LocalSetlists;
-
-    // One-time migration from the pre-rename key — copy forward under the
-    // new name, but leave the legacy key in place rather than delete it.
-    const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
-    if (legacyRaw) {
-      const legacy = JSON.parse(legacyRaw) as LocalSetlists;
-      localStorage.setItem(STORAGE_KEY, legacyRaw);
-      return legacy;
-    }
-    return {};
+    const raw = localStorage.getItem(scopedKey(STORAGE_KEY));
+    return raw ? (JSON.parse(raw) as LocalSetlists) : {};
   } catch {
     return {};
   }
@@ -42,9 +35,15 @@ function loadFromStorage(): LocalSetlists {
 let setlists = loadFromStorage();
 const listeners = new Set<Listener>();
 
+// Another sheet is open: show its setlists.
+registerScopedStore(() => {
+  setlists = loadFromStorage();
+  listeners.forEach(listener => listener());
+});
+
 function persist() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(setlists));
+    localStorage.setItem(scopedKey(STORAGE_KEY), JSON.stringify(setlists));
   } catch {
     // ignore (e.g. storage disabled/full)
   }
@@ -236,6 +235,12 @@ export function mergeImportedSetlists(
     added += 1;
   }
   return added;
+}
+
+/** Deletes all setlists of the open sheet ("Replace" when settings are copied from another sheet). */
+export function resetLocalSetlists() {
+  setlists = {};
+  persist();
 }
 
 export function subscribeLocalSetlists(listener: Listener): () => void {

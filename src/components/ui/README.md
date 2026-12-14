@@ -12,13 +12,16 @@ button would scroll away):
 <DialogContent className="max-h-[80vh] flex flex-col overflow-hidden">
   <DialogTitle>…</DialogTitle>
   {/* min-h-0 is required, or the flex child won't shrink and won't scroll */}
-  <div className="min-h-0 overflow-y-auto">…</div>
+  <div className="min-h-0 overflow-y-auto -m-1 p-1">…</div>
   <div className="flex justify-end gap-2">
     <Button variant="outline">Cancel</Button>
     <Button>Save</Button>
   </div>
 </DialogContent>
 ```
+
+The scroll area clips everything outside its box, also the focus ring of an
+input. `-m-1 p-1` gives the ring space and keeps the content in place.
 
 Width: pass only the desktop size (`max-w-md`/`max-w-lg`/`max-w-[800px]`;
 default `max-w-sm`) — the mobile margin comes from `DialogContent` itself.

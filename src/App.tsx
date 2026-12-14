@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   HashRouter,
@@ -45,6 +45,8 @@ import { MenuProvider, useSetMenuOpen } from '@/contexts/MenuContext';
 import { sortForDisplay } from '@/lib/songs/sortAndFilter';
 import { showToast } from '@/lib/toast';
 import { markSplashReady } from '@/lib/splash';
+import { setActiveScope, sheetScope } from '@/lib/storageScope';
+import { markSheetOpened } from '@/lib/savedSheets';
 import { DEFAULT_PAGE_ACTIONS, type CatalogViewMode, type PageActions } from '@/types/pageActions';
 import type { Song } from '@/types/song';
 
@@ -78,6 +80,13 @@ function RootLayout() {
   const navigate = useNavigate();
   const tableId = searchParams.get('tableId');
   const queryClient = useQueryClient();
+
+  // Each sheet has its own favorites, setlists, notes and other per-song data
+  // (storageScope.ts). A layout effect switches the stores before the paint,
+  // so the old sheet's data never shows with the new sheet's songs.
+  useLayoutEffect(() => {
+    setActiveScope(sheetScope(tableId));
+  }, [tableId]);
 
   const { data, isLoading, isFetching, isSuccess, isError, error, errorUpdatedAt, refetch } =
     useSongsQuery(tableId);
@@ -161,6 +170,12 @@ function RootLayout() {
   // sheet to load yet, or loading failed and the page shows its error state.
   // Effects run after the frame is committed, so the app is already painted
   // under the splash by then.
+  // Saved only after the sheet loads, so a typo or a broken link does not
+  // add a junk entry to the saved sheets.
+  useEffect(() => {
+    if (tableId && isSuccess) markSheetOpened(tableId);
+  }, [tableId, isSuccess]);
+
   const isContentReady = !tableId || isSuccess || isError;
   useEffect(() => {
     if (isContentReady) markSplashReady();
@@ -298,7 +313,8 @@ function RootLayout() {
               transition: pullToRefresh.isDragging ? 'none' : 'transform 200ms ease-out',
             }}
           >
-            <Outlet context={context} />
+            {/* A new sheet remounts the page, so no page keeps state of the old sheet. */}
+            <Outlet key={tableId ?? ''} context={context} />
           </div>
         </main>
 

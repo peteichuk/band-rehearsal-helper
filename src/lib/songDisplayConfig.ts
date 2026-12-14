@@ -4,6 +4,7 @@ import {
   setSongDisplayDefaults,
   subscribeAppPreferences,
 } from '@/lib/appPreferences';
+import { registerScopedStore, scopedKey } from '@/lib/storageScope';
 
 export type Orientation = 'portrait' | 'landscape';
 
@@ -16,8 +17,9 @@ type PartialOrientationConfig = Partial<OrientationDisplayConfig>;
 type Defaults = Record<Orientation, OrientationDisplayConfig>;
 // songName -> orientation -> whichever fields this song overrides
 type Overrides = Record<string, Partial<Record<Orientation, PartialOrientationConfig>>>;
+export type SongDisplayOverrides = Overrides;
 
-const OVERRIDES_STORAGE_KEY = 'songDisplayOverrides';
+const OVERRIDES_STORAGE_KEY = 'songDisplayOverrides' as const;
 
 export const BASE_DISPLAY_CONFIG: OrientationDisplayConfig = {
   fontSize: 16,
@@ -33,7 +35,7 @@ type Listener = () => void;
 
 function loadOverrides(): Overrides {
   try {
-    const raw = localStorage.getItem(OVERRIDES_STORAGE_KEY);
+    const raw = localStorage.getItem(scopedKey(OVERRIDES_STORAGE_KEY));
     return raw ? (JSON.parse(raw) as Overrides) : {};
   } catch {
     return {};
@@ -70,6 +72,13 @@ subscribeAppPreferences(() => {
   notify();
 });
 
+// Another sheet is open: load its per-song overrides. The defaults are global.
+registerScopedStore(() => {
+  overrides = loadOverrides();
+  snapshot = { defaults, overrides };
+  notify();
+});
+
 function persistDefaults() {
   setSongDisplayDefaults(defaults);
   snapshot = { defaults, overrides };
@@ -78,7 +87,7 @@ function persistDefaults() {
 
 function persistOverrides() {
   try {
-    localStorage.setItem(OVERRIDES_STORAGE_KEY, JSON.stringify(overrides));
+    localStorage.setItem(scopedKey(OVERRIDES_STORAGE_KEY), JSON.stringify(overrides));
   } catch {
     // ignore (e.g. storage disabled/full)
   }
@@ -157,6 +166,29 @@ export function getOverrideSongCount(): number {
 
 export function resetSongDisplayOverrides() {
   overrides = {};
+  persistOverrides();
+}
+
+export function getAllSongDisplayOverrides(): Overrides {
+  return overrides;
+}
+
+/** Bulk import — per song and orientation, an imported field wins; other fields stay. */
+export function mergeSongDisplayOverrides(incoming: Overrides) {
+  const next = { ...overrides };
+  for (const [songName, byOrientation] of Object.entries(incoming)) {
+    const current = next[songName] ?? {};
+    next[songName] = {
+      ...current,
+      ...(byOrientation.portrait && {
+        portrait: { ...current.portrait, ...byOrientation.portrait },
+      }),
+      ...(byOrientation.landscape && {
+        landscape: { ...current.landscape, ...byOrientation.landscape },
+      }),
+    };
+  }
+  overrides = next;
   persistOverrides();
 }
 

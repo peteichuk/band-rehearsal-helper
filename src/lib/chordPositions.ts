@@ -1,7 +1,9 @@
 import type { ChordInstrument } from '@/lib/chords/chordDiagrams';
+import { registerScopedStore, scopedKey } from '@/lib/storageScope';
 
 const GLOBAL_KEY = 'chordPositionsGlobal';
-const SONG_KEY = 'chordPositionsBySong';
+/** Per song, so it is kept per sheet (see storageScope.ts). The global picks are for all sheets. */
+const SONG_KEY = 'chordPositionsBySong' as const;
 
 export type ChordPositionScope = 'global' | 'song' | 'temporary';
 
@@ -28,16 +30,27 @@ function load<T>(key: string): T | null {
 
 let state: State = {
   global: load<Picks>(GLOBAL_KEY) ?? {},
-  bySong: load<Record<string, Picks>>(SONG_KEY) ?? {},
+  bySong: load<Record<string, Picks>>(scopedKey(SONG_KEY)) ?? {},
   temp: {},
 };
 const listeners = new Set<Listener>();
+
+// Another sheet is open: load its per-song picks. The temporary picks are
+// per song name too, so they go away with the old sheet.
+registerScopedStore(() => {
+  state = {
+    global: state.global,
+    bySong: load<Record<string, Picks>>(scopedKey(SONG_KEY)) ?? {},
+    temp: {},
+  };
+  listeners.forEach(listener => listener());
+});
 
 function commit(next: State) {
   state = next;
   try {
     localStorage.setItem(GLOBAL_KEY, JSON.stringify(state.global));
-    localStorage.setItem(SONG_KEY, JSON.stringify(state.bySong));
+    localStorage.setItem(scopedKey(SONG_KEY), JSON.stringify(state.bySong));
   } catch {
     // ignore (storage disabled/full)
   }
@@ -220,6 +233,11 @@ export function mergeChordPositions(incoming: Partial<ChordPositionsBackup>) {
     bySong[songName] = { ...bySong[songName], ...picks };
   }
   commit({ ...state, global: { ...state.global, ...incoming.global }, bySong });
+}
+
+/** Deletes the per-song picks of the open sheet; the global picks stay. */
+export function resetSongChordPositions() {
+  commit({ ...state, bySong: {}, temp: {} });
 }
 
 export function countChordPositionOverrides(): number {

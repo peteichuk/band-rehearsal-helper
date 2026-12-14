@@ -2,16 +2,23 @@ import { useQuery } from '@tanstack/react-query';
 import { fetchSongs } from '@/lib/sheets/gviz';
 import { readCachedSongs, writeCachedSongs } from '@/lib/sheets/songsCache';
 
+export const SONGS_STALE_TIME = 5 * 60 * 1000;
+
+export const songsQueryKey = (tableId: string | null) => ['songs', tableId] as const;
+
+/** Loads a sheet and keeps the last good copy (songsCache). Also used by "Add sheet" to check a sheet before it opens. */
+export async function fetchAndCacheSongs(tableId: string) {
+  const data = await fetchSongs(tableId);
+  writeCachedSongs(tableId, data);
+  return data;
+}
+
 export function useSongsQuery(tableId: string | null) {
   return useQuery({
-    queryKey: ['songs', tableId],
-    queryFn: async () => {
-      const data = await fetchSongs(tableId as string);
-      writeCachedSongs(tableId as string, data);
-      return data;
-    },
+    queryKey: songsQueryKey(tableId),
+    queryFn: () => fetchAndCacheSongs(tableId as string),
     enabled: !!tableId,
-    staleTime: 5 * 60 * 1000,
+    staleTime: SONGS_STALE_TIME,
     // Last good copy from a previous launch (see songsCache.ts): shown at
     // once, and since its timestamp is passed along, React Query still
     // refetches it in the background whenever it's older than staleTime.

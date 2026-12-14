@@ -5,6 +5,7 @@ import {
   ArchiveRestore,
   ChevronRight,
   Database,
+  FileSpreadsheet,
   Guitar,
   Info,
   Languages,
@@ -23,12 +24,13 @@ import { SettingsLanguageSection } from '@/components/settings/SettingsLanguageS
 import { SettingsMetronomeSection } from '@/components/settings/SettingsMetronomeSection';
 import { SettingsMyDataSection } from '@/components/settings/SettingsMyDataSection';
 import { SettingsSongDisplaySection } from '@/components/settings/SettingsSongDisplaySection';
+import { SettingsSheetsSection } from '@/components/settings/SettingsSheetsSection';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { cn } from '@/lib/utils';
 import type { RootOutletContext } from '@/App';
 import type { Song } from '@/types/song';
 
-type SectionId = 'appearance' | 'chords' | 'metronome' | 'data' | 'backup' | 'about';
+type SectionId = 'appearance' | 'chords' | 'metronome' | 'sheets' | 'data' | 'backup' | 'about';
 
 function MetronomeGlyph({ className }: { className?: string }) {
   return <MetronomeIcon playing={false} className={className} />;
@@ -53,6 +55,12 @@ const SECTIONS: {
     icon: MetronomeGlyph,
     title: 'Metronome',
     hint: 'Click sound, tempo, visual beat, audio output',
+  },
+  {
+    id: 'sheets',
+    icon: FileSpreadsheet,
+    title: 'Google Sheets',
+    hint: 'Saved sheets, names, copy settings between sheets',
   },
   {
     id: 'data',
@@ -101,7 +109,17 @@ function PreferenceRow({
   );
 }
 
-function SectionContent({ id, allSongs }: { id: SectionId; allSongs: Song[] }) {
+function SectionContent({
+  id,
+  allSongs,
+  tableId,
+  setTableId,
+}: {
+  id: SectionId;
+  allSongs: Song[];
+  tableId: string | null;
+  setTableId: (tableId: string) => void;
+}) {
   const { t } = useTranslation();
   switch (id) {
     case 'appearance':
@@ -142,10 +160,12 @@ function SectionContent({ id, allSongs }: { id: SectionId; allSongs: Song[] }) {
           </div>
         </div>
       );
+    case 'sheets':
+      return <SettingsSheetsSection tableId={tableId} onOpenSheet={setTableId} />;
     case 'data':
       return <SettingsMyDataSection allSongs={allSongs} />;
     case 'backup':
-      return <SettingsBackupSection />;
+      return <SettingsBackupSection tableId={tableId} />;
     case 'about':
       return <SettingsAboutSection />;
   }
@@ -165,7 +185,7 @@ function SectionContent({ id, allSongs }: { id: SectionId; allSongs: Song[] }) {
  */
 export function SettingsPage() {
   const { t } = useTranslation();
-  const { setPageActions, allSongs } = useOutletContext<RootOutletContext>();
+  const { setPageActions, allSongs, tableId, setTableId } = useOutletContext<RootOutletContext>();
   const { section } = useParams<{ section?: string }>();
   const location = useLocation();
   const isWide = useMediaQuery('(min-width: 768px)');
@@ -232,7 +252,12 @@ export function SettingsPage() {
         {t(active.title)}
       </h2>
       <p className="text-sm text-gray-500 dark:text-gray-400 mb-5">{t(active.hint)}</p>
-      <SectionContent id={active.id} allSongs={allSongs} />
+      <SectionContent
+        id={active.id}
+        allSongs={allSongs}
+        tableId={tableId}
+        setTableId={setTableId}
+      />
     </section>
   );
 

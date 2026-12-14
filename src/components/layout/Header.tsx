@@ -13,14 +13,15 @@ import {
   Settings,
   SunMoon,
 } from 'lucide-react';
-import { TableIdPrompt } from '@/components/song-list/TableIdPrompt';
+import { AddSheetDialog } from '@/components/song-list/AddSheetDialog';
+import { SavedSheetPicker } from '@/components/song-list/SavedSheetPicker';
+import { renameSavedSheet, setPendingSheetName } from '@/lib/savedSheets';
 import { ThemeSelect } from '@/components/layout/ThemeSelect';
 import { SettingsLanguageSection } from '@/components/settings/SettingsLanguageSection';
 import { MetronomeIcon } from '@/components/metronome/MetronomeIcon';
 import { useMenuOpen, useSetMenuOpen } from '@/contexts/MenuContext';
 import { useTextDirection } from '@/hooks/useTextDirection';
 import { isolate } from '@/lib/textDirection';
-import { extractSheetId } from '@/lib/google/sheetId';
 import {
   Sheet,
   SheetClose,
@@ -175,6 +176,20 @@ export function Header({
   // it has resolved (`isSuccess`), not merely "stopped fetching" (see the
   // prop doc comment for why that distinction matters).
   const [pendingTableId, setPendingTableId] = useState<string | null>(null);
+  const [isAddSheetOpen, setIsAddSheetOpen] = useState(false);
+
+  // "Add sheet": the dialog already loaded the sheet (it is in the query
+  // cache), so it opens at once. The name is saved with it (savedSheets.ts).
+  // The open sheet only gets its new name.
+  const addSheet = (id: string, name: string) => {
+    if (id === tableId) {
+      if (name) renameSavedSheet(id, name);
+      return;
+    }
+    setPendingSheetName(id, name);
+    setPendingTableId(id);
+    onTableIdChange(id);
+  };
   useEffect(() => {
     if (pendingTableId && tableId === pendingTableId && isTableLoaded) {
       setMenuOpen(false);
@@ -276,7 +291,7 @@ export function Header({
               className="w-80 p-0"
               // Radix returns focus to the trigger (the hamburger button) on
               // close by default. If the sheet was closed by pressing Enter
-              // in the TableIdPrompt input, that same keypress's keyup lands
+              // in an input (for example in "Add sheet"), that same keypress's keyup lands
               // on the now-focused trigger button and re-activates it as a
               // native button click — reopening the sheet right after it
               // closed. Suppressing the auto-focus avoids that.
@@ -313,16 +328,45 @@ export function Header({
                 </SheetClose>
 
                 <div className="my-2 border-t border-border" />
-                <div className="px-1 py-1">
-                  <TableIdPrompt
-                    initialValue={tableId ?? ''}
-                    onLoad={value => {
-                      setPendingTableId(extractSheetId(value));
-                      onTableIdChange(value);
-                    }}
-                    loading={isTableFetching}
-                  />
-                </div>
+                {/* Saved sheets: one tap switches the sheet and its own data. */}
+                <SavedSheetPicker
+                  currentId={tableId}
+                  disabled={isTableFetching}
+                  onSelect={id => {
+                    setPendingTableId(id);
+                    onTableIdChange(id);
+                  }}
+                />
+                {/* A menu row like the others, in blue: the main action of this block. The dialog loads the sheet first. */}
+                <button
+                  type="button"
+                  className={cn(
+                    MENU_ITEM_CLASS,
+                    'text-blue-700 dark:text-blue-300 hover:bg-blue-50 hover:text-blue-800 dark:hover:bg-blue-950/50 dark:hover:text-blue-200'
+                  )}
+                  onClick={() => setIsAddSheetOpen(true)}
+                >
+                  <Plus className="w-4 h-4 shrink-0" />
+                  {t('Add sheet')}
+                </button>
+                <SheetClose asChild>
+                  <button
+                    type="button"
+                    className="px-3 py-1 text-start text-xs text-blue-700 dark:text-blue-300 hover:underline"
+                    onClick={() =>
+                      navigate(`/settings/sheets${location.search}`, {
+                        state: {
+                          returnTo: {
+                            to: location.pathname + location.search,
+                            state: location.state,
+                          },
+                        },
+                      })
+                    }
+                  >
+                    {t('Manage sheets')}
+                  </button>
+                </SheetClose>
 
                 <div className="my-2 border-t border-border" />
 
@@ -391,6 +435,12 @@ export function Header({
               </div>
             </SheetContent>
           </Sheet>
+          <AddSheetDialog
+            open={isAddSheetOpen}
+            onOpenChange={setIsAddSheetOpen}
+            currentTableId={tableId}
+            onAdd={addSheet}
+          />
         </div>
       </div>
     </header>

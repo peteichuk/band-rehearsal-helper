@@ -12,7 +12,8 @@ import type { SheetData } from '@/types/song';
  * recently opened sheets so it can't creep toward the localStorage quota.
  */
 const STORAGE_KEY = 'songsCache';
-const MAX_SHEETS = 3;
+// Saved sheets (savedSheets.ts) make switching between sheets common, so keep more.
+const MAX_SHEETS = 6;
 
 interface CacheEntry {
   tableId: string;

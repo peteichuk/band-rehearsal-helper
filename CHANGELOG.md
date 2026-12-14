@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.4.0](https://github.com/peteichuk/band-rehearsal-helper/compare/v1.3.0...v1.4.0) (2026-12-14)
+
+### Features
+
+- **sheets:** [#4](https://github.com/peteichuk/band-rehearsal-helper/issues/4) save multiple Google Sheets with per-sheet personal data ([2fb169b](https://github.com/peteichuk/band-rehearsal-helper/commit/2fb169b85abf0eff9aeb9761b659d307d8577a4b))
+
 ## [1.3.0](https://github.com/peteichuk/band-rehearsal-helper/compare/v1.2.0...v1.3.0) (2026-12-13)
 
 ### Documentation

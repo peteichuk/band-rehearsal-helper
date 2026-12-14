@@ -10,6 +10,7 @@ import {
 } from '@/components/shared/iconButtonStyles';
 import { TableIdPrompt } from '@/components/song-list/TableIdPrompt';
 import { TableIdHelp } from '@/components/song-list/TableIdHelp';
+import { SavedSheetPicker } from '@/components/song-list/SavedSheetPicker';
 import { SearchBar } from '@/components/song-list/SearchBar';
 import { GroupFilterSelect } from '@/components/song-list/GroupFilterSelect';
 import { LanguageFilterSelect } from '@/components/song-list/LanguageFilterSelect';
@@ -114,6 +115,10 @@ export function SongListPage() {
         <div className="p-4 pb-24">
           <div className="mb-4 flex justify-center">
             <TableIdPrompt initialValue="" onLoad={setTableId} loading={isLoading} />
+          </div>
+          {/* A device that already has saved sheets: open one with one tap. */}
+          <div className="mx-auto mb-4 max-w-md">
+            <SavedSheetPicker currentId={null} onSelect={setTableId} disabled={isLoading} />
           </div>
           <EmptyState
             title={t('No table ID provided')}

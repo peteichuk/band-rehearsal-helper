@@ -1,6 +1,7 @@
 import { deepMerge } from '@/lib/deepMerge';
+import { registerScopedStore, scopedKey } from '@/lib/storageScope';
 
-const STORAGE_KEY = 'songLineNotes';
+const STORAGE_KEY = 'songLineNotes' as const;
 
 type Listener = () => void;
 // songName -> lineKey ("sectionIndex:lineIndex") -> note text
@@ -10,7 +11,7 @@ const EMPTY_NOTES: Record<string, string> = {};
 
 function loadFromStorage(): Store {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(scopedKey(STORAGE_KEY));
     return raw ? (JSON.parse(raw) as Store) : {};
   } catch {
     return {};
@@ -20,9 +21,15 @@ function loadFromStorage(): Store {
 let store = loadFromStorage();
 const listeners = new Set<Listener>();
 
+// Another sheet is open: show its data.
+registerScopedStore(() => {
+  store = loadFromStorage();
+  listeners.forEach(listener => listener());
+});
+
 function persist() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+    localStorage.setItem(scopedKey(STORAGE_KEY), JSON.stringify(store));
   } catch {
     // ignore (e.g. storage disabled/full)
   }
