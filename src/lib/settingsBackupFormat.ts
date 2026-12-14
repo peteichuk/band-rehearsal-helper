@@ -4,7 +4,11 @@ import type { MetronomePreset } from '@/lib/metronomePresets';
 import type { ChordPositionsBackup } from '@/lib/chordPositions';
 import type { SetlistSongEntry } from '@/lib/localSetlists';
 import type { BackupAppPreferences } from '@/lib/appPreferences';
-import type { Orientation, OrientationDisplayConfig } from '@/lib/songDisplayConfig';
+import type {
+  Orientation,
+  OrientationDisplayConfig,
+  SongDisplayOverrides,
+} from '@/lib/songDisplayConfig';
 
 export type AppearanceDefaults = Record<Orientation, OrientationDisplayConfig>;
 export type ExportedSetlist = { name: string; songs: SetlistSongEntry[] };
@@ -17,7 +21,17 @@ export type ExportedSetlist = { name: string; songs: SetlistSongEntry[] };
  * either flow.
  */
 export interface ExportedSettings {
-  version: 2;
+  /**
+   * 2: one set of per-song data. 3: adds `displayOverrides`, the sheet the
+   * data came from (`sheet`) or the data of every saved sheet (`sheets`).
+   * Import accepts both.
+   */
+  version: 2 | 3;
+  /** The sheet the per-song data of this file belongs to (version 3, one sheet). */
+  sheet?: { id: string; name: string };
+  /** The data of every saved sheet (version 3, "All saved sheets"). Then the top-level per-song fields are empty. */
+  sheets?: ExportedSheet[];
+  displayOverrides?: SongDisplayOverrides;
   exportedAt: string;
   favorites?: string[];
   pinOverrides?: PinOverrides;
@@ -29,4 +43,24 @@ export interface ExportedSettings {
   appPreferences?: Partial<BackupAppPreferences>;
   metronomePresets?: Record<string, MetronomePreset>;
   chordPositions?: Partial<ChordPositionsBackup>;
+}
+
+/** The per-song fields of `ExportedSettings`: the data that belongs to one sheet. */
+export type ExportedSheetData = Pick<
+  ExportedSettings,
+  | 'favorites'
+  | 'pinOverrides'
+  | 'customGroups'
+  | 'tonalityPrefs'
+  | 'lineNotes'
+  | 'setlists'
+  | 'metronomePresets'
+  | 'chordPositions'
+  | 'displayOverrides'
+>;
+
+export interface ExportedSheet {
+  id: string;
+  name: string;
+  data: ExportedSheetData;
 }

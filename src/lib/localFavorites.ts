@@ -1,10 +1,12 @@
-const STORAGE_KEY = 'localFavorites';
+import { registerScopedStore, scopedKey } from '@/lib/storageScope';
+
+const STORAGE_KEY = 'localFavorites' as const;
 
 type Listener = () => void;
 
 function loadFavorites(): Set<string> {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(scopedKey(STORAGE_KEY));
     return new Set(raw ? (JSON.parse(raw) as string[]) : []);
   } catch {
     return new Set();
@@ -14,9 +16,15 @@ function loadFavorites(): Set<string> {
 let favorites = loadFavorites();
 const listeners = new Set<Listener>();
 
+// Another sheet is open: show its favorites.
+registerScopedStore(() => {
+  favorites = loadFavorites();
+  listeners.forEach(listener => listener());
+});
+
 function persist() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(favorites)));
+    localStorage.setItem(scopedKey(STORAGE_KEY), JSON.stringify(Array.from(favorites)));
   } catch {
     // ignore (e.g. storage disabled/full)
   }

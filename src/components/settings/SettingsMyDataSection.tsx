@@ -55,6 +55,8 @@ import {
 } from '@/lib/metronomePresets';
 import type { Song } from '@/types/song';
 import { isolate } from '@/lib/textDirection';
+import { getSavedSheet } from '@/lib/savedSheets';
+import { useSavedSheets, useSheetDisplayName } from '@/hooks/useSavedSheets';
 
 /** The per-song categories that get an edit list (name + edit + remove) — Favorites/Setlists/Appearance aren't per-song caches in the same shape. */
 type SongListCategory = 'pins' | 'tags' | 'tonality' | 'lineNotes' | 'metronomePresets';
@@ -93,6 +95,9 @@ export function SettingsMyDataSection({ allSongs }: { allSongs: Song[] }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  // Re-render on rename; the data below is the data of the open sheet only.
+  useSavedSheets();
+  const sheetName = useSheetDisplayName()(getSavedSheet(searchParams.get('tableId')));
   const songByName = useMemo(() => new Map(allSongs.map(song => [song.Name, song])), [allSongs]);
   const [chordPositionsOpen, setChordPositionsOpen] = useState(false);
   const [listCategory, setListCategory] = useState<SongListCategory | null>(null);
@@ -279,6 +284,11 @@ export function SettingsMyDataSection({ allSongs }: { allSongs: Song[] }) {
 
   return (
     <div className="space-y-5">
+      {searchParams.get('tableId') && (
+        <p className="text-xs text-gray-500 dark:text-gray-400">
+          {t('The data of the open sheet:')} <bdi className="font-medium">{sheetName}</bdi>
+        </p>
+      )}
       <div>
         <h3 className="text-sm font-semibold mb-1">
           {t('My favorites ({{count}})', { count: favorites.size })}

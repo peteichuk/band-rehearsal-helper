@@ -1,6 +1,7 @@
 import type { BeatLevel } from '@/components/metronome/timeSignatures';
 import type { ClickSoundId } from '@/components/metronome/sounds';
 import { deepMerge } from '@/lib/deepMerge';
+import { registerScopedStore, scopedKey } from '@/lib/storageScope';
 
 /**
  * Everything a song's metronome can remember about itself, all optional —
@@ -67,14 +68,14 @@ export function resolveSyncedPresetFields(
   };
 }
 
-const STORAGE_KEY = 'metronomePresets';
+const STORAGE_KEY = 'metronomePresets' as const;
 
 type Listener = () => void;
 type Store = Record<string, MetronomePreset>; // songName -> preset
 
 function loadFromStorage(): Store {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(scopedKey(STORAGE_KEY));
     return raw ? (JSON.parse(raw) as Store) : {};
   } catch {
     return {};
@@ -84,9 +85,15 @@ function loadFromStorage(): Store {
 let store = loadFromStorage();
 const listeners = new Set<Listener>();
 
+// Another sheet is open: show its data.
+registerScopedStore(() => {
+  store = loadFromStorage();
+  listeners.forEach(listener => listener());
+});
+
 function persist() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+    localStorage.setItem(scopedKey(STORAGE_KEY), JSON.stringify(store));
   } catch {
     // ignore (e.g. storage disabled/full)
   }

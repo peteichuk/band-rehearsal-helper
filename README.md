@@ -33,7 +33,8 @@ Google Sheets example: [https://docs.google.com/spreadsheets/d/1v3vPgo1TT92YsecQ
 - **Admin Mode (Google Sign-In):** Add/edit songs directly from the app if you have edit access.
 - **Line & Label Notes:** Personal cues on any line, stored locally per device.
 - **Setlists:** Build, drag-and-drop reorder, import/export, and share custom song lists.
-- **Settings Backup:** Export/import your local data (including appearance, chord-diagram and metronome preferences) as a JSON file.
+- **Saved Sheets:** Keep several Google Sheets on one device (for example, one songbook per band), give each a name and switch between them from the menu. Each sheet keeps its own favorites, labels, setlists, notes and other per-song choices; copy them from one sheet to another in Settings → Google Sheets.
+- **Settings Backup:** Export/import your local data (including appearance, chord-diagram and metronome preferences) as a JSON file — for the open sheet, or for all saved sheets in one file.
 - **Print, Copy & Share:** Clean print styles, copying a song's text, plus sharing a song or a filtered list.
 
 ## 📊 Data Structure (Google Sheets)
