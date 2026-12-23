@@ -3,7 +3,8 @@
 Code here and in `src/components/chords/`.
 
 - `parseLine.ts` finds chords in a line (the `Text` column needs spaces between
-  chord symbols). `transpose.ts` transposes.
+  chord symbols). `transpose.ts` transposes. Both take the chord suffixes (m7b5,
+  add9) from `chordSyntax.ts`: add a new suffix there.
 - `chordDiagrams.ts`: instruments, lazy per-instrument databases. Diagram
   settings live in `src/lib/appPreferences.ts`, controls in
   `ChordDiagramControls.tsx`.

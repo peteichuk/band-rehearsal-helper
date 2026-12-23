@@ -104,7 +104,8 @@ export interface ParsedChord {
 
 /** Splits a (transposed) chord symbol into root, quality and optional slash bass. */
 export function parseChordSymbol(symbol: string): ParsedChord | null {
-  const [main, bass] = symbol.split('/');
+  // The "/9" of a 6/9 chord is part of the quality, not a slash bass.
+  const [main, bass] = symbol.replace('6/9', '69').split('/');
   const rootMatch = /^[A-GH][#b]?/.exec(main);
   if (!rootMatch) return null;
   const rootChroma = chromaOf(rootMatch[0]);
@@ -122,6 +123,9 @@ const QUALITY_TO_SUFFIX: Record<string, string> = {
   '2': 'sus2',
   '4': 'sus4',
 };
+
+// Tonal reads "2" and "4" as other chords, so give it the same names as above.
+const TONAL_SPELLING: Record<string, string> = { '2': 'sus2', '4': 'sus4', '69': '6/9' };
 
 // chords-db spells its slash chords with these bass names.
 const BASS_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'Bb', 'B'];
@@ -183,7 +187,11 @@ export function getPianoChord(symbol: string): PianoChord | null {
   const parsed = parseChordSymbol(symbol);
   if (!parsed) return null;
   // tonal has no German "H" — spell it as the B it is.
-  const chord = getTonalChord(symbol.replace(/^H/, 'B').replace(/\/H/, '/B'));
+  const [main, ...bass] = symbol.replace('6/9', '69').split('/');
+  const root = /^[A-GH][#b]?/.exec(main)![0];
+  const quality = TONAL_SPELLING[parsed.quality] ?? parsed.quality;
+  const spelled = [root + quality, ...bass].join('/');
+  const chord = getTonalChord(spelled.replace(/^H/, 'B').replace(/\/H/, '/B'));
   if (chord.empty) return null;
   const chromas = chord.notes.map(note => chromaOf(note)).filter((n): n is number => n !== null);
   if (chromas.length === 0) return null;

@@ -1,3 +1,5 @@
+import { CHORD_SUFFIX } from '@/lib/chords/chordSyntax';
+
 export const CHORDS = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 
 export const NORMALIZE_MAP: Record<string, string> = {
@@ -21,6 +23,10 @@ export const SHARP_TO_FLAT: Record<string, string> = {
   'A#': 'Bb',
 };
 
+/** A whole chord symbol without a slash bass: root, then suffix. */
+const CHORD_SYMBOL = new RegExp(`^([A-H][#b]?)(${CHORD_SUFFIX})$`);
+
+/** 0 steps keeps the spelling of the sheet. Only German H becomes B. */
 export function transposeChord(chord: string, steps: number, useFlats = false): string {
   if (!chord) return chord;
 
@@ -32,10 +38,11 @@ export function transposeChord(chord: string, steps: number, useFlats = false): 
       .join('/');
   }
 
-  const match = chord.match(/^([A-H][#b]?)(.*)$/);
+  const match = chord.match(CHORD_SYMBOL);
   if (!match) return chord;
 
   const [, root, suffix] = match;
+  if (steps === 0) return (root === 'H' ? 'B' : root) + suffix;
 
   // Normalize flats to sharps for lookup.
   const normalizedRoot = NORMALIZE_MAP[root] || root;
@@ -76,7 +83,28 @@ export const DISPLAY_SCALE = [
   'H',
 ];
 
-const FLAT_NOTES = new Set(['F', 'Bb', 'Eb', 'Ab', 'Db']);
+// Keys without a "b" in the name that use flats. A name with a "b" always does.
+const MAJOR_FLAT_KEYS = new Set(['F']);
+const MINOR_FLAT_KEYS = new Set(['C', 'D', 'F', 'G']);
+
+/** Used when the sheet's tonality is empty or not a key. */
+const DEFAULT_TONALITY = 'C';
+
+/**
+ * The root (as the dropdown lists it) and the suffix of the sheet's tonality.
+ * "am" and " Am" are read as Am. Cb, Fb, E# and B# are not in the list, so
+ * they become the enharmonic note that is.
+ */
+function parseTonality(tonality: string): { root: string; suffix: string } {
+  const trimmed = tonality.trim();
+  const match = (trimmed.charAt(0).toUpperCase() + trimmed.slice(1)).match(/^([A-H][#b]?)(.*)$/);
+  if (!match) return { root: DEFAULT_TONALITY, suffix: '' };
+
+  const [, root, suffix] = match;
+  if (DISPLAY_SCALE.includes(root)) return { root, suffix };
+  const enharmonic = NORMALIZE_MAP[root];
+  return enharmonic ? { root: enharmonic, suffix } : { root: DEFAULT_TONALITY, suffix: '' };
+}
 
 export interface TransposeOption {
   /** Display label, e.g. "D#" or "C (Original)" */
@@ -121,9 +149,9 @@ export function getTransposeOptionForSteps(
  * tonality, mirroring the legacy renderTransposeControls option list.
  */
 export function getTransposeOptions(originalTonality: string): TransposeOption[] {
-  const baseMatch = originalTonality.match(/^([A-H][#b]?)(.*)$/);
-  const baseRoot = baseMatch ? baseMatch[1] : originalTonality;
-  const baseSuffix = baseMatch ? baseMatch[2] : '';
+  const { root: baseRoot, suffix: baseSuffix } = parseTonality(originalTonality);
+  const isMinor = baseSuffix.startsWith('m') && !baseSuffix.startsWith('maj');
+  const flatKeys = isMinor ? MINOR_FLAT_KEYS : MAJOR_FLAT_KEYS;
 
   const normalizedBaseRoot = NORMALIZE_MAP[baseRoot] || baseRoot;
   const baseIndex = CHORDS.indexOf(normalizedBaseRoot);
@@ -137,7 +165,10 @@ export function getTransposeOptions(originalTonality: string): TransposeOption[]
     if (steps < -6) steps += 12;
 
     const isOriginal = steps === 0 && note === baseRoot;
-    const useFlats = note.includes('b') || FLAT_NOTES.has(note);
+    // The enharmonic twin of the original key (D# for Eb) is one octave up, not
+    // 0 steps: the user selects it to get the other spelling.
+    if (steps === 0 && !isOriginal) steps = 12;
+    const useFlats = note.includes('b') || flatKeys.has(note);
     const tonalityName = `${note}${baseSuffix}`;
 
     return {
