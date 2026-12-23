@@ -59,7 +59,8 @@ function splitSubstitutionSpan(span: WordSpan, word: string, lowerText: string):
 export function HighlightedText({ text, query }: HighlightedTextProps) {
   const words = queryWords(query);
   const rawQuery = query.trim().toLowerCase();
-  if (words.length === 0 && !rawQuery) return <>{text}</>;
+  // No complete word yet: search shows all songs, so there is nothing to mark.
+  if (words.length === 0) return <>{text}</>;
 
   const lower = text.toLowerCase();
   const rawSpans = words.flatMap(word => {

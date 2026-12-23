@@ -228,7 +228,8 @@ export function searchSongs(
   query: string,
   contextFor: (song: Song) => SongSearchContext = () => ({})
 ): Song[] {
-  if (!query.trim()) return songs;
+  // No complete word yet (empty query, or a first letter): nothing to filter by.
+  if (queryWords(query).length === 0) return songs;
 
   return songs
     .map(song => ({ song, match: searchMatch(song, query, contextFor(song)) }))
