@@ -63,6 +63,10 @@ export function downloadSetlistsAsFile(setlists: Setlist[], extras: SetlistBundl
   URL.revokeObjectURL(url);
 }
 
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
 function parseSetlistEntry(
   raw: Record<string, unknown>
 ): { name: string; songs: SetlistSongEntry[] } | null {
@@ -97,7 +101,8 @@ export async function parseSetlistsFile(file: File): Promise<ParsedSetlistsFile>
   const text = await file.text();
   // Parsed as fully untrusted data — nothing here is assumed to already
   // match either shape until each field is checked below.
-  const parsed = JSON.parse(text) as Record<string, unknown>;
+  const parsed: unknown = JSON.parse(text);
+  if (!isPlainObject(parsed)) throw new Error('not a setlist file');
 
   if (Array.isArray(parsed.setlists)) {
     const entries = (parsed.setlists as unknown[])
@@ -109,13 +114,13 @@ export async function parseSetlistsFile(file: File): Promise<ParsedSetlistsFile>
     if (entries.length === 0) throw new Error('no setlists found in file');
     return {
       setlists: entries,
-      ...(parsed.lineNotes && typeof parsed.lineNotes === 'object'
+      ...(isPlainObject(parsed.lineNotes)
         ? { lineNotes: parsed.lineNotes as Record<string, Record<string, string>> }
         : {}),
-      ...(parsed.tonalityPrefs && typeof parsed.tonalityPrefs === 'object'
+      ...(isPlainObject(parsed.tonalityPrefs)
         ? { tonalityPrefs: parsed.tonalityPrefs as Record<string, string> }
         : {}),
-      ...(parsed.metronomePresets && typeof parsed.metronomePresets === 'object'
+      ...(isPlainObject(parsed.metronomePresets)
         ? { metronomePresets: parsed.metronomePresets as Record<string, MetronomePreset> }
         : {}),
     };

@@ -89,7 +89,7 @@ flowchart TB
         sheets[sheets/<br/>gviz, songsCache]
         google[google/<br/>auth, drive, sheetsWrite, sheetId]
         songsLib[songs/<br/>search, sortAndFilter, effectivePins, songNumber]
-        chordsLib[chords/<br/>parseLine, transpose, chordDiagrams]
+        chordsLib[chords/<br/>parseLine, transpose, chordSyntax, chordDiagrams]
         stores[Local stores<br/>favorites, pins, groups, setlists,<br/>keyPrefs, lineNotes, metronomePresets,<br/>displayConfig, appPreferences, chordPositions]
         transfer[Backup and transfer<br/>settingsBackupFormat, songSettingsTransfer,<br/>setlistFileTransfer, deepMerge]
     end

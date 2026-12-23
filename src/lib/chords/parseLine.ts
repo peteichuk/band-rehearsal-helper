@@ -1,11 +1,10 @@
-const CHORD_SOURCE =
-  '(^|\\s)([A-GH][#b]?(?:m|maj|dim|aug|sus\\d?|[2456789]|11|13)*(?:\\/[A-GH][#b]?(?:m|maj|dim|aug|sus\\d?|[2456789]|11|13)*)*)(?=\\s|$)';
+import { CHORD_SUFFIX } from '@/lib/chords/chordSyntax';
 
-// `matchAll` requires (and internally clones) a `g`-flagged regex, while `.test()`
-// mutates `lastIndex` on whatever regex it's called with. Keeping separate instances
-// per call site avoids the two use sites corrupting each other's scan position.
-const CHORD_PATTERN_GLOBAL = new RegExp(CHORD_SOURCE, 'g');
-const CHORD_PATTERN_TEST = new RegExp(CHORD_SOURCE);
+const CHORD = `[A-GH][#b]?${CHORD_SUFFIX}`;
+// A chord stands between spaces or line ends. Parentheses around it are text.
+const CHORD_SOURCE = `(^\\(?|\\s\\(?)(${CHORD}(?:\\/${CHORD})*)(?=\\)?(?:\\s|$))`;
+
+const CHORD_PATTERN = new RegExp(CHORD_SOURCE, 'g');
 
 export type LineSegment = { type: 'text'; value: string } | { type: 'chord'; value: string };
 
@@ -14,9 +13,13 @@ export function splitLineIntoSegments(line: string): LineSegment[] {
   const segments: LineSegment[] = [];
   let lastIndex = 0;
 
-  for (const match of line.matchAll(CHORD_PATTERN_GLOBAL)) {
+  for (const match of line.matchAll(CHORD_PATTERN)) {
     const [full, leading, chord] = match;
     const matchStart = match.index ?? 0;
+    // "A)" is a list marker: a ")" counts only when a "(" is still open.
+    const before = line.slice(0, matchStart + leading.length);
+    const isOpen = before.lastIndexOf('(') > before.lastIndexOf(')');
+    if (line[matchStart + full.length] === ')' && !isOpen) continue;
 
     const textBefore = line.slice(lastIndex, matchStart) + leading;
     if (textBefore) segments.push({ type: 'text', value: textBefore });
@@ -32,7 +35,7 @@ export function splitLineIntoSegments(line: string): LineSegment[] {
 }
 
 export function isChordLine(line: string): boolean {
-  return CHORD_PATTERN_TEST.test(line);
+  return splitLineIntoSegments(line).some(segment => segment.type === 'chord');
 }
 
 export interface SongSection {

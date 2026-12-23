@@ -10,9 +10,22 @@ Read `ARCHITECTURE.md` (codebase map, store pattern, Settings wiring) before a c
 - `npx tsc --noEmit -p .` after non-trivial changes (TypeScript strict).
 - `npm run check:locales`, `npm run check:static-i18n`, `npm run check:seo` —
   the checks the `app-i18n`, `static-i18n` and `seo` skills run.
-- No lint script and no test suite; write tests only when the user explicitly
-  asks.
+- `npm test` (Vitest, one run), `npm run test:watch`. No lint script.
 - Prettier runs via `lint-staged`/Husky on commit; `npm run format` if unsure.
+
+## Testing: test-first for logic
+
+For each logic change in `src/lib`:
+
+1. Write the spec: one line for each behaviour.
+2. Write a test that fails. Take the expected value from the spec or from music
+   theory, not from the output of the code.
+3. Write the smallest code that passes.
+4. Refactor. The tests stay green.
+
+A bug fix starts with a regression test that fails. A test file is next to its
+source file (`transpose.ts`, `transpose.test.ts`). The default environment is
+Node; a file that needs the DOM starts with `// @vitest-environment jsdom`.
 
 ## Critical: `docs/` is the deployed site, and it's committed
 
@@ -60,7 +73,6 @@ this way, so delegate without being asked:
 
 `grill-me`, `grilling`, `diagnosing-bugs` and `writing-for-agents` in
 `.claude/skills/` are copied unchanged from `mattpocock/skills` (MIT, commit
-`1fffdf0`). This file wins where they disagree: in `diagnosing-bugs`, keep the
-reproduction script as a throwaway outside the repo instead of adding a
-regression test. In `grilling`, look facts up yourself; use a sub-agent only for
-a large search that is separate from the interview.
+`1fffdf0`). This file wins where they disagree: in `grilling`, look facts up
+yourself; use a sub-agent only for a large search that is separate from the
+interview.
