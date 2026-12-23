@@ -68,3 +68,58 @@ describe('splitIntoSections', () => {
     ]);
   });
 });
+
+describe('more chord spellings in a line', () => {
+  it.each(['CM7', 'Cmin', 'Cmin7', 'C-7', 'C+', 'C°', 'C(add9)', 'C7(b9)'])('finds %s', chord => {
+    expect(chordsOf(`${chord} G`)).toEqual([chord, 'G']);
+    expect(chordsOf(`G ${chord}`)).toEqual(['G', chord]);
+    expect(isChordLine(chord)).toBe(true);
+  });
+
+  it.each(['F#min7', 'Ebmin', 'Bb-7', 'F#+', 'Bb°', 'HM7', 'H7(b9)'])(
+    'finds %s with an accidental or German H',
+    chord => {
+      expect(chordsOf(`${chord} G`)).toEqual([chord, 'G']);
+    }
+  );
+
+  it.each([
+    ['Cmin7/Bb', ['Cmin7/Bb']],
+    ['C-7/G', ['C-7/G']],
+    ['C(add9)/E', ['C(add9)/E']],
+    ['(Cmin)', ['Cmin']],
+    ['(C+)', ['C+']],
+    ['(C(add9))', ['C(add9)']],
+    ['(C7(b9)) G', ['C7(b9)', 'G']],
+    ['(Cmin C°)', ['Cmin', 'C°']],
+  ])('finds the chords in the slash or bracket line "%s"', (line, expected) => {
+    expect(chordsOf(line)).toEqual(expected);
+    expect(
+      splitLineIntoSegments(line)
+        .map(segment => segment.value)
+        .join('')
+    ).toBe(line);
+  });
+
+  it.each([
+    'CM',
+    'AM',
+    'PM',
+    'Meet at 10 AM',
+    'A- men',
+    'E- ven',
+    'C-',
+    'Admin',
+    'Amen',
+    'E-mail',
+    'C++',
+    'C+1',
+    '20 °C',
+    'C(hello)',
+    'C()',
+    'A) куплет',
+  ])('finds no chord in the text "%s"', line => {
+    expect(chordsOf(line)).toEqual([]);
+    expect(isChordLine(line)).toBe(false);
+  });
+});

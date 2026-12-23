@@ -234,3 +234,45 @@ describe('the enharmonic twin of the original key', () => {
     expect(transposeChord(chord, option.steps, option.useFlats)).toBe(expected);
   });
 });
+
+describe('more chord spellings in transposition', () => {
+  it.each([
+    ['CM7', 2, false, 'DM7'],
+    ['Cmin', 2, false, 'Dmin'],
+    ['Cmin7', 1, true, 'Dbmin7'],
+    ['C-7', 2, false, 'D-7'],
+    ['C+', 2, false, 'D+'],
+    ['C°', 2, false, 'D°'],
+    ['C(add9)', 2, false, 'D(add9)'],
+    ['C7(b9)', 2, false, 'D7(b9)'],
+    ['Cmin7/Bb', 2, false, 'Dmin7/C'],
+    ['HM7', 1, false, 'CM7'],
+  ])('moves %s by %i and keeps the suffix', (chord, steps, useFlats, expected) => {
+    expect(transposeChord(chord, steps, useFlats)).toBe(expected);
+  });
+
+  it.each([
+    ['Bbmin7', 'Bbmin7'],
+    ['A#°', 'A#°'],
+    ['Db(add9)', 'Db(add9)'],
+    ['C-7/Bb', 'C-7/Bb'],
+    ['HM7', 'BM7'],
+    ['Hmin', 'Bmin'],
+  ])('at 0 steps writes %s as %s', (chord, expected) => {
+    expect(transposeChord(chord, 0)).toBe(expected);
+  });
+
+  it.each(['CM', 'C-', 'C++', 'C(hello)', 'Admin'])('returns the text "%s" unchanged', text => {
+    expect(transposeChord(text, 2)).toBe(text);
+  });
+
+  it.each([
+    ['Bmin7', 'Hmin7'],
+    ['Bb-7', 'B-7'],
+    ['BM7', 'HM7'],
+    ['B(add9)', 'H(add9)'],
+    ['Bb7(b9)', 'B7(b9)'],
+  ])('writes %s as %s in german notation', (chord, expected) => {
+    expect(formatChordNotation(chord, 'german')).toBe(expected);
+  });
+});

@@ -123,3 +123,39 @@ describe('getPianoChord', () => {
     expect(getPianoChord(symbol)).toBeNull();
   });
 });
+
+describe('more chord spellings in diagrams', () => {
+  // [new spelling, known spelling, notes, notes that a guitar shape must have]
+  const SPELLINGS: [string, string, number[], number[]][] = [
+    ['CM7', 'Cmaj7', [0, 4, 7, 11], [4, 11]],
+    ['Cmin', 'Cm', [0, 3, 7], [0, 3]],
+    ['Cmin7', 'Cm7', [0, 3, 7, 10], [3, 10]],
+    ['C-7', 'Cm7', [0, 3, 7, 10], [3, 10]],
+    ['C+', 'Caug', [0, 4, 8], [4, 8]],
+    ['C°', 'Cdim', [0, 3, 6], [3, 6]],
+    ['C(add9)', 'Cadd9', [0, 2, 4, 7], [2, 4]],
+    ['C7(b9)', 'C7b9', [0, 1, 4, 7, 10], [1, 4, 10]],
+  ];
+
+  it.each(SPELLINGS)('gives %s the guitar shapes of %s', (symbol, known, notes, required) => {
+    const positions = findFretboardPositions(guitar, symbol);
+    expect(positions.length).toBeGreaterThan(0);
+    expect(positions).toEqual(findFretboardPositions(guitar, known));
+    for (const position of positions) {
+      const heard = sounded(position);
+      expect(notes).toEqual(expect.arrayContaining(heard));
+      expect(heard).toEqual(expect.arrayContaining(required));
+    }
+  });
+
+  it('gives Cmin/G a guitar shape with G on the lowest string', () => {
+    const positions = findFretboardPositions(guitar, 'Cmin/G');
+    expect(positions.length).toBeGreaterThan(0);
+    expect(positions).toEqual(findFretboardPositions(guitar, 'Cm/G'));
+    for (const position of positions) expect(sounded(position)[0]).toBe(7);
+  });
+
+  it.each(SPELLINGS)('gives %s the piano notes of %s', (symbol, _, notes) => {
+    expect(sorted(getPianoChord(symbol)?.chromas ?? [])).toEqual(sorted(notes));
+  });
+});
