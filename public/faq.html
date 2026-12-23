@@ -541,21 +541,15 @@
 
         <details class="faq-item">
           <summary>
-            What's the difference between Pinned songs and Favorites?
+            What is the Wishlist?
             <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
           </summary>
           <div class="faq-answer">
             <p>
-              <strong>Pinned</strong> songs (<code>PinedByDefault</code> in the sheet) are pinned to
-              the top of the list for everyone. Anyone can locally pin/unpin any song too — that only
-              changes the order for you, it's never written back to the sheet.
-              <code>SortingPriority</code> controls the order among pinned songs (lower first);
-              unpinned songs stay alphabetical.
+              Your own list of songs to keep close. Tap the heart on a song in the list or on its page. The <strong>Wishlist</strong> page (in the bottom bar on a phone, in the sidebar on a larger screen) shows these songs, newest first. Tap the heart again to remove a song.
             </p>
             <p>
-              <strong>Favorites</strong> are your own locally starred songs. Once you star anything,
-              the prev/next buttons on a song page cycle through your favorites instead of the
-              pinned list.
+              Previous / Next on a song page go through the list you opened the song from: the Wishlist, a setlist, or, from the song list, all songs A to Z. The Wishlist stays on your device, separately for each sheet, and Settings → Backup can export it.
             </p>
           </div>
         </details>
@@ -594,8 +588,7 @@
           </summary>
           <div class="faq-answer">
             <p>
-              If a song's row in the sheet has a <code>YouTube</code>, <code>Chordify</code>, or
-              <code>Holychords</code> link, the app shows a quick shortcut to it on that song's page.
+              If a song's row in the sheet has a <code>YouTube</code>, <code>Chordify</code>, or <code>Holychords</code> link, you find a shortcut to it in the <strong>⋮</strong> menu of that song's page.
             </p>
           </div>
         </details>
@@ -607,10 +600,7 @@
           </summary>
           <div class="faq-answer">
             <p>
-              Sign in with Google from the app. If your account has edit access to the connected
-              sheet, an "Add Song" button and a per-song edit (pencil) icon appear, letting you
-              create and update songs without opening the spreadsheet. Deleting a song from the UI
-              isn't implemented yet — do that directly in the sheet for now.
+              Sign in with Google from the app: at the bottom of the sidebar, or in <strong>More</strong> on a phone. If your account has edit access to the connected sheet, you can add a song with the <strong>+</strong> button (<strong>Add Song</strong> on a wide screen) and change one with <strong>Edit song</strong> in its <strong>⋮</strong> menu, without opening the spreadsheet. Deleting a song from the UI isn't implemented yet — do that directly in the sheet for now.
             </p>
           </div>
         </details>
@@ -718,14 +708,14 @@
           <div class="faq-answer">
             <p>
               A stripped-down stage view of a song, with controls big enough to hit by touch mid-song. Open a
-              song and tap the green masks button in the header, next to the metronome (it's disabled outside a
-              song). The header, the song's own buttons and menus, and note editing are tucked away; the lyrics
+              song and tap <strong>Play mode</strong> in the bar at the bottom. The header, the song's own buttons and menus, and note editing are tucked away; the lyrics
               and chords get the whole screen. Chord lines are always shown, even if you normally hide them.
             </p>
             <p>
               Tap the song to show or hide the control bar at the bottom — it opens when you enter, and hides
               itself after a few seconds. The <strong>✕</strong> in the bar leaves Play mode (and stops the
-              metronome if it was running).
+              metronome if it was running). The browser's Back button does nothing in Play mode, so you can't leave a
+              song by accident.
             </p>
           </div>
         </details>
@@ -797,10 +787,7 @@
           </summary>
           <div class="faq-answer">
             <p>
-              Your own local playlists built from any songs in the catalog, switchable from the
-              bottom tab bar (Library/Setlists). Open a setlist to browse, add, or remove songs;
-              opening a song from inside one makes prev/next cycle that setlist's order instead of
-              your favorites, and the song is numbered by its place in it (<code>№3/12</code>; no numbers for a one-song setlist). New songs are always appended at the end.
+              Your own local playlists built from any songs in the catalog. Open them with <strong>Setlists</strong> in the bottom bar on a phone, or in the sidebar on a larger screen. Open a setlist to browse its songs, add more with the <strong>+</strong> button, or use <strong>Bulk edit</strong> to remove several at once (they stay in the sheet). A song opened from a setlist makes Previous / Next follow the setlist's order, and is numbered by its place in it (<code>№3/12</code>; no numbers for a one-song setlist). New songs are always appended at the end.
             </p>
           </div>
         </details>
@@ -826,8 +813,8 @@
           </summary>
           <div class="faq-answer">
             <p>
-              Share a single setlist via its row's icon, or select several from the Setlists page
-              (Export → checkboxes → Export) to bundle them into one file — optionally including
+              Share a single setlist with <strong>Share setlist</strong> in its <strong>⋮</strong> menu, or select several with
+              <strong>Export setlists</strong> (tick them, then Export) to bundle them into one file — optionally including
               Line/label notes, Tonality/Capo choices, and Metronome presets for just those songs.
             </p>
             <p>
@@ -861,7 +848,7 @@
           </summary>
           <div class="faq-answer">
             <p>
-              Yes, from Settings — export Favorites, Pinned overrides, Tags, Tonality/Capo choices,
+              Yes, from Settings — export your Wishlist, Tags, Tonality/Capo choices,
               Line notes, Setlists, Appearance defaults, and Metronome presets as a single JSON file,
               choosing exactly which categories to include. Importing only lets you enable categories
               the file actually contains, and merges with what you already have rather than
@@ -882,7 +869,7 @@
           </summary>
           <div class="faq-answer">
             <p>
-              Not yet — Favorites, Pins, Setlists, Notes, and Appearance are stored per device and per
+              Not yet — Wishlist, Setlists, Notes, and Appearance are stored per device and per
               sheet in your browser's local storage. Use Settings → Backup to export from one device and
               import on another in the meantime. Automatic multi-device sync is on the
               <a href="https://github.com/peteichuk/band-rehearsal-helper#-roadmap">roadmap</a>.
@@ -897,8 +884,8 @@
           </summary>
           <div class="faq-answer">
             <p>
-              Yes. Save as many Google Sheets as you like on a device, and switch between them from
-              the menu. Each sheet keeps its own Favorites, Pins, labels, Setlists, Tonality/Capo
+              Yes. Save as many Google Sheets as you like on a device, and switch between them with
+              the sheet switcher (in the header on a phone, at the top of the sidebar on a larger screen). Each sheet keeps its own Wishlist, labels, Setlists, Tonality/Capo
               choices, line notes, Metronome presets, chord positions and song layout on that
               device, so every band gets its own songbook.
             </p>
@@ -923,7 +910,7 @@
           <div class="faq-answer">
             <p>
               Yes — tap any chord in a song to open its fingering diagram (pick the instrument, or turn diagrams
-              off, in Settings). Supported: guitar (standard, Drop D or DADGAD tuning), ukulele, mandolin, banjo,
+              off, in the song's settings or in Settings). Supported: guitar (standard, Drop D or DADGAD tuning), ukulele, mandolin, banjo,
               bass (4 or 5 strings) and piano. You can also list every chord of the song as diagrams
               below it, or show a small diagram right next to each chord, with an adjustable size. In Play mode,
               tapping a chord doesn't open a diagram — a tap there just shows or hides the control bar.
@@ -977,11 +964,10 @@
           </summary>
           <div class="faq-answer">
             <p>
-              Yes — Settings lets you set a preferred font size and column layout (e.g. split a song
-              into Verse/Chorus columns), remembered separately for portrait and landscape, with a
-              live preview. You can also toggle chords or lyrics off entirely for a cleaner view.
-              Zooming or changing columns on one song's own page only overrides that song, leaving
-              your global default untouched.
+              Yes. The <strong>Settings</strong> button on a song page changes the text size, the columns, and which lines show (chords, lyrics or both). Settings → Appearance sets the default size and columns, separately for portrait and landscape, with a live preview. A change on one song's page only overrides that song. Pinch zoom is off; use the text size buttons.
+            </p>
+            <p>
+              When a long line wraps, each chord stays above its word.
             </p>
           </div>
         </details>
@@ -993,8 +979,7 @@
           </summary>
           <div class="faq-answer">
             <p>
-              Yes, it follows your OS light/dark theme setting automatically — handy on a dim stage
-              or in a bright room.
+              Yes, by default it follows your device's light or dark theme — handy on a dim stage or in a bright room. You can also pick Light or Dark in Settings → Appearance.
             </p>
           </div>
         </details>
@@ -1007,7 +992,7 @@
           <div class="faq-answer">
             <p>
               English, Українська, Polski, 日本語, Español, Português (Brasil), हिन्दी, বাংলা, العربية, and עברית —
-              defaults to your browser/OS language, switchable anytime from Settings → Language.
+              defaults to your browser/OS language, switchable anytime in Settings → Appearance.
               Only the app's own UI chrome is translated; your song content (lyrics, titles, tags)
               always stays exactly as entered in the sheet.
             </p>
@@ -1025,8 +1010,7 @@
           </summary>
           <div class="faq-answer">
             <p>
-              Yes — there are clean print styles for a paper copy, and a Share option for a specific
-              song or a filtered list.
+              Yes. <strong>Print</strong> is in the song's settings, and the paper copy is black on white. <strong>Share</strong> is in the <strong>⋮</strong> menu of a song; to share the list you see, use Share in the sidebar, or in <strong>More</strong> on a phone.
             </p>
           </div>
         </details>
@@ -1042,7 +1026,7 @@
           </summary>
           <div class="faq-answer">
             <p>
-              There's no backend database — everything local (favorites, pins, notes, setlists,
+              There's no backend database — everything local (wishlist, notes, setlists,
               preferences) stays only in your own browser, on your own device. Full details,
               including exactly what Google Sign-In requests and why, are in the
               <a href="privacy.html">Privacy Policy</a>.
