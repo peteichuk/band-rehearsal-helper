@@ -148,11 +148,17 @@ describe('more chord spellings in diagrams', () => {
     }
   });
 
-  it('gives Cmin/G a guitar shape with G on the lowest string', () => {
+  it('gives Amin/E a guitar shape with E on the lowest string', () => {
+    const positions = findFretboardPositions(guitar, 'Amin/E');
+    expect(positions.length).toBeGreaterThan(0);
+    expect(positions).toEqual(findFretboardPositions(guitar, 'Am/E'));
+    for (const position of positions) expect(sounded(position)[0]).toBe(4);
+  });
+
+  it('gives Cmin/G the plain Cm shapes, because there is no slash shape', () => {
     const positions = findFretboardPositions(guitar, 'Cmin/G');
     expect(positions.length).toBeGreaterThan(0);
-    expect(positions).toEqual(findFretboardPositions(guitar, 'Cm/G'));
-    for (const position of positions) expect(sounded(position)[0]).toBe(7);
+    expect(positions).toEqual(findFretboardPositions(guitar, 'Cm'));
   });
 
   it.each(SPELLINGS)('gives %s the piano notes of %s', (symbol, _, notes) => {

@@ -92,6 +92,7 @@ describe('more chord spellings in a line', () => {
     ['(C(add9))', ['C(add9)']],
     ['(C7(b9)) G', ['C7(b9)', 'G']],
     ['(Cmin C°)', ['Cmin', 'C°']],
+    ['(C7(b9) G)', ['C7(b9)', 'G']],
   ])('finds the chords in the slash or bracket line "%s"', (line, expected) => {
     expect(chordsOf(line)).toEqual(expected);
     expect(

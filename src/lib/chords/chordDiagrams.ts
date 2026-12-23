@@ -122,7 +122,16 @@ const QUALITY_TO_SUFFIX: Record<string, string> = {
   sus: 'sus4',
   '2': 'sus2',
   '4': 'sus4',
+  M7: 'maj7',
+  min: 'minor',
+  min7: 'm7',
+  '-7': 'm7',
+  '+': 'aug',
+  '°': 'dim',
 };
+
+/** "(add9)" and "7(b9)" are the same chords as "add9" and "7b9". */
+const withoutParentheses = (quality: string) => quality.replace(/[()]/g, '');
 
 // Tonal reads "2" and "4" as other chords, so give it the same names as above.
 const TONAL_SPELLING: Record<string, string> = { '2': 'sus2', '4': 'sus4', '69': '6/9' };
@@ -151,7 +160,8 @@ export function findFretboardPositions(db: FretboardDb, symbol: string): Fretboa
   if (!parsed) return [];
   const dbKey = CHROMA_TO_DB_KEYS[parsed.rootChroma].find(key => key in db.chords);
   if (!dbKey) return [];
-  const suffix = QUALITY_TO_SUFFIX[parsed.quality] ?? parsed.quality;
+  const plain = withoutParentheses(parsed.quality);
+  const suffix = QUALITY_TO_SUFFIX[plain] ?? plain;
   const entries = db.chords[dbKey];
   const find = (wanted: string) => entries.find(entry => entry.suffix === wanted);
 
@@ -189,7 +199,8 @@ export function getPianoChord(symbol: string): PianoChord | null {
   // tonal has no German "H" — spell it as the B it is.
   const [main, ...bass] = symbol.replace('6/9', '69').split('/');
   const root = /^[A-GH][#b]?/.exec(main)![0];
-  const quality = TONAL_SPELLING[parsed.quality] ?? parsed.quality;
+  const plain = withoutParentheses(parsed.quality);
+  const quality = TONAL_SPELLING[plain] ?? plain;
   const spelled = [root + quality, ...bass].join('/');
   const chord = getTonalChord(spelled.replace(/^H/, 'B').replace(/\/H/, '/B'));
   if (chord.empty) return null;
