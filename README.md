@@ -118,6 +118,20 @@ Because GitHub Pages serves the `docs/` folder directly from this repo, **the co
 
 If you skip the build step, the live site on GitHub Pages will keep serving the old version even though `src/` has changed.
 
+## 🧪 Testing
+
+The tests use [Vitest](https://vitest.dev/). Each test file is next to its source file in `src/`.
+
+```bash
+npm test            # one run
+npm run test:watch  # run again after each change
+npx tsc -b          # type check, test files included
+```
+
+The default environment is Node. A test file that needs the DOM starts with `// @vitest-environment jsdom`.
+
+For a logic change in `src/lib`, write the test before the code. A bug fix starts with a test that fails. GitHub Actions runs the type check and the tests on each push and pull request. It does not build or deploy.
+
 ## 🤝 Contributing
 
 Contributions are welcome! If you have ideas for new features or improvements:
@@ -138,6 +152,8 @@ Contributions are welcome! If you have ideas for new features or improvements:
 | `npm run dev`                                  | Starts the Vite development server with hot reload.                                                                  |
 | `npm run build`                                | Type-checks the project and builds the production bundle into `docs/`.                                               |
 | `npm run preview`                              | Serves the production build from `docs/` locally, for a final sanity check.                                          |
+| `npm test`                                     | Runs the tests one time.                                                                                             |
+| `npm run test:watch`                           | Runs the tests again after each change.                                                                              |
 | `npm run format`                               | Formats the codebase with Prettier.                                                                                  |
 | `npm run format:check`                         | Checks formatting without writing changes.                                                                           |
 | `npm run check:locales`                        | Checks that all `src/locales/*.json` files have the same keys in the same order.                                     |
