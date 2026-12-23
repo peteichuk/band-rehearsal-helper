@@ -14,10 +14,15 @@
  */
 export const NEUTRAL_ICON_BUTTON_CLASS =
   'shrink-0 flex items-center justify-center rounded border transition-colors ' +
-  'bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 ' +
-  'hover:bg-blue-100 dark:hover:bg-input/50';
+  'bg-background border-border ' +
+  'hover:bg-accent';
 
 /** Toggled-on state (an open filter/controls panel): solid accent, no border. */
 export const ACTIVE_ICON_BUTTON_CLASS =
   'shrink-0 flex items-center justify-center rounded border border-transparent transition-colors ' +
-  'bg-blue-700 dark:bg-blue-600 text-white hover:bg-blue-800 dark:hover:bg-blue-700';
+  'bg-primary text-primary-foreground hover:bg-primary/90';
+
+/** A quiet icon button with no border: the "⋮" and the heart at the end of a song row. */
+export const ROW_ICON_BUTTON_CLASS =
+  'shrink-0 p-2.5 flex items-center justify-center rounded text-muted-foreground ' +
+  'hover:text-gray-700 dark:hover:text-gray-200 hover:bg-black/5 dark:hover:bg-white/10';

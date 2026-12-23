@@ -58,6 +58,10 @@ export interface AppPreferences {
   hideChordLine: boolean;
   /** How the note B is spelled in displayed chords — see ChordNotation. */
   chordNotation: ChordNotation;
+  /** The choice of the user for the sidebar. `null`: the screen width decides. */
+  sidebarCollapsed: boolean | null;
+  /** Whether the settings panel at the side of a song is folded away (wide screens). */
+  songInspectorCollapsed: boolean;
 }
 
 const STORAGE_KEY = 'appPreferences';
@@ -85,6 +89,8 @@ const DEFAULT_PREFERENCES: AppPreferences = {
   hideTextLine: false,
   hideChordLine: false,
   chordNotation: 'american',
+  sidebarCollapsed: null,
+  songInspectorCollapsed: false,
 };
 
 type Listener = () => void;
@@ -271,6 +277,14 @@ export function setHideTextLine(hideTextLine: boolean) {
 
 export function setChordNotation(chordNotation: ChordNotation) {
   update({ chordNotation });
+}
+
+export function setSidebarCollapsed(sidebarCollapsed: boolean) {
+  update({ sidebarCollapsed });
+}
+
+export function setSongInspectorCollapsed(songInspectorCollapsed: boolean) {
+  update({ songInspectorCollapsed });
 }
 
 export function setHideChordLine(hideChordLine: boolean) {

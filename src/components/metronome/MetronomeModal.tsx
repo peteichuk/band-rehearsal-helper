@@ -81,7 +81,7 @@ export function MetronomeModal({
       >
         <DialogTitle className="ps-10 text-center">{t('Metronome')}</DialogTitle>
 
-        <div className="flex flex-col gap-4 min-h-0 overflow-y-auto">
+        <div className="flex flex-col gap-4 min-h-0 overflow-y-auto -m-1 p-1">
           <MetronomePanel
             key={panelKey}
             bpm={resolvedBpm}

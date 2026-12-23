@@ -245,13 +245,13 @@ export function SettingsBackupSection({ tableId }: { tableId: string | null }) {
     <div>
       {backupStep.kind === 'idle' && (
         <>
-          <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">
+          <p className="text-xs text-muted-foreground mb-2">
             {t(
               'Export picks which categories to include; import reads the file first and only lets you bring in what it actually contains.'
             )}
           </p>
           {tableId && (
-            <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">
+            <p className="text-xs text-muted-foreground mb-2">
               {t('Current sheet:')} <bdi>{displayName(currentSheet)}</bdi>
             </p>
           )}
@@ -269,8 +269,8 @@ export function SettingsBackupSection({ tableId }: { tableId: string | null }) {
       )}
 
       {(backupStep.kind === 'export' || backupStep.kind === 'import') && (
-        <div className="rounded border border-gray-200 dark:border-gray-700 p-2">
-          <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">
+        <div className="rounded border border-border-subtle p-2">
+          <p className="text-xs text-muted-foreground mb-2">
             {backupStep.kind === 'export'
               ? t('Choose what to include in the exported file:')
               : t("Choose what to bring in — greyed-out categories aren't in this file:")}
@@ -278,7 +278,7 @@ export function SettingsBackupSection({ tableId }: { tableId: string | null }) {
           {backupStep.kind === 'export' && (
             <fieldset className="mb-3 space-y-1">
               <legend className="sr-only">{t('Which sheets')}</legend>
-              <label className="flex items-center gap-1.5 text-xs text-gray-700 dark:text-gray-300">
+              <label className="flex items-center gap-1.5 text-xs text-foreground">
                 <input
                   type="radio"
                   name="backup-export-scope"
@@ -290,7 +290,7 @@ export function SettingsBackupSection({ tableId }: { tableId: string | null }) {
                   {t('This sheet:')} <bdi>{displayName(currentSheet)}</bdi>
                 </span>
               </label>
-              <label className="flex items-center gap-1.5 text-xs text-gray-700 dark:text-gray-300">
+              <label className="flex items-center gap-1.5 text-xs text-foreground">
                 <input
                   type="radio"
                   name="backup-export-scope"
@@ -304,7 +304,7 @@ export function SettingsBackupSection({ tableId }: { tableId: string | null }) {
             </fieldset>
           )}
           {backupStep.kind === 'import' && validSheetsOf(backupStep.parsed) && (
-            <p className="text-xs text-gray-700 dark:text-gray-300 mb-2">
+            <p className="text-xs text-foreground mb-2">
               {t(
                 'This file has the data of {{count}} sheet(s). The data of each sheet goes to that sheet.',
                 { count: validSheetsOf(backupStep.parsed)?.length ?? 0 }
@@ -312,7 +312,7 @@ export function SettingsBackupSection({ tableId }: { tableId: string | null }) {
             </p>
           )}
           {backupStep.kind === 'import' && !validSheetsOf(backupStep.parsed) && (
-            <div className="text-xs text-gray-700 dark:text-gray-300 mb-2 space-y-0.5">
+            <div className="text-xs text-foreground mb-2 space-y-0.5">
               {/* One set of data: it goes to the current sheet, not to the sheet in the file. */}
               <p>
                 {t('Current sheet:')} <bdi className="font-medium">{displayName(currentSheet)}</bdi>
@@ -333,7 +333,7 @@ export function SettingsBackupSection({ tableId }: { tableId: string | null }) {
               return (
                 <label
                   key={key}
-                  className={`flex items-center gap-1.5 text-xs ${disabled ? 'text-gray-400 dark:text-gray-600' : 'text-gray-700 dark:text-gray-300'}`}
+                  className={`flex items-center gap-1.5 text-xs ${disabled ? 'text-muted-foreground' : 'text-foreground'}`}
                 >
                   <input
                     type="checkbox"

@@ -1,10 +1,11 @@
 import { registerScopedStore, scopedKey } from '@/lib/storageScope';
 
+// The wishlist was "favorites" before. The key stays, so no data is lost.
 const STORAGE_KEY = 'localFavorites' as const;
 
 type Listener = () => void;
 
-function loadFavorites(): Set<string> {
+function loadWishlist(): Set<string> {
   try {
     const raw = localStorage.getItem(scopedKey(STORAGE_KEY));
     return new Set(raw ? (JSON.parse(raw) as string[]) : []);
@@ -13,55 +14,59 @@ function loadFavorites(): Set<string> {
   }
 }
 
-let favorites = loadFavorites();
+let wishlist = loadWishlist();
 const listeners = new Set<Listener>();
 
-// Another sheet is open: show its favorites.
+// Another sheet is open: show its wishlist.
 registerScopedStore(() => {
-  favorites = loadFavorites();
+  wishlist = loadWishlist();
   listeners.forEach(listener => listener());
 });
 
 function persist() {
   try {
-    localStorage.setItem(scopedKey(STORAGE_KEY), JSON.stringify(Array.from(favorites)));
+    localStorage.setItem(scopedKey(STORAGE_KEY), JSON.stringify(Array.from(wishlist)));
   } catch {
     // ignore (e.g. storage disabled/full)
   }
   listeners.forEach(listener => listener());
 }
 
-export function toggleLocalFavorite(name: string) {
+export function toggleWishlist(name: string) {
   // Build a new Set rather than mutating in place — useSyncExternalStore
   // compares snapshots by reference, so an in-place mutation wouldn't be
   // seen as a change and the UI would silently fail to re-render.
-  const next = new Set(favorites);
+  const next = new Set(wishlist);
   if (next.has(name)) next.delete(name);
   else next.add(name);
-  favorites = next;
+  wishlist = next;
   persist();
 }
 
-export function getLocalFavorites(): string[] {
-  return Array.from(favorites);
+export function getWishlist(): string[] {
+  return Array.from(wishlist);
 }
 
-export function setLocalFavorites(names: string[]) {
-  favorites = new Set(names);
+export function setWishlist(names: string[]) {
+  wishlist = new Set(names);
   persist();
 }
 
-/** Clears the curated list — with nothing starred, navigation falls back to pinned songs again. */
-export function resetLocalFavorites() {
-  favorites = new Set();
+export function resetWishlist() {
+  wishlist = new Set();
   persist();
 }
 
-export function subscribeLocalFavorites(listener: Listener): () => void {
+export function subscribeWishlist(listener: Listener): () => void {
   listeners.add(listener);
   return () => listeners.delete(listener);
 }
 
-export function getLocalFavoritesSnapshot(): Set<string> {
-  return favorites;
+export function getWishlistSnapshot(): Set<string> {
+  return wishlist;
+}
+
+/** The songs keep the order in which the user added them. */
+export function wishlistNewestFirst(names: Set<string>): string[] {
+  return Array.from(names).reverse();
 }

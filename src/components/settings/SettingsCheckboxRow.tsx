@@ -27,7 +27,7 @@ export function SettingsCheckboxRow({
       />
       <span>
         <span className="block text-sm">{label}</span>
-        {hint && <span className="block text-xs text-gray-500 dark:text-gray-400">{hint}</span>}
+        {hint && <span className="block text-xs text-muted-foreground">{hint}</span>}
       </span>
     </label>
   );

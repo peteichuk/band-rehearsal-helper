@@ -37,9 +37,7 @@ export function SavedSheetPicker({
               onClick={() => !isCurrent && onSelect(sheet.id)}
               className={cn(
                 'flex items-center gap-3 w-full rounded-lg px-3 py-2 text-start text-sm font-medium transition-colors disabled:opacity-50',
-                isCurrent
-                  ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200'
-                  : 'hover:bg-gray-100 dark:hover:bg-gray-800',
+                isCurrent ? 'bg-primary/10 text-foreground' : 'hover:bg-muted',
                 itemClassName
               )}
             >

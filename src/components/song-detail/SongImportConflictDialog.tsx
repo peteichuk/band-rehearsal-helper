@@ -25,7 +25,7 @@ export function SongImportConflictDialog({ songName, onChoice }: SongImportConfl
         <DialogTitle>
           {t('"{{songName}}" already has local settings', { songName: isolate(songName) })}
         </DialogTitle>
-        <p className="text-sm text-gray-600 dark:text-gray-300">
+        <p className="text-sm text-muted-foreground">
           {t(
             'Merge keeps what\'s already saved for "{{songName}}" and layers the imported values on top, overwriting only where both have the same thing. Replace discards "{{songName}}"\'s current local settings entirely and uses only what\'s in the file.',
             { songName: isolate(songName) }

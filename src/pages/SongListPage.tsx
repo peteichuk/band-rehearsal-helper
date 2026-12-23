@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useOutletContext, useSearchParams } from 'react-router-dom';
-import { Filter, PlayCircle, RotateCw } from 'lucide-react';
+import { CloudOff, Filter, Music, PlayCircle, Plus, RotateCw } from 'lucide-react';
+import { FloatingAddButton } from '@/components/layout/FloatingAddButton';
+import { PageContainer } from '@/components/layout/PageContainer';
 import { Button } from '@/components/ui/button';
 import { SongListSkeleton } from '@/components/song-list/SongListSkeleton';
 import {
@@ -43,14 +45,17 @@ export function SongListPage() {
     setPageActions,
     canEdit,
     openEditSong,
+    openAddSong,
     catalogViewMode,
   } = useOutletContext<RootOutletContext>();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
+  // The header shows the name of the view when a sheet is open.
+  const viewTitle = catalogViewMode === 'setlists' ? t('Setlists') : t('Songs');
   useEffect(() => {
-    setPageActions(DEFAULT_PAGE_ACTIONS);
-  }, [setPageActions]);
+    setPageActions({ ...DEFAULT_PAGE_ACTIONS, title: tableId ? viewTitle : null });
+  }, [setPageActions, tableId, viewTitle]);
 
   // Restore wherever the list was scrolled to before leaving it — the song
   // library and the setlists tab each keep their own independent memory
@@ -89,6 +94,7 @@ export function SongListPage() {
   const isOffline = typeof navigator !== 'undefined' && !navigator.onLine;
   const loadError = (
     <EmptyState
+      icon={CloudOff}
       title={t("Couldn't load the songs")}
       message={
         isOffline
@@ -102,7 +108,7 @@ export function SongListPage() {
         <RotateCw />
         {t('Try again')}
       </Button>
-      <p className="basis-full text-xs text-gray-400 dark:text-gray-500 break-words">
+      <p className="basis-full text-xs text-muted-foreground break-words">
         {t('Error: {{message}}', { message: String(error) })}
       </p>
     </EmptyState>
@@ -112,7 +118,7 @@ export function SongListPage() {
     return (
       <>
         <h1 className="sr-only">Band Rehearsal Helper</h1>
-        <div className="p-4 pb-24">
+        <PageContainer>
           <div className="mb-4 flex justify-center">
             <TableIdPrompt initialValue="" onLoad={setTableId} loading={isLoading} />
           </div>
@@ -131,7 +137,7 @@ export function SongListPage() {
             </Button>
           </EmptyState>
           <TableIdHelp />
-        </div>
+        </PageContainer>
       </>
     );
   }
@@ -139,12 +145,12 @@ export function SongListPage() {
   return (
     <>
       <h1 className="sr-only">Band Rehearsal Helper</h1>
-      <div className="p-2 py-4 pb-24 space-y-2">
+      <PageContainer className="space-y-2">
         {/*
-        Keyed on the view mode so switching Library/Setlists remounts this
+        Keyed on the view mode so switching Songs/Setlists remounts this
         wrapper and replays the entrance animation — a lightweight "content
-        switch" effect to match the bottom tab bar driving it. Slide
-        direction follows each tab's side (Library at the start, Setlists at the end).
+        switch" effect to match the navigation. Slide
+        direction follows the order of the items (Songs first, Setlists second).
       */}
         <div
           key={catalogViewMode}
@@ -161,7 +167,7 @@ export function SongListPage() {
             </>
           ) : (
             <>
-              <div className="sticky top-14 z-20 -mx-2 px-2 bg-white dark:bg-gray-900 pt-2 pb-2 mb-2 space-y-2">
+              <div className="sticky top-14 z-20 -mx-4 px-4 bg-background pt-2 pb-2 mb-2 space-y-2">
                 <div className="flex items-center gap-2">
                   <div className="flex-1">
                     <SearchBar
@@ -200,6 +206,13 @@ export function SongListPage() {
                   >
                     <Filter className="w-5 h-5" />
                   </button>
+                  {/* From 1280 px: "Add Song" next to the search. Below, it is the round "+". */}
+                  {canEdit && (
+                    <Button className="hidden xl:inline-flex" onClick={openAddSong}>
+                      <Plus />
+                      {t('Add Song')}
+                    </Button>
+                  )}
                 </div>
 
                 <CollapsiblePanel open={isFiltersOpen}>
@@ -241,7 +254,22 @@ export function SongListPage() {
               {isLoading && <SongListSkeleton />}
               {isError && loadError}
 
-              {!isLoading && !isError && (
+              {!isLoading && !isError && allSongs.length === 0 && (
+                <EmptyState
+                  icon={Music}
+                  title={t('No songs yet')}
+                  message={canEdit ? t('Add the first song to this sheet.') : undefined}
+                >
+                  {canEdit && (
+                    <Button onClick={openAddSong}>
+                      <Plus />
+                      {t('Add Song')}
+                    </Button>
+                  )}
+                </EmptyState>
+              )}
+
+              {!isLoading && !isError && allSongs.length > 0 && (
                 <SongList
                   songs={visibleSongs}
                   selectedSong={null}
@@ -256,7 +284,10 @@ export function SongListPage() {
             </>
           )}
         </div>
-      </div>
+      </PageContainer>
+      {canEdit && catalogViewMode === 'library' && (
+        <FloatingAddButton label={t('Add Song')} onClick={openAddSong} />
+      )}
     </>
   );
 }

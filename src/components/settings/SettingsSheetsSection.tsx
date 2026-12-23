@@ -20,7 +20,7 @@ import { cn } from '@/lib/utils';
 
 // text-base (16px): iOS Safari zooms the page on focus for a smaller font.
 const INPUT_CLASS =
-  'w-full py-[7px] px-3 rounded text-base text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-400';
+  'w-full py-[7px] px-3 rounded text-base text-foreground bg-background border border-border focus:outline-none focus:ring-2 focus:ring-ring';
 
 interface SettingsSheetsSectionProps {
   tableId: string | null;
@@ -29,7 +29,7 @@ interface SettingsSheetsSectionProps {
 
 /**
  * Settings → Google Sheets: the saved sheets of this device. Each sheet has
- * a name and its own favorites, setlists, notes and other per-song data.
+ * a name and its own wishlist, setlists, notes and other per-song data.
  */
 export function SettingsSheetsSection({ tableId, onOpenSheet }: SettingsSheetsSectionProps) {
   const { t, i18n } = useTranslation();
@@ -78,7 +78,7 @@ export function SettingsSheetsSection({ tableId, onOpenSheet }: SettingsSheetsSe
     if (scopeHasData(scope)) {
       const deleteData = await confirmAction(
         t(
-          'Also delete the data of this sheet on this device (favorites, setlists, notes and other choices)? If you keep it, it comes back when you open the sheet again.'
+          'Also delete the data of this sheet on this device (wishlist, setlists, notes and other choices)? If you keep it, it comes back when you open the sheet again.'
         ),
         { confirmLabel: t('Delete data') }
       );
@@ -96,14 +96,14 @@ export function SettingsSheetsSection({ tableId, onOpenSheet }: SettingsSheetsSe
 
   return (
     <div className="space-y-6">
-      <p className="text-xs text-gray-500 dark:text-gray-400">
+      <p className="text-xs text-muted-foreground">
         {t(
-          'Each sheet keeps its own favorites, labels, setlists, notes and other per-song choices on this device.'
+          'Each sheet keeps its own wishlist, labels, setlists, notes and other per-song choices on this device.'
         )}
       </p>
 
       {sheets.length > 0 ? (
-        <ul className="rounded-lg border border-gray-200 dark:border-gray-700 divide-y divide-gray-200 dark:divide-gray-700">
+        <ul className="rounded-lg border border-border-subtle divide-y divide-border-subtle">
           {sheets.map(sheet => {
             const isCurrent = sheet.id === tableId;
             const isRenaming = renamingId === sheet.id;
@@ -131,18 +131,18 @@ export function SettingsSheetsSection({ tableId, onOpenSheet }: SettingsSheetsSe
                         <span
                           className={cn(
                             'truncate text-sm font-medium',
-                            !sheet.name && 'text-gray-500 dark:text-gray-400 italic'
+                            !sheet.name && 'text-muted-foreground italic'
                           )}
                         >
                           <bdi>{displayName(sheet)}</bdi>
                         </span>
                         {isCurrent && (
-                          <span className="shrink-0 rounded-full bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-800 dark:bg-blue-900/60 dark:text-blue-200">
+                          <span className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-foreground">
                             {t('Open now')}
                           </span>
                         )}
                       </div>
-                      <div className="truncate text-xs text-gray-500 dark:text-gray-400">
+                      <div className="truncate text-xs text-muted-foreground">
                         {formatOpened(sheet)} ·{' '}
                         <span dir="ltr" className="font-mono">
                           {sheet.id.slice(0, 10)}…
@@ -214,12 +214,12 @@ export function SettingsSheetsSection({ tableId, onOpenSheet }: SettingsSheetsSe
           })}
         </ul>
       ) : (
-        <p className="text-sm text-gray-500 dark:text-gray-400">{t('No saved sheets yet.')}</p>
+        <p className="text-sm text-muted-foreground">{t('No saved sheets yet.')}</p>
       )}
 
       {currentSheet && otherSheetCount > 0 && (
         <div className="space-y-2">
-          <p className="text-xs text-gray-500 dark:text-gray-400">
+          <p className="text-xs text-muted-foreground">
             {t('Use the choices you made for another sheet in the open sheet.')}
           </p>
           <Button type="button" variant="outline" onClick={() => setIsCopyOpen(true)}>
@@ -236,7 +236,7 @@ export function SettingsSheetsSection({ tableId, onOpenSheet }: SettingsSheetsSe
           addSheet();
         }}
       >
-        <h3 className="text-xs font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400 pb-1 border-b border-gray-200 dark:border-gray-700">
+        <h3 className="text-xs font-bold uppercase tracking-wide text-muted-foreground pb-1 border-b border-border-subtle">
           {t('Add sheet')}
         </h3>
         <input

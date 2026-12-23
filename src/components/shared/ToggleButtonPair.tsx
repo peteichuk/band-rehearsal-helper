@@ -20,7 +20,7 @@ export function ToggleButtonPair<T extends string>({
   value,
   onChange,
   options,
-  activeClassName = 'bg-blue-700 dark:bg-blue-600 text-white',
+  activeClassName = 'bg-primary text-primary-foreground',
   inactiveClassName = 'text-current/70 hover:bg-black/10 dark:hover:bg-white/10',
 }: ToggleButtonPairProps<T>) {
   return (

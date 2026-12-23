@@ -28,9 +28,14 @@ function SheetOverlay({
     <SheetPrimitive.Overlay
       data-slot="sheet-overlay"
       className={cn(
-        'fixed inset-0 z-50 bg-black/40 duration-200 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0',
+        'fixed inset-0 z-50 bg-black/40 print:hidden duration-200 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0',
         className
       )}
+      // The overlay is a portal child: without this React bubbles its touches
+      // to the page behind, which could swipe or scroll under the modal.
+      onTouchStart={event => event.stopPropagation()}
+      onTouchMove={event => event.stopPropagation()}
+      onTouchEnd={event => event.stopPropagation()}
       {...props}
     />
   );
@@ -42,7 +47,7 @@ const sheetSideClasses = {
   left: 'inset-y-0 left-0 h-full w-3/4 max-w-sm border-r data-[state=open]:slide-in-from-left data-[state=closed]:slide-out-to-left',
   top: 'inset-x-0 top-0 h-auto border-b data-[state=open]:slide-in-from-top data-[state=closed]:slide-out-to-top',
   bottom:
-    'inset-x-0 bottom-0 h-auto border-t data-[state=open]:slide-in-from-bottom data-[state=closed]:slide-out-to-bottom',
+    'inset-x-0 bottom-0 h-auto max-h-[85dvh] overflow-y-auto rounded-t-2xl border-t pb-[env(safe-area-inset-bottom)] shadow-sheet data-[state=open]:slide-in-from-bottom data-[state=closed]:slide-out-to-bottom',
 } as const;
 
 function SheetContent({
@@ -59,15 +64,18 @@ function SheetContent({
       <SheetPrimitive.Content
         data-slot="sheet-content"
         className={cn(
-          // bg-white dark:bg-gray-900 (not bg-popover) to match the rest of
-          // the app's own content background — see dialogContentClassName's
-          // comment in dialog.tsx for why.
-          'fixed z-50 flex flex-col gap-1 bg-white dark:bg-gray-900 text-popover-foreground shadow-xl duration-300 data-[state=open]:animate-in data-[state=closed]:animate-out',
+          'fixed z-50 flex flex-col gap-1 print:hidden border-border bg-popover text-popover-foreground shadow-xl duration-300 data-[state=open]:animate-in data-[state=closed]:animate-out',
           sheetSideClasses[side],
           className
         )}
         {...props}
       >
+        {side === 'bottom' && (
+          <div
+            aria-hidden="true"
+            className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-border"
+          />
+        )}
         {children}
       </SheetPrimitive.Content>
     </SheetPortal>
@@ -78,7 +86,10 @@ function SheetHeader({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="sheet-header"
-      className={cn('flex items-center justify-between gap-2 px-4 py-3 border-b', className)}
+      className={cn(
+        'flex items-center justify-between gap-2 px-4 py-3 border-b border-border-subtle',
+        className
+      )}
       {...props}
     />
   );

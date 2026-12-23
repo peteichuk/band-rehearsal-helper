@@ -58,7 +58,7 @@ export function ChordLine({
           // When text lines are hidden, remaining chord lines no longer need to
           // preserve the whitespace that aligned them with lyrics above/below.
           chordLine && hideTextLine ? 'whitespace-normal' : 'whitespace-pre-wrap',
-          chordLine ? 'chord-line text-blue-600 dark:text-blue-400' : 'text-line',
+          chordLine ? 'chord-line text-brand-ink' : 'text-line',
           onLineClick &&
             '-mx-1 cursor-pointer rounded px-1 active:bg-amber-100 dark:active:bg-amber-900/40',
           note &&
@@ -90,7 +90,7 @@ export function ChordLine({
 const INLINE_WIDTH_PER_FONT_PX = 2.6;
 const DEFAULT_FONT_SIZE = 16;
 
-function ChordToken({
+export function ChordToken({
   chord,
   onChordClick,
   inlineDiagramInstrument,
@@ -122,7 +122,7 @@ function ChordToken({
 
   if (!onChordClick) {
     return (
-      <span dir="ltr" className="chord text-blue-600 dark:text-blue-400">
+      <span dir="ltr" className="chord text-brand-ink">
         {label}
       </span>
     );
@@ -132,7 +132,7 @@ function ChordToken({
     <span
       dir="ltr"
       role="button"
-      className="chord cursor-pointer text-blue-600 dark:text-blue-400"
+      className="chord cursor-pointer text-brand-ink"
       onClick={event => {
         // Don't also open the line's note editor, which listens on the parent.
         event.stopPropagation();

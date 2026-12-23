@@ -15,8 +15,9 @@ Static SPA (`HashRouter`).
 ## Pages and layout
 
 Routes are in `src/App.tsx`, pages in `src/pages/`, Settings sections in
-`src/components/settings/`. `RootLayout` (in `App.tsx`) owns the header/bottom
-tab bar, global modals (`MetronomeModal`, `ShareModal`, `SongFormDialog`) and
+`src/components/settings/`. `RootLayout` (in `App.tsx`) owns the frame
+(`layout/AppShell`: a sidebar from 768 px, a bottom bar and the More sheet on a
+phone), the header, global modals (`MetronomeModal`, `SongFormDialog`),
 pull-to-refresh, and passes the current song to `MetronomeModal`.
 
 Settings: category list → section on phones, two columns from `md`. The header
@@ -41,8 +42,7 @@ state + `localStorage` + a listener set (pub-sub), read through
 
 | Category                   | Store (`src/lib/`)     | Hook                                               | UI                                        | Per sheet           |
 | :------------------------- | :--------------------- | :------------------------------------------------- | :---------------------------------------- | :------------------ |
-| Favorites                  | `localFavorites.ts`    | `useLocalFavorites`                                | —                                         | yes                 |
-| Pins (override)            | `localPins.ts`         | `useEffectivePins`                                 | —                                         | yes                 |
+| Wishlist                   | `localWishlist.ts`     | `useLocalWishlist`                                 | `WishlistPage.tsx`, `WishlistButton.tsx`  | yes                 |
 | Labels                     | `localGroups.ts`       | `useLocalGroups`                                   | `GroupEditorDialog.tsx`                   | yes                 |
 | Setlists                   | `localSetlists.ts`     | `useLocalSetlists`                                 | `components/setlists/`                    | yes                 |
 | Key/capo per song          | `songKeyPrefs.ts`      | — (read directly)                                  | `CapoSelect.tsx`, `TransposeControls.tsx` | yes                 |

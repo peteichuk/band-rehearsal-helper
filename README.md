@@ -19,7 +19,7 @@ Google Sheets example: [https://docs.google.com/spreadsheets/d/1v3vPgo1TT92YsecQ
 - **Serverless:** Static Vite app on GitHub Pages — no backend.
 - **Google Sheets as DB:** Manage songs in a spreadsheet; changes show up instantly.
 - **Smart Chord Parsing & Transposition:** Parses chords from text, transposes to any key.
-- **Pinned Songs & Favorites:** Sheet-wide pins, plus your own local favorites and prev/next navigation.
+- **Wishlist:** Keep songs with the heart. They stay on your device.
 - **Smart Search:** Fuzzy search across names, lyrics, labels, groups, language, and setlists.
 - **External Links:** Quick links to YouTube, Chordify, and Holychords.
 - **Auto Dark Mode:** Follows your OS light/dark theme.
@@ -33,7 +33,7 @@ Google Sheets example: [https://docs.google.com/spreadsheets/d/1v3vPgo1TT92YsecQ
 - **Admin Mode (Google Sign-In):** Add/edit songs directly from the app if you have edit access.
 - **Line & Label Notes:** Personal cues on any line, stored locally per device.
 - **Setlists:** Build, drag-and-drop reorder, import/export, and share custom song lists.
-- **Saved Sheets:** Keep several Google Sheets on one device (for example, one songbook per band), give each a name and switch between them from the menu. Each sheet keeps its own favorites, labels, setlists, notes and other per-song choices; copy them from one sheet to another in Settings → Google Sheets.
+- **Saved Sheets:** Keep several Google Sheets on one device (for example, one songbook per band), give each a name and switch between them with the sheet switcher. Each sheet keeps its own wishlist, labels, setlists, notes and other per-song choices; copy them from one sheet to another in Settings → Google Sheets.
 - **Settings Backup:** Export/import your local data (including appearance, chord-diagram and metronome preferences) as a JSON file — for the open sheet, or for all saved sheets in one file.
 - **Print, Copy & Share:** Clean print styles, copying a song's text, plus sharing a song or a filtered list.
 
@@ -43,31 +43,29 @@ Songs can be managed two ways: by editing the Google Sheet directly, or — if y
 
 To ensure the application works correctly, your Google Sheet should include the following columns:
 
-| Column              | Type      | Description                                                                                                                                                                                                                                                                            |
-| :------------------ | :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Name**            | `string`  | The song title (searchable). **Required.**                                                                                                                                                                                                                                             |
-| **PinedByDefault**  | `boolean` | Mark as TRUE to pin the song to the top of the list by default for everyone. Anyone can still locally override this (pin/unpin for themselves) without changing the sheet.                                                                                                             |
-| **Language**        | `string`  | The language of the lyrics.                                                                                                                                                                                                                                                            |
-| **Tonality**        | `string`  | The original key of the song.                                                                                                                                                                                                                                                          |
-| **BPM**             | `number`  | Tempo in beats per minute.                                                                                                                                                                                                                                                             |
-| **TimeSignature**   | `string`  | Time signature as a musician would write it: `2/4`, `3/4`, `4/4`, `5/4`, `5/8`, `6/8`, `6/8 ♩.`, `7/8`, `8/8`, `9/8`, `9/8 ♩.`, `10/8`, `11/8`, `12/8`, `12/8 ♩.`, or `13/8`. Preselects the metronome's time signature for the song; defaults to `4/4` if left blank or unrecognized. |
-| **Text**            | `string`  | Lyrics with chords (use spaces between chords for proper parsing). **Required.**                                                                                                                                                                                                       |
-| **Holychords**      | `url`     | Link to the song on Holychords.                                                                                                                                                                                                                                                        |
-| **YouTube**         | `url`     | Link to a reference video or backing track.                                                                                                                                                                                                                                            |
-| **Chordify**        | `url`     | Link to the Chordify page.                                                                                                                                                                                                                                                             |
-| **GroupBy**         | `any`     | Used for filtering (e.g., "Acoustic Set", "Sunday Service").                                                                                                                                                                                                                           |
-| **SortingPriority** | `number`  | Among pinned songs (see `PinedByDefault` above), this controls their order.                                                                                                                                                                                                            |
+| Column            | Type     | Description                                                                                                                                                                                                                                                                            |
+| :---------------- | :------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Name**          | `string` | The song title (searchable). **Required.**                                                                                                                                                                                                                                             |
+| **Language**      | `string` | The language of the lyrics.                                                                                                                                                                                                                                                            |
+| **Tonality**      | `string` | The original key of the song.                                                                                                                                                                                                                                                          |
+| **BPM**           | `number` | Tempo in beats per minute.                                                                                                                                                                                                                                                             |
+| **TimeSignature** | `string` | Time signature as a musician would write it: `2/4`, `3/4`, `4/4`, `5/4`, `5/8`, `6/8`, `6/8 ♩.`, `7/8`, `8/8`, `9/8`, `9/8 ♩.`, `10/8`, `11/8`, `12/8`, `12/8 ♩.`, or `13/8`. Preselects the metronome's time signature for the song; defaults to `4/4` if left blank or unrecognized. |
+| **Text**          | `string` | Lyrics with chords (use spaces between chords for proper parsing). **Required.**                                                                                                                                                                                                       |
+| **Holychords**    | `url`    | Link to the song on Holychords.                                                                                                                                                                                                                                                        |
+| **YouTube**       | `url`    | Link to a reference video or backing track.                                                                                                                                                                                                                                            |
+| **Chordify**      | `url`    | Link to the Chordify page.                                                                                                                                                                                                                                                             |
+| **GroupBy**       | `any`    | Used for filtering (e.g., "Acoustic Set", "Sunday Service").                                                                                                                                                                                                                           |
 
 > **Note:** For the chord transposition engine to work, ensure there are clear spaces between chord symbols in the `Text` field.
 >
-> **Note:** Column names are read dynamically from your sheet's header row — if you rename, add, or remove a column, the app (including the admin "Add Song"/edit form) picks it up automatically. `PinedByDefault`, `Text`, and a few others are only special-cased for their input type/behavior; any other column just becomes a plain text field.
+> **Note:** Column names are read dynamically from your sheet's header row — if you rename, add, or remove a column, the app (including the admin "Add Song"/edit form) picks it up automatically. `Text` and a few others are only special-cased for their input type/behavior; any other column just becomes a plain text field.
 
 ## 🛠 Roadmap
 
 - [x] UI Admin with CRUD. Auth by Google then easy add/edit songs directly from the Google Sheets for APP. (delete not yet implemented)
 - [x] Implementation of advanced filtering and searching by the `GroupBy` field.
 - [ ] Wake lock for (IOS, Android): partially implemented (Screen Wake Lock API plus a hidden-video fallback), but as a browser app it is heavily limited by the OS/browser and doesn't work reliably yet.
-- [ ] Sync local data (Favorites, Pinned, Setlists, Notes, Appearance) between devices.
+- [ ] Sync local data (Wishlist, Setlists, Notes, Appearance) between devices.
 - [ ] Auto-scroll pacing: a basic speed-level auto-scroll exists in Play mode; still to do — pace it to the song's BPM or track duration.
 - [ ] Bluetooth pedal / page-turner support (e.g. AirTurn, iRig BlueTurn) via hotkeys (Left/Right, PageUp/PageDown) for hands-free scrolling between pages/songs.
 - [x] Big Target Controls (Play mode): a per-song stage view with a tap-to-reveal bar of oversized metronome play/pause and hold-to-confirm prev/next buttons, plus basic auto-scroll.

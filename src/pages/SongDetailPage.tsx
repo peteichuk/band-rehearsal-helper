@@ -1,4 +1,4 @@
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -8,11 +8,17 @@ import {
   useParams,
   useSearchParams,
 } from 'react-router-dom';
-import { Pin, SlidersHorizontal, Star, Tag } from 'lucide-react';
+import { SlidersHorizontal, Tag } from 'lucide-react';
+import { PageContainer } from '@/components/layout/PageContainer';
+import { SongSettings } from '@/components/song-detail/SongSettings';
+import { SongKeyBpm } from '@/components/song-detail/SongKeyBpm';
+import { SongBar } from '@/components/song-detail/SongBar';
+import { SongSheet } from '@/components/song-detail/SongSheet';
+import { useTransposeSelection } from '@/components/song-detail/TransposeControls';
+import { WishlistButton } from '@/components/song-list/WishlistButton';
+import { Skeleton } from '@/components/ui/skeleton';
 import { SongOverflowMenu } from '@/components/song-detail/SongOverflowMenu';
-import { SongControlsPanel } from '@/components/song-detail/SongControlsPanel';
 import { SongContent } from '@/components/song-detail/SongContent';
-import { SongNavigation } from '@/components/song-detail/SongNavigation';
 import { PlayModeBar } from '@/components/play-mode/PlayModeBar';
 import { PlayModeSongBanner } from '@/components/play-mode/PlayModeSongBanner';
 import { useAutoScrollState } from '@/hooks/useAutoScroll';
@@ -23,12 +29,8 @@ import { useSwipeNavigation } from '@/hooks/useSwipeNavigation';
 import { useTextDirection } from '@/hooks/useTextDirection';
 import { useSongDisplayConfig } from '@/hooks/useSongDisplayConfig';
 import { useGlobalDisplayDefaults } from '@/hooks/useGlobalDisplayDefaults';
-import { usePinOverrides, useEffectivePinsSet } from '@/hooks/useEffectivePins';
-import { togglePinOverride } from '@/lib/localPins';
-import { isEffectivelyPinned } from '@/lib/songs/effectivePins';
-import { getLocalFavoritesSnapshot, subscribeLocalFavorites } from '@/lib/localFavorites';
-import { useLocalFavorites } from '@/hooks/useLocalFavorites';
-import { songsForNavigation, sortSetlistSongs } from '@/lib/songs/sortAndFilter';
+import { songsInOrder, sortSetlistSongs } from '@/lib/songs/sortAndFilter';
+import { getWishlistSnapshot, wishlistNewestFirst } from '@/lib/localWishlist';
 import { useLocalGroups } from '@/hooks/useLocalGroups';
 import { useLocalSetlists } from '@/hooks/useLocalSetlists';
 import { GroupEditorDialog } from '@/components/shared/GroupEditorDialog';
@@ -45,32 +47,29 @@ import {
   setHideChordLine,
   setHideTextLine,
   setChordStripVisible,
+  setSongInspectorCollapsed,
   useAppPreferences,
 } from '@/lib/appPreferences';
 import { getTransposeOptionForSteps, wrapCapoSteps } from '@/lib/chords/transpose';
 import { cn } from '@/lib/utils';
-import {
-  ACTIVE_ICON_BUTTON_CLASS,
-  NEUTRAL_ICON_BUTTON_CLASS,
-} from '@/components/shared/iconButtonStyles';
-import {
-  BPM_TEXT_CLASS,
-  FAVORITE_ON_CLASS,
-  GROUP_CHIP_CLASS,
-  LABEL_CHIP_CLASS,
-  PIN_ON_CLASS,
-  ROW_ICON_TOGGLE_CLASS,
-  TOGGLE_OFF_CLASS,
-  TONALITY_TEXT_CLASS,
-} from '@/components/shared/chipStyles';
+import { NEUTRAL_ICON_BUTTON_CLASS } from '@/components/shared/iconButtonStyles';
+import { GROUP_CHIP_CLASS, LABEL_CHIP_CLASS } from '@/components/shared/chipStyles';
 import type { RootOutletContext } from '@/App';
 import type { TransposeOption } from '@/lib/chords/transpose';
 import type { Song } from '@/types/song';
 
 export function SongDetailPage() {
   const { t } = useTranslation();
-  const { allSongs, setPageActions, canEdit, openEditSong, isPlayMode, exitPlayMode } =
-    useOutletContext<RootOutletContext>();
+  const {
+    allSongs,
+    isLoading,
+    setPageActions,
+    canEdit,
+    openEditSong,
+    isPlayMode,
+    exitPlayMode,
+    enterPlayMode,
+  } = useOutletContext<RootOutletContext>();
   const { songName } = useParams<{ songName: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -79,34 +78,35 @@ export function SongDetailPage() {
   // Set by selectSong/goToSong (list, prev/next, swipe) — anything that's
   // genuinely navigating within the app, as opposed to a cold landing on
   // this song's bare URL (fresh load, refresh, bookmark, external link).
-  const navState = location.state as { fromAppNav?: boolean; setlistId?: string } | null;
+  const navState = location.state as {
+    fromAppNav?: boolean;
+    setlistId?: string;
+    fromWishlist?: boolean;
+  } | null;
   const cameFromInAppNav = Boolean(navState?.fromAppNav);
   // Only trusted while we actually navigated here in-app — a cold landing
   // (back button from the setlist's own back arrow, external link) has no
-  // state at all, so this naturally falls back to favorites/pinned below.
+  // state at all, so this naturally falls back to all songs.
   const setlistId = cameFromInAppNav ? navState?.setlistId : undefined;
+  const fromWishlist = cameFromInAppNav && Boolean(navState?.fromWishlist);
 
-  // Prev/next cycles through favorites by default — the "setlist" you're
-  // browsing during rehearsal. Until the user curates their own favorites,
-  // fall back to pinned songs. But opened from inside a setlist, prev/next
-  // instead cycles that setlist's own full ordered song list, regardless of
-  // favorites/pins.
-  const localFavoriteNames = useSyncExternalStore(
-    subscribeLocalFavorites,
-    getLocalFavoritesSnapshot
-  );
-  const pinOverrides = usePinOverrides();
-  const effectivePinnedNames = useEffectivePinsSet(allSongs);
+  // Prev/next walks all songs, A to Z. Opened from a setlist, it walks the
+  // setlist; opened from the wishlist, it walks the wishlist as it was then,
+  // so a song that leaves the wishlist does not move the other songs.
   const { getSetlist } = useLocalSetlists();
   const activeSetlist = setlistId ? getSetlist(setlistId) : undefined;
+  const [wishlistAtOpen] = useState(() => wishlistNewestFirst(getWishlistSnapshot()));
   const navigationList = activeSetlist
     ? sortSetlistSongs(allSongs, activeSetlist.songs)
-    : songsForNavigation(allSongs, localFavoriteNames, effectivePinnedNames);
+    : fromWishlist
+      ? songsInOrder(allSongs, wishlistAtOpen)
+      : allSongs;
   const song = allSongs.find(candidate => candidate.Name === decodeURIComponent(songName ?? ''));
   const navigation = useSongNavigation(song ?? null, navigationList);
 
   const [transpose, setTranspose] = useState<TransposeOption | null>(null);
-  const [isControlsOpen, setIsControlsOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const panelAtSide = !useAppPreferences().songInspectorCollapsed;
   // Per-song, per-orientation override on top of the Settings → Appearance
   // global default — adjusting either here only ever touches this one song.
   const { fontSize, setFontSize, columnClass, setColumnClass } = useSongDisplayConfig(
@@ -124,7 +124,6 @@ export function SongDetailPage() {
   } = useAppPreferences();
   const [isGroupEditorOpen, setIsGroupEditorOpen] = useState(false);
   const { getGroups } = useLocalGroups();
-  const { isFavorite, toggleFavorite } = useLocalFavorites();
 
   const text = song?.Text || '';
 
@@ -136,15 +135,26 @@ export function SongDetailPage() {
   const targetTonality =
     searchParams.get('tonality') ?? (cameFromInAppNav ? songTonalityPref : null);
 
+  // The key of the URL is restored here, so it works while the settings are closed.
+  const transposeHandlerRef = useRef<(option: TransposeOption) => void>(() => {});
+  const transposeSelection = useTransposeSelection({
+    originalTonality: song?.Tonality || 'C',
+    targetTonality,
+    onTransposeChange: option => transposeHandlerRef.current(option),
+    resetKey: song?.Name,
+  });
+
   useEffect(() => {
     // Reached via a setlist — however many songs we've swiped/prev-nexted
     // through since, "back" should jump straight to that setlist, not step
     // back through each one or fall all the way out to the catalog root.
     let backTo: string | null = null;
+    const next = new URLSearchParams(searchParams);
+    next.delete('tonality');
     if (activeSetlist) {
-      const next = new URLSearchParams(searchParams);
-      next.delete('tonality');
       backTo = `/setlists/${encodeURIComponent(activeSetlist.id)}?${next.toString()}`;
+    } else if (fromWishlist) {
+      backTo = `/wishlist?${next.toString()}`;
     }
 
     setPageActions({
@@ -154,7 +164,7 @@ export function SongDetailPage() {
       shareTitle: song?.Name ?? null,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [setPageActions, text, song?.Name, activeSetlist]);
+  }, [setPageActions, text, song?.Name, activeSetlist, fromWishlist]);
 
   // Jump to the top of the song on open, and again every time prev/next swaps
   // to a different song (the route param changes but this page doesn't
@@ -201,7 +211,10 @@ export function SongDetailPage() {
     // actually has one saved. Never carry the song we're leaving's choice.
     const next = applySongTonalityToParams(searchParams, nextSong.Name);
     navigate(`/song/${encodeURIComponent(nextSong.Name)}?${next.toString()}`, {
-      state: { fromAppNav: true, setlistId },
+      state: { fromAppNav: true, setlistId, fromWishlist },
+      // Router updates run as a transition and can commit after the slide-in
+      // starts, so the old song would slide in first.
+      flushSync: true,
     });
   };
 
@@ -226,12 +239,24 @@ export function SongDetailPage() {
 
   if (!song) {
     return (
-      <div className="p-4">
-        <EmptyState
-          title={t('Song not found')}
-          message={t('This song is no longer in the loaded list.')}
-        />
-      </div>
+      <PageContainer>
+        {isLoading ? (
+          <div aria-hidden="true" className="space-y-3 py-2">
+            {Array.from({ length: 10 }, (_, index) => (
+              <Skeleton
+                key={index}
+                className="h-5"
+                style={{ width: `${45 + ((index * 29) % 50)}%` }}
+              />
+            ))}
+          </div>
+        ) : (
+          <EmptyState
+            title={t('Song not found')}
+            message={t('This song is no longer in the loaded list.')}
+          />
+        )}
+      </PageContainer>
     );
   }
 
@@ -252,9 +277,7 @@ export function SongDetailPage() {
     navigation.next && numberedTitle(navigation.next.Name, nextNumber, setlistLength);
 
   const originalTonality = song.Tonality || 'C';
-  const pinned = isEffectivelyPinned(song, pinOverrides);
   const myGroups = getGroups(song.Name);
-  const isLocalFavorite = isFavorite(song.Name);
 
   const handleTransposeChange = (option: TransposeOption) => {
     setTranspose(option);
@@ -296,198 +319,180 @@ export function SongDetailPage() {
     handleTransposeChange(getTransposeOptionForSteps(originalTonality, -nextCapo));
   };
 
+  const settings = (extra: { onCollapse?: () => void; onDock?: () => void }) => (
+    <SongSettings
+      transpose={transposeSelection}
+      capo={capo}
+      onCapoChange={handleCapoChange}
+      fontSize={fontSize}
+      onFontSizeChange={setFontSize}
+      resetFontSize={globalDisplayDefaults.fontSize}
+      columnClass={columnClass}
+      onColumnClassChange={setColumnClass}
+      hideTextLine={hideTextLine}
+      hideChordLine={hideChordLine}
+      onToggleTextLine={() => setHideTextLine(!hideTextLine)}
+      onToggleChordLine={() => setHideChordLine(!hideChordLine)}
+      chordInstrument={chordDiagramInstrument}
+      onChordInstrumentChange={setChordDiagramInstrument}
+      showChordStrip={chordStripVisible}
+      onToggleChordStrip={() => setChordStripVisible(!chordStripVisible)}
+      showChordInline={chordDiagramInline}
+      onToggleChordInline={() => setChordDiagramInline(!chordDiagramInline)}
+      chordDiagramScale={chordDiagramScale}
+      onChordDiagramScaleChange={setChordDiagramScale}
+      {...extra}
+    />
+  );
+
+  transposeHandlerRef.current = handleTransposeChange;
+
   return (
-    <div
+    <PageContainer
       // Extra room at the bottom in Play mode, so the last lines can scroll
       // clear of the (fixed) control bar.
-      className={cn('p-2 py-4 will-change-transform', isPlayMode && 'pb-40')}
+      className={cn(
+        'flex min-h-[calc(100dvh-3.5rem)] flex-col will-change-transform',
+        isPlayMode && 'pb-44'
+      )}
       {...swipeHandlers}
     >
-      <div className="flex items-start justify-between gap-2 mb-2">
+      <div
+        className={cn(
+          'flex-1',
+          // Room above the song bar, so the song does not touch it.
+          !isPlayMode && 'pb-6',
+          panelAtSide && 'xl:grid xl:grid-cols-[minmax(0,1fr)_20rem] xl:items-start xl:gap-6'
+        )}
+      >
         <div className="min-w-0">
-          <h2 className="text-2xl font-bold">
-            {numberedTitle(song.Name || t('Untitled'), songNumber, setlistLength)}
-          </h2>
+          <div className="flex items-start justify-between gap-2 mb-2">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-baseline gap-x-3">
+                <h2 className="text-2xl font-bold">
+                  {numberedTitle(song.Name || t('Untitled'), songNumber, setlistLength)}
+                </h2>
+                {!isPlayMode && (
+                  <SongKeyBpm tonality={song.Tonality} bpm={song.BPM} transpose={transpose} />
+                )}
+              </div>
 
-          <div className="print:hidden flex flex-wrap items-center gap-x-1.5 gap-y-1 mt-1">
-            <span className={cn('text-xs', TONALITY_TEXT_CLASS)}>
-              {t('Tonality:')}{' '}
-              {transpose && !transpose.isOriginal ? (
-                <>
-                  <span dir="ltr" className="line-through text-purple-600 dark:text-purple-400">
-                    {song.Tonality || '-'}
-                  </span>{' '}
-                  <span dir="ltr" className="font-semibold">
-                    {transpose.tonalityName}
+              <div className="print:hidden flex flex-wrap items-center gap-x-1.5 gap-y-1 mt-1">
+                {!isPlayMode && (
+                  <>
+                    <button
+                      type="button"
+                      title={myGroups.length > 0 ? t('Edit labels') : t('Add a label')}
+                      aria-label={myGroups.length > 0 ? t('Edit labels') : t('Add a label')}
+                      onClick={() => setIsGroupEditorOpen(true)}
+                      className={cn(
+                        'inline-flex items-center flex-wrap gap-1 p-1.5 rounded-md transition-colors',
+                        myGroups.length === 0
+                          ? 'text-muted-foreground hover:text-teal-600 dark:hover:text-teal-400'
+                          : 'hover:bg-muted'
+                      )}
+                    >
+                      <Tag
+                        className={cn(
+                          'w-4 h-4',
+                          myGroups.length > 0 && 'text-teal-600 dark:text-teal-400'
+                        )}
+                        fill={myGroups.length > 0 ? 'currentColor' : 'none'}
+                      />
+                      {myGroups.map(group => (
+                        <span key={group} className={LABEL_CHIP_CLASS}>
+                          <bdi>{group}</bdi>
+                        </span>
+                      ))}
+                    </button>
+                  </>
+                )}
+
+                {!isPlayMode && song.GroupBy && (
+                  <span className={GROUP_CHIP_CLASS}>
+                    <bdi>{song.GroupBy}</bdi>
                   </span>
-                </>
-              ) : (
-                <span dir="ltr" className="font-semibold">
-                  {song.Tonality || '-'}
-                </span>
-              )}
-            </span>
-            <span className={cn('text-xs', BPM_TEXT_CLASS)}>
-              {t('BPM:')} <span className="font-semibold">{song.BPM ?? '-'}</span>
-            </span>
+                )}
+              </div>
+            </div>
 
             {!isPlayMode && (
-              <>
-                <button
-                  type="button"
-                  title={pinned ? t('Unpin') : t('Pin to top')}
-                  aria-label={pinned ? t('Unpin') : t('Pin to top')}
-                  aria-pressed={pinned}
-                  onClick={() => togglePinOverride(song.Name, pinned)}
-                  className={cn(
-                    ROW_ICON_TOGGLE_CLASS,
-                    'm-0',
-                    pinned ? PIN_ON_CLASS : TOGGLE_OFF_CLASS
-                  )}
-                >
-                  <Pin className="w-4 h-4" fill={pinned ? 'currentColor' : 'none'} />
-                </button>
-                <button
-                  type="button"
-                  title={isLocalFavorite ? t('Remove from my favorites') : t('Add to my favorites')}
-                  aria-label={
-                    isLocalFavorite ? t('Remove from my favorites') : t('Add to my favorites')
-                  }
-                  aria-pressed={isLocalFavorite}
-                  onClick={() => toggleFavorite(song.Name)}
-                  className={cn(
-                    ROW_ICON_TOGGLE_CLASS,
-                    'm-0',
-                    isLocalFavorite ? FAVORITE_ON_CLASS : TOGGLE_OFF_CLASS
-                  )}
-                >
-                  <Star className="w-5 h-5" fill={isLocalFavorite ? 'currentColor' : 'none'} />
-                </button>
-                <button
-                  type="button"
-                  title={myGroups.length > 0 ? t('Edit labels') : t('Add a label')}
-                  aria-label={myGroups.length > 0 ? t('Edit labels') : t('Add a label')}
-                  onClick={() => setIsGroupEditorOpen(true)}
-                  className={cn(
-                    'inline-flex items-center flex-wrap gap-1 p-1.5 rounded-md transition-colors',
-                    myGroups.length === 0
-                      ? 'text-gray-400 dark:text-gray-500 hover:text-teal-600 dark:hover:text-teal-400'
-                      : 'hover:bg-gray-100 dark:hover:bg-gray-800'
-                  )}
-                >
-                  <Tag
-                    className={cn(
-                      'w-4 h-4',
-                      myGroups.length > 0 && 'text-teal-600 dark:text-teal-400'
-                    )}
-                    fill={myGroups.length > 0 ? 'currentColor' : 'none'}
-                  />
-                  {myGroups.map(group => (
-                    <span key={group} className={LABEL_CHIP_CLASS}>
-                      <bdi>{group}</bdi>
-                    </span>
-                  ))}
-                </button>
-              </>
-            )}
-
-            {!isPlayMode && song.GroupBy && (
-              <span className={GROUP_CHIP_CLASS}>
-                <bdi>{song.GroupBy}</bdi>
-              </span>
-            )}
-          </div>
-        </div>
-
-        {!isPlayMode && (
-          <div className="print:hidden flex items-center gap-2 shrink-0">
-            {text && (
-              <button
-                type="button"
-                title={isControlsOpen ? t('Hide display controls') : t('Show display controls')}
-                aria-label={
-                  isControlsOpen ? t('Hide display controls') : t('Show display controls')
-                }
-                aria-expanded={isControlsOpen}
-                onClick={() => setIsControlsOpen(!isControlsOpen)}
-                className={cn(
-                  'p-2.5',
-                  isControlsOpen ? ACTIVE_ICON_BUTTON_CLASS : NEUTRAL_ICON_BUTTON_CLASS
+              <div className="print:hidden flex items-center gap-2 shrink-0">
+                {text && (
+                  <button
+                    type="button"
+                    title={t('Settings')}
+                    aria-label={t('Settings')}
+                    onClick={() => setSettingsOpen(true)}
+                    className={cn(NEUTRAL_ICON_BUTTON_CLASS, 'p-2.5', panelAtSide && 'xl:hidden')}
+                  >
+                    <SlidersHorizontal className="size-5" />
+                  </button>
                 )}
-              >
-                <SlidersHorizontal className="w-5 h-5" />
-              </button>
+                <WishlistButton songName={song.Name} />
+                <SongOverflowMenu song={song} canEdit={canEdit} onEdit={() => openEditSong(song)} />
+              </div>
             )}
-
-            <SongOverflowMenu song={song} canEdit={canEdit} onEdit={() => openEditSong(song)} />
           </div>
+
+          {text ? (
+            <SongContent
+              songName={song.Name}
+              text={text}
+              steps={transpose?.steps ?? 0}
+              useFlats={transpose?.useFlats ?? false}
+              columnClass={columnClass}
+              hideTextLine={hideTextLine}
+              // Chords always show in Play mode — its bar has no toggle to bring them back.
+              hideChordLine={hideChordLine && !isPlayMode}
+              fontSize={fontSize}
+              chordInstrument={chordDiagramInstrument}
+              showChordStrip={chordStripVisible && !isPlayMode}
+              inlineChordDiagrams={chordDiagramInline}
+              chordDiagramScale={chordDiagramScale}
+              chordNotation={chordNotation}
+              notesEditable={!isPlayMode}
+              chordTapEnabled={!isPlayMode}
+            />
+          ) : (
+            <EmptyState
+              title={t('Text not found for this song')}
+              message={t('The selected song does not have any text available.')}
+            />
+          )}
+        </div>
+        {!isPlayMode && text && panelAtSide && (
+          <aside className="print:hidden sticky top-16 hidden rounded-2xl border border-border-subtle bg-card p-4 xl:block">
+            {settings({ onCollapse: () => setSongInspectorCollapsed(true) })}
+          </aside>
         )}
       </div>
 
-      {text && !isPlayMode && (
-        <SongControlsPanel
-          open={isControlsOpen}
-          fontSize={fontSize}
-          onFontSizeChange={setFontSize}
-          resetFontSize={globalDisplayDefaults.fontSize}
-          originalTonality={originalTonality}
-          targetTonality={targetTonality}
-          onTransposeChange={handleTransposeChange}
-          capo={capo}
-          onCapoChange={handleCapoChange}
-          columnClass={columnClass}
-          onColumnClassChange={setColumnClass}
-          hideTextLine={hideTextLine}
-          hideChordLine={hideChordLine}
-          onToggleTextLine={() => setHideTextLine(!hideTextLine)}
-          onToggleChordLine={() => setHideChordLine(!hideChordLine)}
-          canPrint={Boolean(text)}
-          chordInstrument={chordDiagramInstrument}
-          onChordInstrumentChange={setChordDiagramInstrument}
-          showChordStrip={chordStripVisible}
-          onToggleChordStrip={() => setChordStripVisible(!chordStripVisible)}
-          showChordInline={chordDiagramInline}
-          onToggleChordInline={() => setChordDiagramInline(!chordDiagramInline)}
-          chordDiagramScale={chordDiagramScale}
-          onChordDiagramScaleChange={setChordDiagramScale}
-        />
-      )}
-
-      {text ? (
-        <SongContent
-          songName={song.Name}
-          text={text}
-          steps={transpose?.steps ?? 0}
-          useFlats={transpose?.useFlats ?? false}
-          columnClass={columnClass}
-          hideTextLine={hideTextLine}
-          // Chords always show in Play mode — its bar has no toggle to bring them back.
-          hideChordLine={hideChordLine && !isPlayMode}
-          fontSize={fontSize}
-          chordInstrument={chordDiagramInstrument}
-          showChordStrip={chordStripVisible && !isPlayMode}
-          inlineChordDiagrams={chordDiagramInline}
-          chordDiagramScale={chordDiagramScale}
-          chordNotation={chordNotation}
-          notesEditable={!isPlayMode}
-          chordTapEnabled={!isPlayMode}
-        />
-      ) : (
-        <EmptyState
-          title={t('Text not found for this song')}
-          message={t('The selected song does not have any text available.')}
-        />
-      )}
-
-      {/* Play mode has its own (hold-to-confirm) prev/next in the bar. */}
+      {/* Play mode has its own (hold-to-confirm) bar. */}
       {!isPlayMode && (
-        <SongNavigation
+        <SongBar
           navigation={navigation}
           onNavigate={goToSong}
           prevNumber={prevNumber}
           nextNumber={nextNumber}
           total={setlistLength}
+          onPlayMode={enterPlayMode}
         />
+      )}
+      {!isPlayMode && text && (
+        <SongSheet
+          open={settingsOpen}
+          onOpenChange={setSettingsOpen}
+          title={t('Settings')}
+          side={dir === 'rtl' ? 'left' : 'right'}
+        >
+          {settings({
+            onDock: () => {
+              setSongInspectorCollapsed(false);
+              setSettingsOpen(false);
+            },
+          })}
+        </SongSheet>
       )}
 
       <GroupEditorDialog
@@ -521,6 +526,6 @@ export function SongDetailPage() {
           </>,
           document.body
         )}
-    </div>
+    </PageContainer>
   );
 }

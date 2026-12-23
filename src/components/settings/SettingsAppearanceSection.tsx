@@ -10,8 +10,7 @@ const PREVIEW_LINES = [
   { chord: 'Em         C', lyric: 'Another line to preview' },
 ];
 
-// Same divider used between controls on the song page itself (SongControlsPanel).
-const DIVIDER = <div className="self-stretch w-px shrink-0 bg-gray-300 dark:bg-gray-600" />;
+const DIVIDER = <div className="self-stretch w-px shrink-0 bg-border" />;
 
 interface OrientationCardProps {
   orientation: Orientation;
@@ -25,8 +24,8 @@ function OrientationCard({ orientation, label }: OrientationCardProps) {
     useGlobalDisplayDefaultsFor(orientation);
 
   return (
-    <div className="space-y-2 rounded border border-gray-200 dark:border-gray-700 p-2">
-      <h4 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-gray-900 dark:text-gray-100">
+    <div className="space-y-2 rounded border border-border-subtle p-2">
+      <h4 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-foreground">
         <Smartphone
           className={orientation === 'landscape' ? 'size-3.5 rotate-90' : 'size-3.5'}
           aria-hidden="true"
@@ -41,17 +40,15 @@ function OrientationCard({ orientation, label }: OrientationCardProps) {
       </div>
 
       <div>
-        <p className="text-xs text-gray-900 dark:text-gray-100 mb-1">{t('Preview')}</p>
-        <div className="rounded border border-gray-200 dark:border-gray-700 p-2 overflow-hidden">
+        <p className="text-xs text-foreground mb-1">{t('Preview')}</p>
+        <div className="rounded border border-border-subtle p-2 overflow-hidden">
           <div
-            className={`song-preview font-sans text-gray-800 dark:text-gray-200 ${columnClass}`}
+            className={`song-preview font-sans text-foreground ${columnClass}`}
             style={{ fontSize: `${fontSize}px` }}
           >
             {PREVIEW_LINES.map((line, index) => (
               <div key={index} className="leading-none mb-1">
-                <div className="whitespace-pre-wrap text-blue-600 dark:text-blue-400">
-                  {line.chord}
-                </div>
+                <div className="whitespace-pre-wrap text-brand-ink">{line.chord}</div>
                 <div className="whitespace-pre-wrap">{t(line.lyric)}</div>
               </div>
             ))}
@@ -73,7 +70,7 @@ export function SettingsAppearanceSection() {
   const { t } = useTranslation();
   return (
     <div className="space-y-2">
-      <p className="text-xs text-gray-500 dark:text-gray-400">
+      <p className="text-xs text-muted-foreground">
         {t(
           "Defaults for any song you haven't zoomed/changed columns on individually — remembered separately for each orientation."
         )}

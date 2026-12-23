@@ -16,7 +16,7 @@ export function SettingsChordDiagramsSection() {
 
   return (
     <div className="space-y-3">
-      <p className="text-xs text-gray-500 dark:text-gray-400">
+      <p className="text-xs text-muted-foreground">
         {t(
           'Tap a chord in a song to see how to play it. Pick an instrument, or turn diagrams off.'
         )}

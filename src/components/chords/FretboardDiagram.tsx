@@ -28,7 +28,7 @@ export function FretboardDiagram({ position, strings, frets, width }: FretboardD
       viewBox={`0 0 ${viewWidth} ${viewHeight}`}
       width={width}
       height={(width * viewHeight) / viewWidth}
-      className="text-gray-800 dark:text-gray-200"
+      className="text-foreground"
       role="img"
     >
       {/* Nut (thick) when the chord sits at the top of the neck, otherwise a plain line + fret label. */}

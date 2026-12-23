@@ -12,6 +12,7 @@ import {
   Palette,
   SunMoon,
 } from 'lucide-react';
+import { PageContainer } from '@/components/layout/PageContainer';
 import { ThemeSelect } from '@/components/layout/ThemeSelect';
 import { MetronomeIcon } from '@/components/metronome/MetronomeIcon';
 import { AudioOutputButton } from '@/components/shared/AudioOutputButton';
@@ -66,7 +67,7 @@ const SECTIONS: {
     id: 'data',
     icon: Database,
     title: 'My data',
-    hint: 'Favorites, labels, notes and other per-song choices',
+    hint: 'Wishlist, labels, notes and other per-song choices',
   },
   { id: 'backup', icon: ArchiveRestore, title: 'Backup', hint: 'Export or import your local data' },
   { id: 'about', icon: Info, title: 'About', hint: 'Version, updates, FAQ' },
@@ -84,13 +85,13 @@ export interface SettingsReturnTo {
 
 function SubHeading({ children }: { children: ReactNode }) {
   return (
-    <h3 className="text-xs font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400 pb-1 border-b border-gray-200 dark:border-gray-700">
+    <h3 className="text-xs font-bold uppercase tracking-wide text-muted-foreground pb-1 border-b border-border-subtle">
       {children}
     </h3>
   );
 }
 
-/** A "label … control" row, like the burger menu's Theme/Language rows. */
+/** A "label … control" row, for Theme and Language. */
 function PreferenceRow({
   icon: Icon,
   label,
@@ -102,7 +103,7 @@ function PreferenceRow({
 }) {
   return (
     <div className="flex items-center gap-3 px-3 py-1.5 min-h-12">
-      <Icon className="w-4 h-4 shrink-0 text-gray-500 dark:text-gray-400" />
+      <Icon className="w-4 h-4 shrink-0 text-muted-foreground" />
       <span className="flex-1 text-sm font-medium">{label}</span>
       {children}
     </div>
@@ -125,7 +126,7 @@ function SectionContent({
     case 'appearance':
       return (
         <div className="space-y-6">
-          <div className="rounded-lg border border-gray-200 dark:border-gray-700 divide-y divide-gray-200 dark:divide-gray-700">
+          <div className="rounded-lg border border-border-subtle divide-y divide-border-subtle">
             <PreferenceRow icon={SunMoon} label={t('Theme')}>
               <ThemeSelect />
             </PreferenceRow>
@@ -148,7 +149,7 @@ function SectionContent({
           <SettingsMetronomeSection />
           <div className="space-y-3">
             <SubHeading>{t('Audio Output')}</SubHeading>
-            <p className="text-xs text-gray-500 dark:text-gray-400">
+            <p className="text-xs text-muted-foreground">
               {t(
                 'Send audio (currently just the metronome) to a specific output device instead of your system default.'
               )}
@@ -218,31 +219,29 @@ export function SettingsPage() {
   // Phone, no section picked: the category list.
   if (!active) {
     return (
-      <div className="p-4 pb-24 max-w-xl mx-auto">
+      <PageContainer>
         <h1 className="text-2xl font-bold mb-4">{t('Settings')}</h1>
-        <ul className="rounded-xl border border-gray-200 dark:border-gray-700 divide-y divide-gray-200 dark:divide-gray-700 overflow-hidden">
+        <ul className="rounded-xl border border-border-subtle divide-y divide-border-subtle overflow-hidden">
           {SECTIONS.map(({ id, icon: Icon, title, hint }) => (
             <li key={id}>
               <Link
                 to={sectionHref(id)}
                 state={linkState}
-                className="flex items-center gap-3 px-3 py-3 hover:bg-blue-50 dark:hover:bg-gray-800 transition-colors"
+                className="flex items-center gap-3 px-3 py-3 hover:bg-muted transition-colors"
               >
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-brand-ink">
                   <Icon className="w-5 h-5" />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-medium">{t(title)}</span>
-                  <span className="block text-xs text-gray-500 dark:text-gray-400 truncate">
-                    {t(hint)}
-                  </span>
+                  <span className="block text-xs text-muted-foreground truncate">{t(hint)}</span>
                 </span>
-                <ChevronRight className="w-5 h-5 shrink-0 text-gray-400 rtl:-scale-x-100" />
+                <ChevronRight className="w-5 h-5 shrink-0 text-muted-foreground rtl:-scale-x-100" />
               </Link>
             </li>
           ))}
         </ul>
-      </div>
+      </PageContainer>
     );
   }
 
@@ -251,7 +250,7 @@ export function SettingsPage() {
       <h2 id="settings-section-title" className="text-xl font-bold mb-1">
         {t(active.title)}
       </h2>
-      <p className="text-sm text-gray-500 dark:text-gray-400 mb-5">{t(active.hint)}</p>
+      <p className="text-sm text-muted-foreground mb-5">{t(active.hint)}</p>
       <SectionContent
         id={active.id}
         allSongs={allSongs}
@@ -263,11 +262,11 @@ export function SettingsPage() {
 
   // Phone, one section open full-screen.
   if (!isWide) {
-    return <div className="p-4 pb-24 max-w-xl mx-auto">{content}</div>;
+    return <PageContainer>{content}</PageContainer>;
   }
 
   return (
-    <div className="p-6 pb-24 max-w-5xl mx-auto grid grid-cols-[15rem_minmax(0,1fr)] gap-8">
+    <PageContainer className="grid grid-cols-[15rem_minmax(0,1fr)] gap-8">
       <nav aria-label={t('Settings')} className="sticky top-20 self-start">
         <h1 className="text-2xl font-bold mb-4 px-3">{t('Settings')}</h1>
         <ul className="space-y-0.5">
@@ -282,9 +281,7 @@ export function SettingsPage() {
                   aria-current={isActive ? 'page' : undefined}
                   className={cn(
                     'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
-                    isActive
-                      ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200'
-                      : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
+                    isActive ? 'bg-primary/10 text-foreground' : 'text-foreground hover:bg-muted'
                   )}
                 >
                   <Icon className="w-4 h-4 shrink-0" />
@@ -296,6 +293,6 @@ export function SettingsPage() {
         </ul>
       </nav>
       {content}
-    </div>
+    </PageContainer>
   );
 }

@@ -44,16 +44,17 @@ flowchart LR
 
 ## 2. Routes and pages
 
-`RootLayout` (in `src/App.tsx`) wraps every page. It owns the header, bottom
-tab bar, global modals, pull-to-refresh and the songs query, and passes data
+`RootLayout` (in `src/App.tsx`) wraps every page. It owns the header, the frame
+(sidebar or bottom bar), global modals, pull-to-refresh and the songs query, and passes data
 to pages through `RootOutletContext`.
 
 ```mermaid
 flowchart TD
-    Root["RootLayout (App.tsx)<br/>Header, BottomTabBar, Loader,<br/>pull-to-refresh, Toaster, ConfirmDialogHost"]
+    Root["RootLayout (App.tsx)<br/>Header, AppShell (Sidebar, BottomBar,<br/>MoreSheet), pull-to-refresh, Toaster, ConfirmDialogHost"]
 
     Root --> List["/ SongListPage"]
     Root --> Detail["/song/:songName SongDetailPage"]
+    Root --> Wish["/wishlist WishlistPage"]
     Root --> SetlistD["/setlists/:setlistId SetlistDetailPage"]
     Root --> Settings["/settings/:section? SettingsPage"]
 
@@ -65,7 +66,8 @@ flowchart TD
     List --> SongList[SongList + SearchBar + filters]
     List --> SetlistsView[SetlistsView]
     Detail --> SongContent[SongContent + ChordLine]
-    Detail --> Controls[SongControlsPanel<br/>transpose, capo, zoom, columns]
+    Detail --> Controls[SongSettings<br/>key, capo, zoom, columns, chords]
+    Detail --> Bar[SongBar<br/>previous, Play mode, next]
     Detail --> Play[Play mode<br/>PlayModeBar, auto-scroll]
     Settings --> Sections["Appearance, Language, Song display,<br/>Chord diagrams, Metronome,<br/>Google Sheets, My data, Backup, About"]
 ```
@@ -80,7 +82,7 @@ flowchart TB
     end
 
     subgraph State
-        contexts[src/contexts<br/>MenuContext]
+        contexts[src/contexts<br/>ShellActionsContext]
         hooks[src/hooks<br/>one hook per concern]
         RQ[TanStack Query<br/>songs, canEdit, sheetTitle]
     end
@@ -88,9 +90,9 @@ flowchart TB
     subgraph Logic["src/lib (no React)"]
         sheets[sheets/<br/>gviz, songsCache]
         google[google/<br/>auth, drive, sheetsWrite, sheetId]
-        songsLib[songs/<br/>search, sortAndFilter, effectivePins, songNumber]
+        songsLib[songs/<br/>search, sortAndFilter, formHeaders, songNumber]
         chordsLib[chords/<br/>parseLine, transpose, chordSyntax, chordDiagrams]
-        stores[Local stores<br/>favorites, pins, groups, setlists,<br/>keyPrefs, lineNotes, metronomePresets,<br/>displayConfig, appPreferences, chordPositions]
+        stores[Local stores<br/>wishlist, groups, setlists,<br/>keyPrefs, lineNotes, metronomePresets,<br/>displayConfig, appPreferences, chordPositions]
         transfer[Backup and transfer<br/>settingsBackupFormat, songSettingsTransfer,<br/>setlistFileTransfer, deepMerge]
     end
 
@@ -138,7 +140,7 @@ sequenceDiagram
         Q->>C: writeCachedSongs (keeps 3 newest)
         Q-->>R: fresh data
     end
-    R->>R: effective pins, then sortForDisplay
+    R->>R: sortForDisplay
     R-->>U: Outlet context allSongs
 ```
 
@@ -163,7 +165,7 @@ sequenceDiagram
     H-->>E: accessToken
     E->>D: checkCanEdit(tableId)
     D-->>E: true / false
-    Note over E: canEdit = true shows Add song and pencil icons
+    Note over E: canEdit = true and signed in: "+" and Edit song
     A->>F: Add or edit a song
     F->>F: validation/songForm.ts
     F->>W: getFirstSheetTitle (same tab gviz reads)
@@ -184,12 +186,7 @@ sequenceDiagram
 flowchart TD
     A[allSongs from the sheet] --> B[Drop songs without Name]
     B --> C[Sort A-Z by Name]
-    C --> D{Effectively pinned?}
-    D -- yes --> E{SortingPriority is a number?}
-    E -- yes --> F[Pinned, sorted by SortingPriority]
-    E -- no --> G[Pinned, A-Z]
-    D -- no --> H[Everything else, A-Z]
-    F & G & H --> I[Display list]
+    C --> I[Display list]
     I --> J{Active filters}
     J --> K[Group: sheet GroupBy OR local label]
     J --> L[Languages: multi-select]
@@ -197,24 +194,17 @@ flowchart TD
     M --> N["searchSongs: fuzzy, weighted fields<br/>name 5, tag 4, group 4, setlist 3, text 2, language 1<br/>exact phrase in lyrics beats fuzzy name match"]
     K & L & N --> O[Visible list]
 
-    P[Local override in localPins] -.-> D
-    Q[Sheet column PinedByDefault] -.-> D
 ```
-
-**Effective pin rule:** the local override wins if the user toggled it.
-Otherwise the sheet's `PinedByDefault` applies
-(`src/lib/songs/effectivePins.ts`).
 
 ## 7. Prev / next navigation in a song
 
 ```mermaid
 flowchart TD
-    Start[Song opened] --> Ctx{Opened from a setlist?}
-    Ctx -- yes --> SL["Setlist order<br/>customIndex first, rest A-Z<br/>songs missing from the sheet are dropped"]
-    Ctx -- no --> Fav{Any local favorites?}
-    Fav -- yes --> FL[Navigate among favorites]
-    Fav -- no --> PL[Navigate among effectively pinned songs]
-    SL & FL & PL --> Nav["useSongNavigation: prev / next / currentIndex"]
+    Start[Song opened] --> Ctx{Opened from?}
+    Ctx -- setlist --> SL["Setlist order<br/>customIndex first, rest A-Z<br/>songs missing from the sheet are dropped"]
+    Ctx -- wishlist --> WL["Wishlist, newest first<br/>as it was when the page opened"]
+    Ctx -- other --> All[All songs A-Z]
+    SL & WL & All --> Nav["useSongNavigation: prev / next / currentIndex"]
     Nav --> Swipe[Swipe, buttons, or hold-to-confirm in Play mode]
 ```
 
@@ -303,8 +293,7 @@ flowchart LR
 
 | Category                   | Store                  | Hook                                               |
 | :------------------------- | :--------------------- | :------------------------------------------------- |
-| Favorites                  | `localFavorites.ts`    | `useLocalFavorites`                                |
-| Pins (override)            | `localPins.ts`         | `useEffectivePins`                                 |
+| Wishlist                   | `localWishlist.ts`     | `useLocalWishlist`                                 |
 | Labels                     | `localGroups.ts`       | `useLocalGroups`                                   |
 | Setlists                   | `localSetlists.ts`     | `useLocalSetlists`                                 |
 | Key/capo per song          | `songKeyPrefs.ts`      | read directly                                      |
@@ -329,7 +318,7 @@ sequenceDiagram
     participant S as Per-song stores
     participant SS as savedSheets
     Note over SC: start-up: scope from the URL,<br/>one-time copy of old unscoped keys
-    URL->>R: tableId changes (menu, Settings, link)
+    URL->>R: tableId changes (switcher, Settings, link)
     R->>SC: setActiveScope("sheet:" + tableId)<br/>(layout effect)
     SC->>S: reload() of each registered store
     S-->>R: listeners: pages re-render with the new sheet's data
@@ -341,7 +330,7 @@ sequenceDiagram
 
 ```mermaid
 flowchart LR
-    Stores[(All local stores)] -- "Settings → Backup" --> Full["ExportedSettings v3 (JSON)<br/>favorites, pinOverrides, customGroups,<br/>tonalityPrefs, lineNotes, setlists,<br/>metronomePresets, chordPositions, displayOverrides,<br/>appearanceDefaults, appPreferences<br/>+ sheet, or sheets[] for all saved sheets"]
+    Stores[(All local stores)] -- "Settings → Backup" --> Full["ExportedSettings v3 (JSON)<br/>favorites (wishlist), customGroups,<br/>tonalityPrefs, lineNotes, setlists,<br/>metronomePresets, chordPositions, displayOverrides,<br/>appearanceDefaults, appPreferences<br/>+ sheet, or sheets[] for all saved sheets"]
     Stores -- "per song" --> One["songSettingsTransfer<br/>same format, filtered to one song"]
     Stores -- "per setlist" --> SLF[setlistFileTransfer]
     Full --> Import[Import]
@@ -365,7 +354,6 @@ without code changes. Only the columns below are special-cased.
 erDiagram
     SHEET_ROW {
         string Name "required, unique key for local data"
-        boolean PinedByDefault "default pin for everyone"
         string Language
         string Tonality "original key"
         number BPM
@@ -375,7 +363,6 @@ erDiagram
         url YouTube
         url Chordify
         string GroupBy "filter group"
-        number SortingPriority "order among pinned"
         number _rowIndex "not a column, row number for writes"
     }
     SETLIST {
@@ -394,8 +381,7 @@ erDiagram
     }
     SONG_LOCAL_DATA {
         string songName
-        boolean favorite
-        boolean pinOverride
+        boolean wishlist
         string keyAndCapo
         map lineNotes
         object metronomePreset

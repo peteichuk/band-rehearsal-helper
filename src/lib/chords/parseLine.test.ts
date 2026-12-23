@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { isChordLine, splitIntoSections, splitLineIntoSegments } from '@/lib/chords/parseLine';
+import {
+  isChordLine,
+  isPureChordLine,
+  pairChordsWithLyric,
+  splitIntoSections,
+  splitLineIntoSegments,
+} from '@/lib/chords/parseLine';
 
 const chordsOf = (line: string) =>
   splitLineIntoSegments(line)
@@ -122,5 +128,95 @@ describe('more chord spellings in a line', () => {
   ])('finds no chord in the text "%s"', line => {
     expect(chordsOf(line)).toEqual([]);
     expect(isChordLine(line)).toBe(false);
+  });
+});
+
+describe('isPureChordLine', () => {
+  it.each(['Am  G/B  (C7(b9)  G)', '   E', '( Am )'])('is true for "%s"', line => {
+    expect(isPureChordLine(line)).toBe(true);
+  });
+
+  it.each(['A hard day', 'Am you', '', '   ', '()'])('is false for "%s"', line => {
+    expect(isPureChordLine(line)).toBe(false);
+  });
+});
+
+describe('pairChordsWithLyric', () => {
+  const equal = (text: string) => text.length * 8;
+  const narrowSpaces = (text: string) =>
+    [...text].reduce((width, char) => width + (char === ' ' ? 4 : 8), 0);
+
+  const pair = (chords: string, lyric: string, measure = equal) =>
+    pairChordsWithLyric(chords, lyric, measure);
+  const atoms = (chords: string, lyric: string, measure = equal) =>
+    pair(chords, lyric, measure).flatMap(word =>
+      word.map(atom => ({
+        chords: atom.chords.map(token => token.map(part => part.value).join('')),
+        text: atom.text.map(part => part.value).join(''),
+      }))
+    );
+  const under = (chord: string, list: ReturnType<typeof atoms>) =>
+    list.find(atom => atom.chords.includes(chord))?.text;
+
+  it('puts a chord at its column when all characters have one width', () => {
+    expect(atoms('C     G', 'Hello world')).toEqual([
+      { chords: ['C'], text: 'Hello ' },
+      { chords: ['G'], text: 'world' },
+    ]);
+  });
+
+  it('follows the width of the text, not the count of characters', () => {
+    const list = atoms(`E${' '.repeat(31)}B`, 'Happy birthday to you', narrowSpaces);
+    expect(under('B', list)).toBe('you');
+  });
+
+  it('keeps chords after the end of the lyric apart and in order', () => {
+    const list = atoms('C          F   G', 'Hi');
+    expect(list.map(atom => atom.chords)).toEqual([['C'], ['F'], ['G']]);
+    expect(list.map(atom => atom.text)).toEqual(['Hi', '', '']);
+    // Each one is a word of its own, so the row can wrap between them.
+    expect(pair('C          F   G', 'Hi')).toHaveLength(3);
+  });
+
+  it('returns all the lyric and all the chords in order', () => {
+    const list = atoms('Am   F  C    G', 'one two three');
+    expect(list.map(atom => atom.text).join('')).toBe('one two three');
+    expect(list.flatMap(atom => atom.chords)).toEqual(['Am', 'F', 'C', 'G']);
+  });
+
+  it('keeps parentheses as text around the chord', () => {
+    const [word] = pair('(C7(b9)  G)', 'la la la la');
+    expect(word[0].chords[0]).toEqual([
+      { type: 'text', value: '(' },
+      { type: 'chord', value: 'C7(b9)' },
+    ]);
+  });
+
+  it('keeps the parts of one word together', () => {
+    const words = pair('C   G', 'sunshine day');
+    expect(words.map(word => word.map(atom => atom.text.map(p => p.value).join('')))).toEqual([
+      ['suns', 'hine '],
+      ['day'],
+    ]);
+  });
+
+  it('does not cut a chord word of the lyric line', () => {
+    const list = atoms('C  G', 'Em7 go');
+    expect(list.map(atom => atom.text).join('|')).toContain('Em7');
+  });
+
+  it('moves a chord from a space to the next word, so it does not push words apart', () => {
+    const list = atoms('  C', 'my dear');
+    expect(under('C', list)).toBe('dear');
+  });
+
+  it('lets a line without spaces wrap between its Japanese characters', () => {
+    const words = pair('C', 'さくらさく');
+    expect(words).toHaveLength(5);
+  });
+
+  it.each(['مرحبا', 'क्षमा', 'আমার'])('does not cut the word "%s"', word => {
+    const list = atoms('  C', word);
+    expect(list).toEqual([{ chords: ['C'], text: word }]);
   });
 });

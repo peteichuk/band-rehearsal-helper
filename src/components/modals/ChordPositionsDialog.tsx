@@ -60,7 +60,7 @@ export function ChordPositionsDialog({ open, onClose }: ChordPositionsDialogProp
         <DialogTitle>{t('Chord positions')}</DialogTitle>
 
         {rows.length === 0 ? (
-          <p className="text-xs text-gray-500 dark:text-gray-400">{t('Nothing cached yet.')}</p>
+          <p className="text-xs text-muted-foreground">{t('Nothing cached yet.')}</p>
         ) : (
           <div className="min-h-0 space-y-4 overflow-y-auto">
             {CHORD_INSTRUMENTS.map(instrument => {
@@ -69,9 +69,9 @@ export function ChordPositionsDialog({ open, onClose }: ChordPositionsDialogProp
               return (
                 <section key={instrument}>
                   <h4 className="mb-1 text-sm font-semibold">{instrumentLabel(instrument)}</h4>
-                  <div className="rounded border border-gray-300 dark:border-gray-600">
+                  <div className="rounded border border-border">
                     <table className="w-full text-sm">
-                      <thead className="bg-gray-100 text-start text-xs text-gray-500 dark:bg-gray-800 dark:text-gray-400">
+                      <thead className="bg-muted text-start text-xs text-muted-foreground">
                         <tr>
                           <th className="px-2 py-1 font-medium">{t('Applies to')}</th>
                           <th className="px-2 py-1 font-medium">{t('Chord')}</th>
@@ -85,18 +85,18 @@ export function ChordPositionsDialog({ open, onClose }: ChordPositionsDialogProp
                         {group.map(row => (
                           <tr
                             key={`${row.scope}|${row.songName ?? ''}|${row.instrument}|${row.chord}`}
-                            className="border-t border-gray-300 dark:border-gray-600"
+                            className="border-t border-border"
                           >
                             <td className="px-2 py-1 align-middle">
                               {row.scope === 'global' ? t('All songs') : <bdi>{row.songName}</bdi>}
                             </td>
                             <td className="px-2 py-1 align-middle">
-                              <strong dir="ltr" className="text-blue-600 dark:text-blue-400">
+                              <strong dir="ltr" className="text-brand-ink">
                                 {row.chord}
                               </strong>
                             </td>
                             <td className="px-2 py-1 align-middle">
-                              <div className="inline-block rounded border border-gray-300 p-1 dark:border-gray-600">
+                              <div className="inline-block rounded border border-border p-1">
                                 <ChordDiagram
                                   chord={row.chord}
                                   instrument={row.instrument}
@@ -109,7 +109,7 @@ export function ChordPositionsDialog({ open, onClose }: ChordPositionsDialogProp
                               <ArrowRight className="size-4 rtl:-scale-x-100" />
                             </td>
                             <td className="px-2 py-1 align-middle">
-                              <div className="inline-block rounded border border-gray-300 p-1 dark:border-gray-600">
+                              <div className="inline-block rounded border border-border p-1">
                                 <ChordDiagram
                                   chord={row.chord}
                                   instrument={row.instrument}

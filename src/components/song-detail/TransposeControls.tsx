@@ -12,18 +12,25 @@ import { getTransposeOptions, type TransposeOption } from '@/lib/chords/transpos
 import { isolate } from '@/lib/textDirection';
 
 interface TransposeControlsProps {
+  /** Changes when the song changes: the key of the URL is restored again. */
+  resetKey?: string;
   originalTonality: string;
   /** Tonality name to pre-select (e.g. from a shared URL), or null for the original key. */
   targetTonality?: string | null;
   onTransposeChange: (option: TransposeOption) => void;
 }
 
-export function TransposeControls({
+/**
+ * The selected key of a song. It restores the key of the URL when the song
+ * changes, so it must stay mounted while the song is open (the sheet that
+ * shows `TransposeView` is not).
+ */
+export function useTransposeSelection({
   originalTonality,
   targetTonality,
   onTransposeChange,
+  resetKey,
 }: TransposeControlsProps) {
-  const { t } = useTranslation();
   const options = useMemo(() => getTransposeOptions(originalTonality), [originalTonality]);
 
   const initialIndex = useMemo(() => {
@@ -39,25 +46,18 @@ export function TransposeControls({
 
   const [selectedIndex, setSelectedIndex] = useState(initialIndex);
 
-  // Resyncs to the restored option whenever the song (or its target
-  // tonality) changes. This always reads straight off initialIndex/options,
-  // never off `selectedIndex` — that state still belongs to whichever song
-  // was selected *before*. `options[selectedIndex]` can land on a bogus,
-  // unrelated entry for the new song for one tick before this effect
-  // corrects it, since options is a brand new array (new song's tonalities)
-  // but selectedIndex hasn't been updated yet. Notifying off that stale
-  // index was the original bug: it told the parent to save a leftover
-  // tonality against the wrong song.
+  // Reads off initialIndex, never off the old `selectedIndex`: that state
+  // still belongs to the previous song for one tick, and notifying from it
+  // saved a leftover key against the wrong song.
   useEffect(() => {
     setSelectedIndex(initialIndex);
     const option = options[initialIndex];
     if (option) onTransposeChange(option);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialIndex, options]);
+  }, [initialIndex, options, resetKey]);
 
-  // A real user pick notifies synchronously from the event handler itself —
-  // never through an effect keyed on `selectedIndex`, which is exactly what
-  // let a stale index slip through above.
+  // A real pick notifies from the event handler, not from an effect on
+  // `selectedIndex`, which let a stale index through.
   const select = (index: number) => {
     setSelectedIndex(index);
     const option = options[index];
@@ -71,6 +71,16 @@ export function TransposeControls({
     select(next);
   };
 
+  return { options, selectedIndex, select, step };
+}
+
+export function TransposeView({
+  options,
+  selectedIndex,
+  select,
+  step,
+}: ReturnType<typeof useTransposeSelection>) {
+  const { t } = useTranslation();
   return (
     <div className="flex items-center justify-center gap-2">
       <Button type="button" size="icon" className="min-w-10 text-white" onClick={() => step(-1)}>
@@ -97,4 +107,8 @@ export function TransposeControls({
       </Button>
     </div>
   );
+}
+
+export function TransposeControls(props: TransposeControlsProps) {
+  return <TransposeView {...useTransposeSelection(props)} />;
 }

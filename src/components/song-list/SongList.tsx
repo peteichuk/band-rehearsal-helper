@@ -27,7 +27,7 @@ export function SongList({
   }
 
   return (
-    <div className="divide-y divide-gray-100 dark:divide-gray-800">
+    <div className="divide-y divide-border-subtle">
       {songs.map((song, index) => (
         <SongListItem
           key={`${song.Name}-${index}`}

@@ -53,7 +53,7 @@ export function ChordInstrumentSelect({ value, onChange }: ChordInstrumentSelect
     <Select value={value} onValueChange={next => onChange(next as ChordDiagramSetting)}>
       <SelectTrigger
         title={t('Chord diagrams')}
-        className="w-auto gap-2 bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600"
+        className="w-auto gap-2 bg-background border-border"
       >
         <SelectValue />
       </SelectTrigger>
@@ -83,11 +83,11 @@ interface ChordDiagramControlsProps {
   onScaleChange: (next: number) => void;
 }
 
-const SCALE_STEP = 10;
-const MIN_SCALE = 40;
-const DEFAULT_SCALE = 100;
+export const SCALE_STEP = 10;
+export const MIN_SCALE = 40;
+export const DEFAULT_SCALE = 100;
 
-function ToggleButton({
+export function ToggleButton({
   active,
   title,
   onClick,

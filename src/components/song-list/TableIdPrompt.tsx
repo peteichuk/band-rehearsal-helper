@@ -32,7 +32,7 @@ export function TableIdPrompt({ initialValue, onLoad, loading = false }: TableId
         disabled={loading}
         // text-base (16px) is deliberate — iOS Safari auto-zooms the page on
         // focus for any input with a computed font-size under 16px.
-        className="flex-1 py-[7px] px-3 rounded text-base text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-400 min-w-[100px] w-full disabled:opacity-60"
+        className="flex-1 py-[7px] px-3 rounded text-base text-foreground bg-background border border-border focus:outline-none focus:ring-2 focus:ring-ring min-w-[100px] w-full disabled:opacity-60"
       />
       <button
         type="button"

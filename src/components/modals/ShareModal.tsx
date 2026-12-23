@@ -50,7 +50,7 @@ export function ShareModal({ open, onOpenChange, title }: ShareModalProps) {
       <DialogContent className="max-w-md max-h-[80vh] flex flex-col overflow-hidden">
         <DialogTitle>{title || t('Share this link:')}</DialogTitle>
 
-        <div className="min-h-0 overflow-y-auto flex flex-col gap-4">
+        <div className="-m-1 min-h-0 overflow-y-auto p-1 flex flex-col gap-4">
           {/* Always dark-on-white, with a quiet zone, so it stays scannable in dark mode. */}
           <QRCodeSVG
             value={shareUrl}
@@ -67,7 +67,7 @@ export function ShareModal({ open, onOpenChange, title }: ShareModalProps) {
               readOnly
               dir="ltr"
               value={shareUrl}
-              className="flex-1 px-2 py-1 rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-sm"
+              className="flex-1 px-2 py-1 rounded border border-border bg-background text-foreground text-sm"
             />
             <Button type="button" onClick={copyLink} title={t('Copy link')}>
               <CopyIcon />

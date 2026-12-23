@@ -80,11 +80,11 @@ export function GroupEditorDialog({ open, onOpenChange, songName }: GroupEditorD
             // text-base (16px) is deliberate — iOS Safari auto-zooms the
             // page on focus for any input with a computed font-size under
             // 16px.
-            className="w-full py-[7px] px-3 rounded text-base border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-400"
+            className="w-full py-[7px] px-3 rounded text-base border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
           />
 
           {suggestions.length > 0 && (
-            <ul className="mt-1 max-h-48 overflow-y-auto border border-gray-200 dark:border-gray-700 rounded divide-y divide-gray-100 dark:divide-gray-700">
+            <ul className="mt-1 max-h-48 overflow-y-auto border border-border-subtle rounded divide-y divide-border-subtle">
               {suggestions.map(name => (
                 <li key={name}>
                   <button
@@ -93,9 +93,7 @@ export function GroupEditorDialog({ open, onOpenChange, songName }: GroupEditorD
                       if (songName) addGroup(songName, name);
                       setInput('');
                     }}
-                    className={cn(
-                      'w-full text-start px-2 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700'
-                    )}
+                    className={cn('w-full text-start px-2 py-2 text-sm hover:bg-muted')}
                   >
                     {name}
                   </button>

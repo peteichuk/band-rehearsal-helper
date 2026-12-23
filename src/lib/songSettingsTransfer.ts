@@ -1,5 +1,4 @@
-import { getLocalFavorites, setLocalFavorites } from '@/lib/localFavorites';
-import { deletePinOverride, getPinOverrides, setPinOverrides } from '@/lib/localPins';
+import { getWishlist, setWishlist } from '@/lib/localWishlist';
 import { addSongGroup, deleteSongGroups, getAllLocalGroups } from '@/lib/localGroups';
 import {
   deleteSongTonalityPref,
@@ -23,35 +22,32 @@ export type ImportConflictChoice = 'cancel' | 'merge' | 'replace';
 /** True if there's anything locally saved for this song worth exporting. */
 export function hasSongSettings(songName: string): boolean {
   return Boolean(
-    getPinOverrides()[songName] !== undefined ||
     getAllLocalGroups()[songName]?.length ||
     getAllSongTonalityPrefs()[songName] ||
     getSongLineNotesSnapshot()[songName] ||
     getMetronomePresetsSnapshot()[songName] ||
-    getLocalFavorites().includes(songName)
+    getWishlist().includes(songName)
   );
 }
 
 /**
- * Exports just this one song's own local data (pin override, tags,
- * tonality/capo, line notes, metronome preset, favorite status) — same
+ * Exports just this one song's own local data (tags,
+ * tonality/capo, line notes, metronome preset, heart) — same
  * `ExportedSettings` shape Settings → Backup uses, just with every per-song
  * field filtered down to this one key, so the file drops straight into
  * Backup's own Import too.
  */
 export function downloadSongSettingsAsFile(songName: string) {
-  const pinOverride = getPinOverrides()[songName];
   const groups = getAllLocalGroups()[songName];
   const tonalityPref = getAllSongTonalityPrefs()[songName];
   const lineNotes = getSongLineNotesSnapshot()[songName];
   const metronomePreset = getMetronomePresetsSnapshot()[songName];
-  const isFavorite = getLocalFavorites().includes(songName);
+  const isFavorite = getWishlist().includes(songName);
 
   const data: ExportedSettings = {
     version: 2,
     exportedAt: new Date().toISOString(),
     ...(isFavorite && { favorites: [songName] }),
-    ...(pinOverride !== undefined && { pinOverrides: { [songName]: pinOverride } }),
     ...(groups?.length && { customGroups: { [songName]: groups } }),
     ...(tonalityPref && { tonalityPrefs: { [songName]: tonalityPref } }),
     ...(lineNotes && { lineNotes: { [songName]: lineNotes } }),
@@ -69,10 +65,10 @@ export function downloadSongSettingsAsFile(songName: string) {
 }
 
 function applyFavorite(songName: string, isFavoriteInFile: boolean) {
-  const current = getLocalFavorites();
+  const current = getWishlist();
   const isFavoriteNow = current.includes(songName);
   if (isFavoriteInFile === isFavoriteNow) return false;
-  setLocalFavorites(
+  setWishlist(
     isFavoriteInFile ? [...current, songName] : current.filter(name => name !== songName)
   );
   return true;
@@ -96,7 +92,6 @@ export async function parseSongSettingsFile(file: File): Promise<Partial<Exporte
 export function songHasDataInFile(parsed: Partial<ExportedSettings>, songName: string): boolean {
   return Boolean(
     parsed.favorites?.includes(songName) ||
-    parsed.pinOverrides?.[songName] !== undefined ||
     parsed.customGroups?.[songName]?.length ||
     parsed.tonalityPrefs?.[songName] ||
     parsed.lineNotes?.[songName] ||
@@ -118,7 +113,7 @@ export function songHasDataInFile(parsed: Partial<ExportedSettings>, songName: s
  *
  * `mode: 'merge'` keeps whatever's already saved for this song and layers
  * the file's values on top, winning only where both sides have the same
- * field (pin override, tonality, a given line note, a given metronome
+ * field (tonality, a given line note, a given metronome
  * preset field) and simply adding on top where only the file has it (tags).
  * `mode: 'replace'` discards this song's current local settings entirely
  * first, for every category — including ones the file doesn't mention —
@@ -133,15 +128,7 @@ export function applySongSettings(
 
   const isFavoriteInFile = Boolean(parsed.favorites?.includes(songName));
   if (mode === 'replace' || isFavoriteInFile) {
-    if (applyFavorite(songName, isFavoriteInFile)) imported.push('favorite status');
-  }
-
-  const pinOverride = parsed.pinOverrides?.[songName];
-  if (pinOverride !== undefined) {
-    setPinOverrides({ ...getPinOverrides(), [songName]: pinOverride });
-    imported.push('pin override');
-  } else if (mode === 'replace') {
-    deletePinOverride(songName);
+    if (applyFavorite(songName, isFavoriteInFile)) imported.push('wishlist');
   }
 
   const groups = parsed.customGroups?.[songName];

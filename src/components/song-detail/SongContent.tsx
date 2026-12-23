@@ -1,15 +1,17 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
-import { splitIntoSections, splitLineIntoSegments } from '@/lib/chords/parseLine';
+import { isPureChordLine, splitIntoSections, splitLineIntoSegments } from '@/lib/chords/parseLine';
 import { transposeChord, type ChordNotation } from '@/lib/chords/transpose';
 import type { ChordDiagramSetting } from '@/lib/chords/chordDiagrams';
 import { ChordPopover, type OpenChord } from '@/components/chords/ChordPopover';
 import { ChordStrip } from '@/components/chords/ChordStrip';
 import { ChordSongContext } from '@/hooks/useChordPositions';
 import { ChordLine } from '@/components/song-detail/ChordLine';
+import { ChordPair } from '@/components/song-detail/ChordPair';
 import { InlineNote } from '@/components/song-detail/InlineNote';
 import { selectionAwareClick } from '@/lib/selectionAwareClick';
+import { useTextMeasure } from '@/hooks/useTextMeasure';
 import { useSongLineNotes } from '@/hooks/useSongLineNotes';
 import { Button } from '@/components/ui/button';
 import {
@@ -69,6 +71,7 @@ export function SongContent({
   const [editingKey, setEditingKey] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
   const [openChord, setOpenChord] = useState<OpenChord | null>(null);
+  const measure = useTextMeasure();
   const openChordPopover = (chord: string, anchor: HTMLElement) => setOpenChord({ chord, anchor });
 
   // Every distinct chord of the song as it's displayed (transposed), in
@@ -112,23 +115,24 @@ export function SongContent({
         id="songContent"
         dir={songDirection}
         className={cn(
-          'font-sans text-sm text-gray-800 dark:text-gray-200 bg-white dark:bg-gray-900 overflow-y-visible',
+          'font-sans text-sm text-foreground bg-background overflow-y-visible',
           columnClass
         )}
         style={fontSize ? { fontSize: `${fontSize}px` } : undefined}
       >
         {sections.map((section, sectionIndex) => {
           const titleKey = `title:${sectionIndex}`;
+          const pairedLyricIndexes = new Set<number>();
           return (
             <div key={sectionIndex} className="pt-4">
-              <section className="song-section break-inside-avoid px-2 rounded border border-blue-200 dark:border-blue-900 relative overflow-y-visible">
+              <section className="song-section break-inside-avoid px-2 rounded border border-primary/30 relative overflow-y-visible">
                 {section.title && (
                   <strong
                     dir="auto"
                     onClick={
                       notesEditable ? selectionAwareClick(() => openEditor(titleKey)) : undefined
                     }
-                    className="font-semibold text-gray-900 dark:text-white relative bg-white dark:bg-gray-800 rounded border border-blue-200 dark:border-blue-900 py-1 px-2 -top-3 z-10 inline-block leading-none"
+                    className="font-semibold text-foreground relative bg-popover rounded border border-primary/30 py-1 px-2 -top-3 z-10 inline-block leading-none"
                   >
                     {section.title}
                   </strong>
@@ -144,30 +148,59 @@ export function SongContent({
                     />
                   )}
                   {section.lines.map((line, lineIndex) => {
+                    if (pairedLyricIndexes.has(lineIndex)) return null;
                     const lineKey = `${sectionIndex}:${lineIndex}`;
+                    const openNote = (key: string) =>
+                      notesEditable ? () => openEditor(key) : undefined;
+                    const common = {
+                      steps,
+                      useFlats,
+                      fontSize,
+                      inlineDiagramInstrument:
+                        inlineChordDiagrams && chordInstrument !== 'off'
+                          ? chordInstrument
+                          : undefined,
+                      diagramScale: chordDiagramScale / 100,
+                      chordNotation,
+                      onChordClick:
+                        chordInstrument === 'off' || !chordTapEnabled
+                          ? undefined
+                          : openChordPopover,
+                    };
+                    // A chord line and the lyric under it are one unit when both show.
+                    const lyric = section.lines[lineIndex + 1];
+                    if (
+                      !hideTextLine &&
+                      !hideChordLine &&
+                      lyric?.trim() &&
+                      isPureChordLine(line) &&
+                      !isPureChordLine(lyric)
+                    ) {
+                      pairedLyricIndexes.add(lineIndex + 1);
+                      const lyricKey = `${sectionIndex}:${lineIndex + 1}`;
+                      return (
+                        <ChordPair
+                          key={lineIndex}
+                          measure={measure}
+                          chords={{ line, note: notes[lineKey], onClick: openNote(lineKey) }}
+                          lyric={{
+                            line: lyric,
+                            note: notes[lyricKey],
+                            onClick: openNote(lyricKey),
+                          }}
+                          {...common}
+                        />
+                      );
+                    }
                     return (
                       <ChordLine
                         key={lineIndex}
                         line={line}
-                        steps={steps}
-                        useFlats={useFlats}
                         hideTextLine={hideTextLine}
                         hideChordLine={hideChordLine}
                         note={notes[lineKey]}
-                        onLineClick={notesEditable ? () => openEditor(lineKey) : undefined}
-                        fontSize={fontSize}
-                        inlineDiagramInstrument={
-                          inlineChordDiagrams && chordInstrument !== 'off'
-                            ? chordInstrument
-                            : undefined
-                        }
-                        diagramScale={chordDiagramScale / 100}
-                        chordNotation={chordNotation}
-                        onChordClick={
-                          chordInstrument === 'off' || !chordTapEnabled
-                            ? undefined
-                            : openChordPopover
-                        }
+                        onLineClick={openNote(lineKey)}
+                        {...common}
                       />
                     );
                   })}
@@ -222,7 +255,7 @@ export function SongContent({
             // text-base (16px), not the dialog's inherited text-sm (14px) —
             // iOS/Android auto-zoom the viewport on focusing any input under
             // 16px, and that zoom can stay stuck after the dialog closes.
-            className="w-full px-2 py-1 rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-base text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-400"
+            className="w-full px-2 py-1 rounded border border-border bg-background text-base text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
           />
           <DialogFooter>
             {editingKey && notes[editingKey] && (

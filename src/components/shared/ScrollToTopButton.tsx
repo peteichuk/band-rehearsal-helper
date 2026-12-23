@@ -1,27 +1,36 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowUp } from 'lucide-react';
-import { cn } from '@/lib/utils';
 
 const SHOW_AFTER_PX = 400;
+/** The scroll distance in one direction that changes the state. Small jitter (for example the iOS bounce) does not toggle the button. */
+const DIRECTION_DELTA_PX = 8;
 
-interface ScrollToTopButtonProps {
-  /**
-   * Whether `BottomTabBar` is showing on this page (it's hidden whenever
-   * `pageActions.showBack` is true, e.g. SetlistDetailPage) — `bottom-24`
-   * clears it; without it, that same gap just left the button floating oddly
-   * high above empty space, so it drops to `bottom-4` instead.
-   */
-  hasBottomNav?: boolean;
-}
-
-/** Floating "back to top" button for the library list — appears once scrolled past a threshold. The page itself scrolls on `window` (see scrollMemory.ts), not an inner container. */
-export function ScrollToTopButton({ hasBottomNav = true }: ScrollToTopButtonProps) {
+/**
+ * Floating "back to top" button for the library list. It shows when both
+ * rules are true: the page is scrolled past `SHOW_AFTER_PX`, and the user
+ * scrolls up. When the user scrolls down, the button hides. The page itself
+ * scrolls on `window` (see scrollMemory.ts), not an inner container.
+ */
+export function ScrollToTopButton() {
   const { t } = useTranslation();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > SHOW_AFTER_PX);
+    // The last scroll position where the direction was decided.
+    let anchorY = window.scrollY;
+    let scrollingUp = false;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y < anchorY - DIRECTION_DELTA_PX) {
+        scrollingUp = true;
+        anchorY = y;
+      } else if (y > anchorY + DIRECTION_DELTA_PX) {
+        scrollingUp = false;
+        anchorY = y;
+      }
+      setVisible(scrollingUp && y > SHOW_AFTER_PX);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -34,11 +43,7 @@ export function ScrollToTopButton({ hasBottomNav = true }: ScrollToTopButtonProp
       type="button"
       title={t('Scroll to top')}
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-      className={cn(
-        'print:hidden fixed inset-e-4 z-30 p-2.5 flex items-center justify-center rounded-full bg-blue-700 dark:bg-blue-600 text-white shadow-lg hover:bg-blue-800 dark:hover:bg-blue-700',
-        hasBottomNav ? 'bottom-24' : 'bottom-8'
-      )}
-      style={{ marginBottom: 'env(safe-area-inset-bottom)' }}
+      className="print:hidden fixed inset-e-5 bottom-[calc(10rem+env(safe-area-inset-bottom))] md:bottom-[calc(6rem+env(safe-area-inset-bottom))] xl:bottom-8 z-30 p-2.5 flex items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg hover:bg-primary/90"
     >
       <ArrowUp className="w-5 h-5" />
     </button>

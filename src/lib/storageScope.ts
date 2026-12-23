@@ -1,6 +1,6 @@
 /**
  * Storage scopes: each saved Google Sheet keeps its own per-song data
- * (favorites, pins, labels, setlists, tonality, line notes, metronome
+ * (wishlist, labels, setlists, tonality, line notes, metronome
  * presets, per-song chord positions, per-song display overrides).
  *
  * A per-song store reads and writes `scopedKey('localFavorites')` instead of
@@ -15,7 +15,6 @@
 /** Base keys of the per-song stores. The scoped key is `<base>::<scope>`. */
 export const SCOPED_STORAGE_KEYS = [
   'localFavorites',
-  'localPinOverrides',
   'localGroups',
   'localSetlists',
   'songTonalityPrefs',
@@ -24,6 +23,9 @@ export const SCOPED_STORAGE_KEYS = [
   'chordPositionsBySong',
   'songDisplayOverrides',
 ] as const;
+
+/** Keys of removed features. Nothing reads them; they go away with the data of their sheet. */
+const RETIRED_SCOPED_STORAGE_KEYS = ['localPinOverrides'];
 
 export type ScopedStorageKey = (typeof SCOPED_STORAGE_KEYS)[number];
 
@@ -158,7 +160,9 @@ export function scopeHasData(scope: string): boolean {
 /** Deletes every per-song key of a scope (Settings → Sheets → Remove, "also delete its data"). */
 export function deleteScopeData(scope: string) {
   try {
-    for (const base of SCOPED_STORAGE_KEYS) localStorage.removeItem(scopedKey(base, scope));
+    for (const base of [...SCOPED_STORAGE_KEYS, ...RETIRED_SCOPED_STORAGE_KEYS]) {
+      localStorage.removeItem(`${base}::${scope}`);
+    }
   } catch {
     // ignore (storage disabled)
   }

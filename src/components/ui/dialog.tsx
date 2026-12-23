@@ -26,15 +26,12 @@ function DialogClose({ ...props }: React.ComponentProps<typeof DialogPrimitive.C
 
 /** Shared across DialogOverlay and any custom (e.g. non-modal/forceMount) dialog that can't use DialogContent directly. */
 export const dialogOverlayClassName =
-  'fixed inset-0 isolate z-50 bg-black/10 duration-100 supports-backdrop-filter:backdrop-blur-xs data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0';
+  'fixed inset-0 isolate z-50 bg-black/40 duration-100 supports-backdrop-filter:backdrop-blur-xs data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0';
 
 /**
  * Shared across DialogContent and any custom (e.g. non-modal/forceMount)
- * dialog that can't use DialogContent directly. bg-white dark:bg-gray-900
- * (not the shadcn bg-popover token — that one's a visibly different, lighter
- * gray in dark mode) so every dialog's surface matches the rest of the
- * app's own content background (see e.g. SongContent.tsx), not a separate
- * "elevated popover" shade.
+ * dialog that can't use DialogContent directly. The surface is the
+ * `popover` token with a 1px edge.
  *
  * Sizing rule — one mobile gutter for every dialog: the 1rem side margin
  * (matching the app's p-4 page gutter) lives in the WIDTH,
@@ -47,7 +44,7 @@ export const dialogOverlayClassName =
  * exception and must cap itself with `max-w-[min(<size>,calc(100%-2rem))]`.
  */
 export const dialogContentClassName =
-  'fixed top-1/2 left-1/2 z-50 grid w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl bg-white dark:bg-gray-900 p-4 text-sm text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95';
+  'fixed top-1/2 left-1/2 z-50 grid w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl border bg-popover p-4 text-sm text-popover-foreground duration-100 outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95';
 
 function DialogOverlay({
   className,
@@ -117,7 +114,7 @@ function DialogFooter({
     <div
       data-slot="dialog-footer"
       className={cn(
-        '-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-xl border-t bg-muted/50 p-4 sm:flex-row sm:justify-end',
+        '-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-xl border-t border-border-subtle bg-muted/50 p-4 sm:flex-row sm:justify-end',
         className
       )}
       {...props}

@@ -1,4 +1,3 @@
-import type { PinOverrides } from '@/lib/localPins';
 import type { LocalGroups } from '@/lib/localGroups';
 import type { MetronomePreset } from '@/lib/metronomePresets';
 import type { ChordPositionsBackup } from '@/lib/chordPositions';
@@ -33,8 +32,8 @@ export interface ExportedSettings {
   sheets?: ExportedSheet[];
   displayOverrides?: SongDisplayOverrides;
   exportedAt: string;
+  /** The wishlist. The field name is from the time when it was "favorites". */
   favorites?: string[];
-  pinOverrides?: PinOverrides;
   customGroups?: LocalGroups;
   tonalityPrefs?: Record<string, string>;
   lineNotes?: Record<string, Record<string, string>>;
@@ -49,7 +48,6 @@ export interface ExportedSettings {
 export type ExportedSheetData = Pick<
   ExportedSettings,
   | 'favorites'
-  | 'pinOverrides'
   | 'customGroups'
   | 'tonalityPrefs'
   | 'lineNotes'

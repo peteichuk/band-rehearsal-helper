@@ -60,7 +60,7 @@ export function SettingsMetronomeSection() {
           disabled={!metronomeVisualFlash}
           onValueChange={value => setMetronomeFlashIntensity(value as FlashIntensity)}
         >
-          <SelectTrigger className="w-auto gap-2 bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600">
+          <SelectTrigger className="w-auto gap-2 bg-background border-border">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -93,7 +93,7 @@ export function SettingsMetronomeSection() {
             onBlur={commitBpm}
             onKeyDown={event => event.key === 'Enter' && event.currentTarget.blur()}
             // text-base (16px): mobile browsers zoom the page on focusing smaller inputs.
-            className="w-24 h-9 px-2 rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-base"
+            className="w-24 h-9 px-2 rounded border border-border bg-background text-base"
           />
         </div>
         <div className="space-y-1">
@@ -104,10 +104,10 @@ export function SettingsMetronomeSection() {
           />
         </div>
       </div>
-      <p className="text-xs text-gray-500 dark:text-gray-400">
+      <p className="text-xs text-muted-foreground">
         {t('The tempo is used for songs whose sheet row has no BPM.')}
       </p>
-      <p className="text-xs text-gray-500 dark:text-gray-400">
+      <p className="text-xs text-muted-foreground">
         {t(
           "The sound applies to songs without their own saved metronome preset; the time signature to songs whose sheet row doesn't have one."
         )}

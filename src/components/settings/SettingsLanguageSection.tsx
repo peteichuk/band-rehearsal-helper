@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Loader2 } from 'lucide-react';
+import { Spinner } from '@/components/ui/spinner';
 import {
   Select,
   SelectContent,
@@ -54,7 +54,7 @@ export function SettingsLanguageSection() {
       >
         {isLoading ? (
           <span className="flex items-center gap-1.5 text-muted-foreground">
-            <Loader2 className="size-4 animate-spin" />
+            <Spinner />
             {triggerLabel}
           </span>
         ) : (
