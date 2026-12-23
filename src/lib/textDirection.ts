@@ -1,7 +1,8 @@
 import { isChordLine } from '@/lib/chords/parseLine';
 import type { TextDirection } from '@/lib/locale';
 
-const RTL_LETTER = /\p{Script=Hebrew}|\p{Script=Arabic}/gu;
+// Letters only: vowel marks and Arabic digits do not count.
+const RTL_LETTER = /(?=\p{L})[\p{Script=Hebrew}\p{Script=Arabic}]/gu;
 const ANY_LETTER = /\p{L}/gu;
 
 /** 'rtl' when the text has more Hebrew and Arabic letters than other letters. */
