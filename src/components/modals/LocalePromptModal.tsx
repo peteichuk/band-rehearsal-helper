@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Loader2 } from 'lucide-react';
+import { Spinner } from '@/components/ui/spinner';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { setLocale, setLocalePromptSeen } from '@/lib/appPreferences';
@@ -53,11 +53,7 @@ export function LocalePromptModal({ open }: LocalePromptModalProps) {
               disabled={isLoading}
               onClick={() => choose(option.value)}
             >
-              {isLoading && picked === option.value ? (
-                <Loader2 className="size-4 animate-spin" />
-              ) : (
-                <span>{option.flag}</span>
-              )}
+              {isLoading && picked === option.value ? <Spinner /> : <span>{option.flag}</span>}
               <span>{option.label}</span>
             </Button>
           ))}

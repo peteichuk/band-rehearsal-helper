@@ -1,4 +1,6 @@
 import { useRef, useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { FloatingAddButton } from '@/components/layout/FloatingAddButton';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
@@ -8,7 +10,9 @@ import {
   List,
   ListMusic,
   MoreVertical,
+  Pencil,
   Plus,
+  SearchX,
   Share2,
   Trash2,
   Upload,
@@ -17,6 +21,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { ToggleButtonPair } from '@/components/shared/ToggleButtonPair';
@@ -72,6 +77,7 @@ export function SetlistsView({ allSongs }: SetlistsViewProps) {
     allSetlists,
     createSetlist,
     deleteSetlist,
+    renameSetlist,
     findSetlistByName,
     importSetlist,
     addSongToSetlist,
@@ -112,6 +118,7 @@ export function SetlistsView({ allSongs }: SetlistsViewProps) {
     ? allSetlists.filter(setlist => setlist.name.toLowerCase().includes(query.trim().toLowerCase()))
     : allSetlists;
   const [isCreateOpen, setIsCreateOpen] = useState(false);
+  const [renameTarget, setRenameTarget] = useState<Setlist | null>(null);
   const [isExportMode, setIsExportMode] = useState(false);
   const [selectedForExport, setSelectedForExport] = useState<Set<string>>(new Set());
   const [showExportOptions, setShowExportOptions] = useState(false);
@@ -152,8 +159,8 @@ export function SetlistsView({ allSongs }: SetlistsViewProps) {
     showToast(t('Setlist "{{name}}" deleted.', { name: isolate(setlist.name) }), 'success');
   };
 
-  const startExportMode = () => {
-    setSelectedForExport(new Set());
+  const startExportMode = (preselectedId?: string) => {
+    setSelectedForExport(new Set(preselectedId ? [preselectedId] : []));
     setQuery('');
     setIsExportMode(true);
   };
@@ -279,12 +286,12 @@ export function SetlistsView({ allSongs }: SetlistsViewProps) {
 
   return (
     <div>
-      <div className="sticky top-14 z-20 -mx-2 px-2 bg-white dark:bg-gray-900 pt-2 pb-2 mb-2">
+      <div className="sticky top-14 z-20 -mx-4 px-4 bg-background pt-2 pb-2 mb-2">
         <div className="flex items-center justify-between gap-2">
           {isExportMode ? (
             <>
               <div className="flex items-center gap-3">
-                <label className="flex items-center gap-1.5 text-sm text-gray-700 dark:text-gray-200">
+                <label className="flex items-center gap-1.5 text-sm text-foreground">
                   <input
                     type="checkbox"
                     checked={allSelectedForExport}
@@ -296,7 +303,7 @@ export function SetlistsView({ allSongs }: SetlistsViewProps) {
                 <button
                   type="button"
                   onClick={cancelExportMode}
-                  className="py-[9px] px-4 flex items-center rounded border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 text-sm font-medium"
+                  className="py-[9px] px-4 flex items-center rounded border border-border text-foreground hover:bg-muted text-sm font-medium"
                 >
                   {t('Cancel')}
                 </button>
@@ -305,7 +312,7 @@ export function SetlistsView({ allSongs }: SetlistsViewProps) {
                 type="button"
                 onClick={() => setShowExportOptions(true)}
                 disabled={selectedForExport.size === 0}
-                className="py-2.5 px-4 flex items-center gap-1.5 rounded bg-blue-700 dark:bg-blue-600 hover:bg-blue-800 dark:hover:bg-blue-700 text-white text-sm font-medium disabled:opacity-50 disabled:pointer-events-none"
+                className="py-2.5 px-4 flex items-center gap-1.5 rounded bg-primary text-primary-foreground hover:bg-primary/90 text-sm font-medium disabled:opacity-50 disabled:pointer-events-none"
               >
                 <Upload className="w-5 h-5" />
                 {t('Export')}
@@ -316,8 +323,8 @@ export function SetlistsView({ allSongs }: SetlistsViewProps) {
               <ToggleButtonPair
                 value={displayMode}
                 onChange={setDisplayMode}
-                activeClassName="bg-blue-700 dark:bg-blue-600 text-white"
-                inactiveClassName="text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700"
+                activeClassName="bg-primary text-primary-foreground"
+                inactiveClassName="text-muted-foreground hover:bg-muted"
                 options={[
                   { value: 'tiles', label: t('Tiles'), icon: <LayoutGrid className="w-5 h-5" /> },
                   { value: 'list', label: t('List'), icon: <List className="w-5 h-5" /> },
@@ -329,31 +336,28 @@ export function SetlistsView({ allSongs }: SetlistsViewProps) {
               </div>
 
               <div className="flex items-center gap-2">
+                <Button className="hidden xl:inline-flex" onClick={() => setIsCreateOpen(true)}>
+                  <Plus />
+                  {t('New setlist')}
+                </Button>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <button
                       type="button"
                       title={t('More options')}
                       aria-label={t('More options')}
-                      className={cn(
-                        NEUTRAL_ICON_BUTTON_CLASS,
-                        'p-[9px] aria-expanded:bg-blue-100 dark:aria-expanded:bg-input/50'
-                      )}
+                      className={cn(NEUTRAL_ICON_BUTTON_CLASS, 'p-[9px] aria-expanded:bg-accent')}
                     >
                       <MoreVertical className="w-5 h-5" />
                     </button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
-                    <DropdownMenuItem onSelect={() => setIsCreateOpen(true)}>
-                      <Plus className="size-5" />
-                      {t('New setlist')}
-                    </DropdownMenuItem>
                     <DropdownMenuItem onSelect={() => fileInputRef.current?.click()}>
                       <Download className="size-5" />
                       {t('Import setlist')}
                     </DropdownMenuItem>
                     <DropdownMenuItem
-                      onSelect={startExportMode}
+                      onSelect={() => startExportMode()}
                       disabled={allSetlists.length === 0}
                     >
                       <Upload className="size-5" />
@@ -380,13 +384,19 @@ export function SetlistsView({ allSongs }: SetlistsViewProps) {
 
       {allSetlists.length === 0 && (
         <EmptyState
+          icon={ListMusic}
           title={t('No setlists yet')}
           message={t('Create one with "New setlist", or add a song to a setlist from its ⋮ menu.')}
-        />
+        >
+          <Button onClick={() => setIsCreateOpen(true)}>
+            <Plus />
+            {t('New setlist')}
+          </Button>
+        </EmptyState>
       )}
 
       {allSetlists.length > 0 && visibleSetlists.length === 0 && (
-        <EmptyState title={t('No setlists found')} />
+        <EmptyState icon={SearchX} title={t('No setlists found')} />
       )}
 
       {visibleSetlists.length > 0 && effectiveDisplayMode === 'tiles' && (
@@ -401,6 +411,7 @@ export function SetlistsView({ allSongs }: SetlistsViewProps) {
                 tabIndex={0}
                 onClick={() => openSetlist(setlist.id)}
                 onKeyDown={event => {
+                  if (event.target !== event.currentTarget) return;
                   if (event.key === 'Enter' || event.key === ' ') {
                     event.preventDefault();
                     openSetlist(setlist.id);
@@ -414,7 +425,7 @@ export function SetlistsView({ allSongs }: SetlistsViewProps) {
                 // background, so without it a dark tile was indistinguishable
                 // from the page behind it.
                 className={cn(
-                  'relative cursor-pointer rounded-lg bg-white dark:bg-gray-900 shadow hover:shadow-lg ring-1 ring-foreground/10 dark:hover:bg-gray-800 p-3 flex flex-col items-center gap-1 text-center transition-shadow',
+                  'relative cursor-pointer rounded-lg bg-background shadow hover:shadow-lg ring-1 ring-foreground/10 p-3 flex flex-col items-center gap-1 text-center transition-shadow',
                   // No scale-* here — Tailwind v4 compiles it to the native
                   // CSS `scale` property, which composes with (multiplies)
                   // the inline `transform: translate()` trackPointer sets
@@ -432,42 +443,26 @@ export function SetlistsView({ allSongs }: SetlistsViewProps) {
                     onPointerDown={gridDragReorder.getHandleProps(setlist.id).onPointerDown}
                     onClick={event => event.stopPropagation()}
                     className={cn(
-                      'absolute top-1 inset-s-1 p-1.5 flex items-center justify-center rounded text-gray-400 touch-none',
+                      'absolute top-1 inset-s-1 p-1.5 flex items-center justify-center rounded text-muted-foreground touch-none',
                       isDraggingTile ? 'cursor-grabbing text-blue-500' : 'cursor-grab'
                     )}
                   >
                     <GripVertical className="w-4 h-4" />
                   </button>
                 )}
-                <div className="absolute top-1 inset-e-1 flex items-center gap-0.5">
-                  <button
-                    type="button"
-                    title={t('Share setlist')}
-                    onClick={event => {
-                      event.stopPropagation();
-                      downloadSetlistAsFile(setlist);
-                    }}
-                    className="p-1.5 flex items-center justify-center rounded hover:text-blue-600 hover:bg-black/5 dark:hover:bg-white/10"
-                  >
-                    <Share2 className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    title={t('Delete setlist')}
-                    onClick={event => {
-                      event.stopPropagation();
-                      confirmDeleteSetlist(setlist);
-                    }}
-                    className="p-1.5 flex items-center justify-center rounded text-red-600 dark:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
+                <div className="absolute top-1 inset-e-1">
+                  <SetlistMenu
+                    onRename={() => setRenameTarget(setlist)}
+                    onShare={() => downloadSetlistAsFile(setlist)}
+                    onExport={() => startExportMode(setlist.id)}
+                    onDelete={() => void confirmDeleteSetlist(setlist)}
+                  />
                 </div>
-                <ListMusic className="w-10 h-10 text-blue-600 dark:text-blue-400" />
+                <ListMusic className="w-10 h-10 text-brand-ink" />
                 <span className="text-sm font-medium break-words">
                   <bdi>{setlist.name}</bdi>
                 </span>
-                <span className="text-xs text-gray-500 dark:text-gray-400">
+                <span className="text-xs text-muted-foreground">
                   {t('{{count}} song(s)', { count: songCount(setlist.id) })}
                 </span>
               </div>
@@ -477,7 +472,7 @@ export function SetlistsView({ allSongs }: SetlistsViewProps) {
       )}
 
       {visibleSetlists.length > 0 && effectiveDisplayMode === 'list' && (
-        <div className="divide-y divide-gray-100 dark:divide-gray-800">
+        <div className="divide-y divide-border-subtle">
           {visibleSetlists.map(setlist => {
             const row = (
               <div
@@ -488,13 +483,14 @@ export function SetlistsView({ allSongs }: SetlistsViewProps) {
                   isExportMode ? toggleSelectedForExport(setlist.id) : openSetlist(setlist.id)
                 }
                 onKeyDown={event => {
+                  if (event.target !== event.currentTarget) return;
                   if (event.key === 'Enter' || event.key === ' ') {
                     event.preventDefault();
                     if (isExportMode) toggleSelectedForExport(setlist.id);
                     else openSetlist(setlist.id);
                   }
                 }}
-                className="w-full px-2 py-1 flex items-center gap-2 cursor-pointer bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800"
+                className="w-full px-2 py-1 flex items-center gap-2 cursor-pointer bg-background hover:bg-muted"
               >
                 {isExportMode && (
                   <input
@@ -508,21 +504,16 @@ export function SetlistsView({ allSongs }: SetlistsViewProps) {
                 <span className="flex-1 min-w-0 truncate font-medium">
                   <bdi>{setlist.name}</bdi>
                 </span>
-                <span className="text-xs text-gray-500 dark:text-gray-400 shrink-0">
+                <span className="text-xs text-muted-foreground shrink-0">
                   {t('{{count}} song(s)', { count: songCount(setlist.id) })}
                 </span>
                 {!isExportMode && (
-                  <button
-                    type="button"
-                    title={t('Share setlist')}
-                    onClick={event => {
-                      event.stopPropagation();
-                      downloadSetlistAsFile(setlist);
-                    }}
-                    className="shrink-0 p-2.5 flex items-center justify-center rounded hover:text-blue-600 hover:bg-black/5 dark:hover:bg-white/10"
-                  >
-                    <Share2 className="w-4 h-4" />
-                  </button>
+                  <SetlistMenu
+                    onRename={() => setRenameTarget(setlist)}
+                    onShare={() => downloadSetlistAsFile(setlist)}
+                    onExport={() => startExportMode(setlist.id)}
+                    onDelete={() => void confirmDeleteSetlist(setlist)}
+                  />
                 )}
               </div>
             );
@@ -543,7 +534,7 @@ export function SetlistsView({ allSongs }: SetlistsViewProps) {
                   'flex items-center gap-1 transition-shadow',
                   // No scale-* — see the tile drag className's comment above.
                   // z-30, not z-10 — clears the sticky search/toolbar's z-20.
-                  isDragging && 'relative z-30 shadow-xl bg-white dark:bg-gray-900'
+                  isDragging && 'relative z-30 shadow-xl bg-background'
                 )}
               >
                 {!isExportMode && !isSearching && (
@@ -552,7 +543,7 @@ export function SetlistsView({ allSongs }: SetlistsViewProps) {
                     title={t('Drag to reorder')}
                     onPointerDown={dragReorder.getHandleProps(setlist.id).onPointerDown}
                     className={cn(
-                      'shrink-0 py-2.5 w-7 flex items-center justify-center text-gray-400 touch-none',
+                      'shrink-0 py-2.5 w-7 flex items-center justify-center text-muted-foreground touch-none',
                       isDragging ? 'cursor-grabbing text-blue-500' : 'cursor-grab'
                     )}
                   >
@@ -567,11 +558,20 @@ export function SetlistsView({ allSongs }: SetlistsViewProps) {
       )}
 
       {!isExportMode && <ScrollToTopButton />}
+      {!isExportMode && (
+        <FloatingAddButton label={t('New setlist')} onClick={() => setIsCreateOpen(true)} />
+      )}
 
       <SetlistFormDialog
         open={isCreateOpen}
         onOpenChange={setIsCreateOpen}
         onSubmit={name => createSetlist(name)}
+      />
+      <SetlistFormDialog
+        open={renameTarget !== null}
+        onOpenChange={open => !open && setRenameTarget(null)}
+        initialName={renameTarget?.name}
+        onSubmit={name => renameTarget && renameSetlist(renameTarget.id, name)}
       />
       <SetlistImportConflictDialog
         setlistName={importConflict?.name ?? null}
@@ -586,5 +586,54 @@ export function SetlistsView({ allSongs }: SetlistsViewProps) {
         onExport={confirmExport}
       />
     </div>
+  );
+}
+
+function SetlistMenu({
+  onRename,
+  onShare,
+  onExport,
+  onDelete,
+}: {
+  onRename: () => void;
+  onShare: () => void;
+  onExport: () => void;
+  onDelete: () => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button
+          type="button"
+          title={t('More options')}
+          aria-label={t('More options')}
+          onClick={event => event.stopPropagation()}
+          className="shrink-0 p-2 flex items-center justify-center rounded hover:bg-black/5 dark:hover:bg-white/10 aria-expanded:bg-accent"
+        >
+          <MoreVertical className="size-5" />
+        </button>
+      </DropdownMenuTrigger>
+      {/* The menu renders in a portal, but its clicks still bubble to the row. */}
+      <DropdownMenuContent align="end" onClick={event => event.stopPropagation()}>
+        <DropdownMenuItem onSelect={onRename}>
+          <Pencil className="size-5" />
+          {t('Rename setlist')}
+        </DropdownMenuItem>
+        <DropdownMenuItem onSelect={onShare}>
+          <Share2 className="size-5" />
+          {t('Share setlist')}
+        </DropdownMenuItem>
+        <DropdownMenuItem onSelect={onExport}>
+          <Upload className="size-5" />
+          {t('Export setlists')}
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem variant="destructive" onSelect={onDelete}>
+          <Trash2 className="size-5" />
+          {t('Delete setlist')}
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }

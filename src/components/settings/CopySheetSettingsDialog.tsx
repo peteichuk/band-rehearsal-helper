@@ -76,12 +76,12 @@ export function CopySheetSettingsDialog({
       <DialogContent className="max-h-[80vh] flex flex-col overflow-hidden max-w-md">
         <DialogTitle>{t('Copy settings from another sheet')}</DialogTitle>
         <div className="min-h-0 overflow-y-auto -m-1 p-1 space-y-4">
-          <p className="text-sm text-gray-600 dark:text-gray-300">
+          <p className="text-sm text-muted-foreground">
             {t('To the open sheet:')} <bdi className="font-medium">{displayName(targetSheet)}</bdi>
           </p>
 
           <div className="space-y-1">
-            <span className="block text-xs font-medium text-gray-500 dark:text-gray-400">
+            <span className="block text-xs font-medium text-muted-foreground">
               {t('From sheet')}
             </span>
             <Select value={activeSourceId ?? undefined} onValueChange={setSourceId}>
@@ -105,7 +105,7 @@ export function CopySheetSettingsDialog({
                 return (
                   <label
                     key={key}
-                    className={`flex items-center gap-1.5 text-xs ${disabled ? 'text-gray-400 dark:text-gray-600' : 'text-gray-700 dark:text-gray-300'}`}
+                    className={`flex items-center gap-1.5 text-xs ${disabled ? 'text-muted-foreground' : 'text-foreground'}`}
                   >
                     <input
                       type="checkbox"
@@ -120,16 +120,16 @@ export function CopySheetSettingsDialog({
               })}
             </div>
           ) : (
-            <p className="text-sm text-gray-500 dark:text-gray-400">
+            <p className="text-sm text-muted-foreground">
               {t('This sheet has no data on this device.')}
             </p>
           )}
 
           <fieldset className="space-y-1">
-            <legend className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">
+            <legend className="text-xs font-medium text-muted-foreground mb-1">
               {t('How to copy')}
             </legend>
-            <label className="flex items-start gap-1.5 text-xs text-gray-700 dark:text-gray-300">
+            <label className="flex items-start gap-1.5 text-xs text-foreground">
               <input
                 type="radio"
                 name="copy-sheet-mode"
@@ -139,7 +139,7 @@ export function CopySheetSettingsDialog({
               />
               {t('Merge: keep what the open sheet already has, add the rest')}
             </label>
-            <label className="flex items-start gap-1.5 text-xs text-gray-700 dark:text-gray-300">
+            <label className="flex items-start gap-1.5 text-xs text-foreground">
               <input
                 type="radio"
                 name="copy-sheet-mode"

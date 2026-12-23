@@ -47,13 +47,13 @@ export function SetlistExportOptionsDialog({
     >
       <DialogContent className="max-w-sm">
         <DialogTitle>{t('Export options')}</DialogTitle>
-        <p className="text-sm text-gray-600 dark:text-gray-300">
+        <p className="text-sm text-muted-foreground">
           {t(
             'Also include this per-song data, limited to the songs in the setlist(s) you selected:'
           )}
         </p>
         <div className="flex flex-col gap-2">
-          <label className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-200">
+          <label className="flex items-center gap-2 text-sm text-foreground">
             <input
               type="checkbox"
               checked={selection.lineNotes}
@@ -62,7 +62,7 @@ export function SetlistExportOptionsDialog({
             />
             {t('Line/label notes')}
           </label>
-          <label className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-200">
+          <label className="flex items-center gap-2 text-sm text-foreground">
             <input
               type="checkbox"
               checked={selection.tonality}
@@ -71,7 +71,7 @@ export function SetlistExportOptionsDialog({
             />
             {t('Tonality/Capo choices')}
           </label>
-          <label className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-200">
+          <label className="flex items-center gap-2 text-sm text-foreground">
             <input
               type="checkbox"
               checked={selection.metronomePresets}

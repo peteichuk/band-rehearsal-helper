@@ -83,6 +83,8 @@ export function useSwipeToReveal(dir: TextDirection) {
 
   return {
     isOpen,
+    /** The row is moved off its place: the button behind it may show. */
+    isMoved: isOpen || dragX !== 0,
     revealWidth: REVEAL_WIDTH_PX,
     style: {
       transform: `translateX(${(isOpen ? -REVEAL_WIDTH_PX : dragX) * sign}px)`,

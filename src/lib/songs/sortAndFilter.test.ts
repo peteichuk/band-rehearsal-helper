@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   filterByGroup,
   filterByLanguages,
-  songsForNavigation,
+  songsInOrder,
   sortForDisplay,
   sortSetlistSongs,
 } from '@/lib/songs/sortAndFilter';
@@ -12,28 +12,14 @@ const song = (Name: string, rest: Partial<Song> = {}): Song => ({ Name, _rowInde
 const names = (songs: Song[]) => songs.map(s => s.Name);
 
 describe('sortForDisplay', () => {
-  const songs = [
-    song('Delta'),
-    song('Charlie', { SortingPriority: 2 }),
-    song('Bravo'),
-    song('Alpha', { SortingPriority: 1 }),
-    song('Echo', { SortingPriority: 1 }),
-    song(''),
-  ];
-
-  it('sorts by name and drops songs without a name', () => {
-    expect(names(sortForDisplay(songs))).toEqual(['Alpha', 'Bravo', 'Charlie', 'Delta', 'Echo']);
-  });
-
-  it('puts pinned songs first: by priority, then by name', () => {
-    const pinned = new Set(['Delta', 'Charlie', 'Bravo', 'Echo']);
-    expect(names(sortForDisplay(songs, pinned))).toEqual([
-      'Echo',
-      'Charlie',
-      'Bravo',
-      'Delta',
-      'Alpha',
-    ]);
+  it('sorts by name, drops songs without a name, ignores the old pin columns', () => {
+    const songs = [
+      song('Delta', { PinedByDefault: true, SortingPriority: 1 } as Partial<Song>),
+      song('Bravo'),
+      song(''),
+      song('Alpha'),
+    ];
+    expect(names(sortForDisplay(songs))).toEqual(['Alpha', 'Bravo', 'Delta']);
   });
 });
 
@@ -78,16 +64,10 @@ describe('filterByLanguages', () => {
   });
 });
 
-describe('songsForNavigation', () => {
-  const songs = [song('Alpha'), song('Bravo')];
+describe('songsInOrder', () => {
+  const songs = [song('Alpha'), song('Bravo'), song('Charlie')];
 
-  it('uses favorites when there are some', () => {
-    expect(names(songsForNavigation(songs, new Set(['Bravo']), new Set(['Alpha'])))).toEqual([
-      'Bravo',
-    ]);
-  });
-
-  it('uses pinned songs when there are no favorites', () => {
-    expect(names(songsForNavigation(songs, new Set(), new Set(['Alpha'])))).toEqual(['Alpha']);
+  it('gives the songs in the order of the names and drops unknown names', () => {
+    expect(names(songsInOrder(songs, ['Charlie', 'Gone', 'Alpha']))).toEqual(['Charlie', 'Alpha']);
   });
 });

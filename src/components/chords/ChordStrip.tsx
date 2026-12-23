@@ -29,7 +29,7 @@ export function ChordStrip({
       {chords.map(chord => {
         const content = (
           <>
-            <strong dir="ltr" className="text-xs text-blue-600 dark:text-blue-400">
+            <strong dir="ltr" className="text-xs text-brand-ink">
               {formatChordNotation(chord, chordNotation)}
             </strong>
             <ChordDiagram
@@ -50,7 +50,7 @@ export function ChordStrip({
           <button
             key={chord}
             type="button"
-            className="flex flex-col items-center gap-1 rounded p-1 hover:bg-blue-100 dark:hover:bg-input/50"
+            className="flex flex-col items-center gap-1 rounded p-1 hover:bg-accent"
             onClick={event => onChordClick(chord, event.currentTarget)}
           >
             {content}

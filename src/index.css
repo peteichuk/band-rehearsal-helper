@@ -1,6 +1,11 @@
-@import 'tailwindcss';
+/* Tailwind looks for class names only in src/ and in index.html. Without
+   source(), it reads all files of the repository (also docs/ and .md files).
+   Then a change in the documentation changes the CSS file and its hash. */
+@import 'tailwindcss' source('./');
 @import 'tw-animate-css';
+@import './styles/fonts.css';
 @import './styles/columns.css';
+@source '../index.html';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -26,6 +31,10 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-brand-ink: var(--brand-ink);
+  --color-border-subtle: var(--border-subtle);
+  --spacing-target: var(--target);
+  --shadow-sheet: var(--shadow-sheet);
 
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
@@ -33,48 +42,55 @@
 }
 
 :root {
-  --radius: 0.5rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.546 0.215 262.88);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --radius: 10px;
+  --target: 48px;
+  --background: oklch(1 0 89.9);
+  --foreground: oklch(0.208 0.04 265.8);
+  --card: oklch(0.984 0.003 247.9);
+  --card-foreground: oklch(0.208 0.04 265.8);
+  --popover: oklch(0.984 0.003 247.9);
+  --popover-foreground: oklch(0.208 0.04 265.8);
+  --primary: oklch(0.546 0.215 262.9);
+  --primary-foreground: oklch(1 0 89.9);
+  --brand-ink: oklch(0.546 0.215 262.9);
+  --secondary: oklch(0.929 0.013 255.5);
+  --secondary-foreground: oklch(0.208 0.04 265.8);
+  --muted: oklch(0.929 0.013 255.5);
+  --muted-foreground: oklch(0.446 0.037 257.3);
+  --accent: oklch(0.929 0.013 255.5);
+  --accent-foreground: oklch(0.208 0.04 265.8);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.546 0.215 262.88);
+  --border: oklch(0.554 0.041 257.4);
+  --border-subtle: oklch(0.929 0.013 255.5);
+  --input: oklch(0.554 0.041 257.4);
+  --ring: oklch(0.546 0.215 262.9);
+  --shadow-sheet: 0 -8px 32px oklch(0.208 0.04 265.8 / 18%);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.623 0.188 259.815);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --background: oklch(0.172 0.032 268.9);
+  --foreground: oklch(0.968 0.007 247.9);
+  --card: oklch(0.225 0.05 268.8);
+  --card-foreground: oklch(0.968 0.007 247.9);
+  --popover: oklch(0.225 0.05 268.8);
+  --popover-foreground: oklch(0.968 0.007 247.9);
+  --primary: oklch(0.546 0.215 262.9);
+  --primary-foreground: oklch(1 0 89.9);
+  --brand-ink: oklch(0.714 0.143 254.6);
+  --secondary: oklch(0.277 0.061 269.1);
+  --secondary-foreground: oklch(0.968 0.007 247.9);
+  --muted: oklch(0.277 0.061 269.1);
+  --muted-foreground: oklch(0.753 0.045 260.4);
+  --accent: oklch(0.277 0.061 269.1);
+  --accent-foreground: oklch(0.968 0.007 247.9);
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.623 0.188 259.815);
+  --border: oklch(0.594 0.06 262);
+  --border-subtle: oklch(0.277 0.061 269.1);
+  --input: oklch(0.594 0.06 262);
+  --ring: oklch(0.714 0.143 254.6);
+  --shadow-sheet: 0 -8px 32px oklch(0 0 0 / 55%);
 }
 
 @layer base {
@@ -121,19 +137,22 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-in,
   .animate-out,
-  .animate-pulse {
+  .animate-pulse,
+  .animate-heart-pop {
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
   }
 }
 
 html {
-  touch-action: manipulation;
+  /* No pinch or double-tap zoom: the text size control does that. iOS ignores
+     user-scalable=no, so the pan-only value is needed too. */
+  touch-action: pan-x pan-y;
   /* Reserves the scrollbar's gutter permanently, so toggling the page's
      real scrollbar (e.g. Radix locking background scroll while a
      Select/Dialog is open) never changes the available content width —
      without this, fixed-position elements anchored to the viewport edge
-     (like BottomTabBar) visibly shift sideways every time one opens/closes. */
+     (like ScrollToTopButton) visibly shift sideways every time one opens/closes. */
   scrollbar-gutter: stable;
 }
 
@@ -158,5 +177,62 @@ html body[data-scroll-locked] {
   }
   50% {
     transform: rotate(18deg);
+  }
+}
+
+/* Print is black on white in both themes. */
+@media print {
+  :root,
+  .dark {
+    --background: #fff;
+    --foreground: #000;
+    --card: #fff;
+    --card-foreground: #000;
+    --popover: #fff;
+    --popover-foreground: #000;
+    --muted-foreground: #000;
+    --brand-ink: #000;
+    --border: #000;
+    --border-subtle: #999;
+    color-scheme: light;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  [role='progressbar'] {
+    display: none !important;
+  }
+  /* Print from an open sheet or dialog: its scroll lock would cut the song to one page. */
+  html body[data-scroll-locked] {
+    overflow: visible !important;
+    position: static !important;
+  }
+}
+
+/* A heart that the user just filled: a short pop, so the add is seen. */
+@keyframes heart-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.4);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-heart-pop {
+  animation: heart-pop 400ms ease-out;
+}
+
+@keyframes progress-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
   }
 }

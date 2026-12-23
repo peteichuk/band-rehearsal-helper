@@ -1,6 +1,16 @@
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Copy, Download, FolderPlus, MoreVertical, Pencil, Tag, Upload } from 'lucide-react';
+import {
+  Copy,
+  Download,
+  FolderPlus,
+  MoreVertical,
+  Pencil,
+  Share2,
+  Tag,
+  Upload,
+} from 'lucide-react';
+import { useShell } from '@/contexts/ShellActionsContext';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -35,6 +45,7 @@ interface SongOverflowMenuProps {
 export function SongOverflowMenu({ song, canEdit, onEdit }: SongOverflowMenuProps) {
   const { t } = useTranslation();
   const showLinks = hasSongLinks(song);
+  const { openShare } = useShell();
   const [isLabelsOpen, setIsLabelsOpen] = useState(false);
   const [isSetlistPickerOpen, setIsSetlistPickerOpen] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -102,10 +113,7 @@ export function SongOverflowMenu({ song, canEdit, onEdit }: SongOverflowMenuProp
             type="button"
             title={t('More options')}
             aria-label={t('More options')}
-            className={cn(
-              NEUTRAL_ICON_BUTTON_CLASS,
-              'p-2.5 aria-expanded:bg-blue-100 dark:aria-expanded:bg-input/50'
-            )}
+            className={cn(NEUTRAL_ICON_BUTTON_CLASS, 'p-2.5 aria-expanded:bg-accent')}
           >
             <MoreVertical className="w-5 h-5" />
           </button>
@@ -124,6 +132,11 @@ export function SongOverflowMenu({ song, canEdit, onEdit }: SongOverflowMenuProp
               {t('Copy song')}
             </DropdownMenuItem>
           )}
+
+          <DropdownMenuItem onSelect={openShare}>
+            <Share2 className="size-5" />
+            {t('Share')}
+          </DropdownMenuItem>
 
           <DropdownMenuItem onSelect={() => setIsLabelsOpen(true)}>
             <Tag className="size-5" />

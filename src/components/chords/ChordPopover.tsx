@@ -134,7 +134,7 @@ function ChordPopoverBody({
 
   return (
     <div className="flex flex-col items-center gap-1">
-      <strong dir="ltr" className="text-base text-blue-600 dark:text-blue-400">
+      <strong dir="ltr" className="text-base text-brand-ink">
         {formatChordNotation(chord, chordNotation)}
       </strong>
       <ChordDiagram chord={chord} instrument={instrument} width={width} positionIndex={current} />

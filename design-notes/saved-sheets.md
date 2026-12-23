@@ -10,12 +10,12 @@ personal data.
 
 ## What the user gets
 
-- A list of saved sheets in the menu. One tap opens a sheet.
-- "Add sheet" in the menu opens a dialog: a Google Sheets ID or URL and an
+- A sheet switcher with the saved sheets. One tap opens a sheet.
+- "Add sheet" in the switcher opens a dialog: a Google Sheets ID or URL and an
   optional name. The app opens the sheet and saves it after it loads, so a
   wrong ID adds nothing. "Manage sheets" opens Settings → Google Sheets.
 - A name for each sheet. The app shows the name instead of the sheet ID.
-- Each sheet has its own favorites, pins, labels, setlists, key and capo
+- Each sheet has its own wishlist, labels, setlists, key and capo
   choices, line notes, metronome presets, per-song chord positions and
   per-song layout.
 - Settings → Google Sheets: add a sheet (link and name), rename, remove

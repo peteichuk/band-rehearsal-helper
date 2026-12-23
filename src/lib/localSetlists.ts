@@ -128,6 +128,15 @@ export function removeSongFromSetlist(setlistId: string, songName: string) {
   persist();
 }
 
+export function removeSongsFromSetlist(setlistId: string, songNames: ReadonlySet<string>) {
+  const setlist = setlists[setlistId];
+  if (!setlist) return;
+  const songs = setlist.songs.filter(entry => !songNames.has(entry.songName));
+  if (songs.length === setlist.songs.length) return;
+  setlists = { ...setlists, [setlistId]: { ...setlist, songs } };
+  persist();
+}
+
 /** Sparse — sets just this song's position, leaves every other entry untouched. Pass null to clear. */
 export function setSongCustomIndex(setlistId: string, songName: string, index: number | null) {
   const setlist = setlists[setlistId];

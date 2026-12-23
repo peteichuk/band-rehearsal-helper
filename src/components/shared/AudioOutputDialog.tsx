@@ -118,7 +118,7 @@ export function AudioOutputDialog({ open, onClose }: AudioOutputDialogProps) {
 
         {supported ? (
           <div className="space-y-3">
-            <p className="text-xs text-gray-500 dark:text-gray-400">
+            <p className="text-xs text-muted-foreground">
               {t(
                 "Send audio to a specific output device — e.g. a USB audio interface or a Bluetooth speaker — instead of your system's default. The browser may ask for microphone access just to unlock device names; nothing is recorded."
               )}
@@ -171,7 +171,7 @@ export function AudioOutputDialog({ open, onClose }: AudioOutputDialogProps) {
             )}
           </div>
         ) : (
-          <p className="text-xs text-gray-500 dark:text-gray-400">
+          <p className="text-xs text-muted-foreground">
             {t(
               "Choosing an audio output device isn't supported on this browser/device. It's a Chromium-only feature (Chrome or Edge, on desktop or Android) — it works there, just not in Safari, Firefox, or on iOS. The metronome still plays normally through your device's default output either way."
             )}

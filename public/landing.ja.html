@@ -299,6 +299,30 @@
         padding: 0.9rem 0.9rem 1.2rem;
         text-align: start;
       }
+      .song-bar {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.75rem;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-align: center;
+      }
+      .song-bar span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.45rem 0;
+        border-radius: 10px;
+      }
+      .song-bar-step {
+        width: 3.5rem;
+        border: 1px solid var(--border);
+      }
+      .song-bar-play {
+        flex: 1;
+        background: var(--btn-primary-bg);
+        color: #ffffff;
+      }
       .phone-bar {
         height: 5px;
         width: 46px;
@@ -952,6 +976,12 @@
               </svg>
               <div class="metronome-bpm"><b>100</b> BPM &middot; タップで再生</div>
             </div>
+
+            <div class="song-bar" dir="ltr">
+              <span class="song-bar-step">‹</span>
+              <span class="song-bar-play">演奏モード</span>
+              <span class="song-bar-step">›</span>
+            </div>
           </div>
         </div>
       </section>
@@ -970,7 +1000,7 @@
           <div class="card">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>
             <h3>賢いコード認識とワンタップ移調</h3>
-            <p>歌詞からコードを自動で読み取り、その場でどのキーにもコードを移調できます。コードをタップすると、ギター・ウクレレ・ピアノのコード表が表示されます。アラビア語・ヘブライ語の歌詞とコードも、右から左に書く言語に合わせて表示されます。</p>
+            <p>歌詞からコードを自動で読み取り、その場でどのキーにもコードを移調できます。コードをタップすると、ギター・ウクレレ・ピアノのコード表が表示されます。行が折り返されても、コードは対応する言葉の上に残ります。アラビア語・ヘブライ語の歌詞とコードも、右から左に書く言語に合わせて表示されます。</p>
           </div>
           <div class="card">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 21h4M8 21l4-16 4 16M6 10l12 4" /></svg>
@@ -985,12 +1015,12 @@
           <div class="card">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5" /><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" /></svg>
             <h3>ライト／ダークモード自動切替</h3>
-            <p>端末のテーマに合わせて自動で切り替わり、暗いステージでも明るい部屋でも目にやさしい表示です。</p>
+            <p>端末のテーマに合わせて自動で切り替わり、暗いステージでも明るい部屋でも目にやさしい表示です。 ライトかダークを自分で選ぶこともできます。</p>
           </div>
           <div class="card">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2M3 8v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8M3 8h18" /><path d="M8 12h8M8 16h5" /></svg>
             <h3>自分だけのアルバムとセットリスト</h3>
-            <p>セットリスト作成機能を内蔵。ドラッグで並べ替え、ファイルとしてセットリストをバンドで共有できます。</p>
+            <p>セットリスト作成機能を内蔵。ドラッグで並べ替え、ファイルとしてセットリストをバンドで共有できます。 ハートをタップすると、曲をウィッシュリストに入れられます。</p>
           </div>
           <div class="card">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5Z" /></svg>
@@ -1029,7 +1059,7 @@
           <div class="step">
             <div class="step-num">3</div>
             <h3>リハーサルする</h3>
-            <p>曲を探し、お気に入りに登録し、セットリストを組んで、歌詞を自動スクロールしながら、メトロノームでテンポを合わせます。</p>
+            <p>曲を探し、ウィッシュリストに入れ、セットリストを組んで、歌詞を自動スクロールしながら、メトロノームでテンポを合わせます。</p>
           </div>
         </div>
       </section>

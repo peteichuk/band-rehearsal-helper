@@ -28,11 +28,9 @@ export function LineNotesPresetDialog({ open, onClose, songName }: LineNotesPres
         <DialogTitle>{t('Line notes — {{songName}}', { songName: isolate(songName) })}</DialogTitle>
 
         {lineKeys.length === 0 ? (
-          <p className="text-xs text-gray-500 dark:text-gray-400">
-            {t('No notes left for this song.')}
-          </p>
+          <p className="text-xs text-muted-foreground">{t('No notes left for this song.')}</p>
         ) : (
-          <div className="min-h-0 space-y-2 overflow-y-auto">
+          <div className="-m-1 min-h-0 space-y-2 overflow-y-auto p-1">
             {lineKeys.map(lineKey => (
               <div key={lineKey} className="flex items-start gap-2">
                 <textarea
@@ -40,7 +38,7 @@ export function LineNotesPresetDialog({ open, onClose, songName }: LineNotesPres
                   dir="auto"
                   onChange={event => setNote(lineKey, event.target.value)}
                   rows={2}
-                  className="flex-1 resize-none rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-2 py-1 text-sm text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                  className="flex-1 resize-none rounded border border-border bg-background px-2 py-1 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                 />
                 <Button
                   type="button"

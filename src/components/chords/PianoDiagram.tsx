@@ -35,7 +35,7 @@ export function PianoDiagram({ chord, width }: PianoDiagramProps) {
       viewBox={`0 0 ${viewWidth} ${WHITE_H}`}
       width={width}
       height={(width * WHITE_H) / viewWidth}
-      className="text-gray-800 dark:text-gray-200"
+      className="text-foreground"
       role="img"
     >
       {Array.from({ length: WHITE_CHROMAS.length * OCTAVES }, (_, i) => {

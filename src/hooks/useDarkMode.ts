@@ -28,5 +28,18 @@ export function useDarkMode() {
     document.documentElement.classList.toggle('dark', isDark);
   }, [isDark]);
 
+  // Print is always light; `dark:` classes ignore print media queries.
+  useEffect(() => {
+    const root = document.documentElement;
+    const onBeforePrint = () => root.classList.remove('dark');
+    const onAfterPrint = () => root.classList.toggle('dark', isDark);
+    window.addEventListener('beforeprint', onBeforePrint);
+    window.addEventListener('afterprint', onAfterPrint);
+    return () => {
+      window.removeEventListener('beforeprint', onBeforePrint);
+      window.removeEventListener('afterprint', onAfterPrint);
+    };
+  }, [isDark]);
+
   return isDark;
 }

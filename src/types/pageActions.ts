@@ -8,6 +8,8 @@ export interface PageActions {
   backState?: unknown;
   showPrint: boolean;
   shareTitle: string | null;
+  /** The title that the header shows from 768 px. */
+  title?: string | null;
 }
 
 export const DEFAULT_PAGE_ACTIONS: PageActions = {

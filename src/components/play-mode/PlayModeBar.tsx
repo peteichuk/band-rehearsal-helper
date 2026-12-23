@@ -234,9 +234,7 @@ export function PlayModeBar({
               {metronome.hasOwnTempo ? (
                 metronome.bpm
               ) : (
-                <span className="text-base font-bold leading-none text-red-600 dark:text-red-400">
-                  -
-                </span>
+                <span className="text-base font-bold leading-none text-destructive">-</span>
               )}{' '}
               BPM · {metronome.timeSignatureLabel}
             </span>
@@ -278,8 +276,8 @@ function NavButton({
       className={cn(
         'min-h-20 flex-col gap-1 disabled:opacity-100',
         song
-          ? 'bg-blue-600 text-white hover:bg-blue-600 dark:bg-blue-700 dark:hover:bg-blue-700'
-          : 'bg-gray-200 text-gray-400 dark:bg-gray-700'
+          ? 'bg-primary text-primary-foreground hover:bg-primary'
+          : 'bg-muted text-muted-foreground'
       )}
     >
       <Icon className="size-7 shrink-0 rtl:-scale-x-100" />

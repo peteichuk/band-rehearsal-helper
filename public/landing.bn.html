@@ -299,6 +299,30 @@
         padding: 0.9rem 0.9rem 1.2rem;
         text-align: start;
       }
+      .song-bar {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.75rem;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-align: center;
+      }
+      .song-bar span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.45rem 0;
+        border-radius: 10px;
+      }
+      .song-bar-step {
+        width: 3.5rem;
+        border: 1px solid var(--border);
+      }
+      .song-bar-play {
+        flex: 1;
+        background: var(--btn-primary-bg);
+        color: #ffffff;
+      }
       .phone-bar {
         height: 5px;
         width: 46px;
@@ -952,6 +976,12 @@
               </svg>
               <div class="metronome-bpm"><b>100</b> BPM &middot; চালাতে ট্যাপ করুন</div>
             </div>
+
+            <div class="song-bar" dir="ltr">
+              <span class="song-bar-step">‹</span>
+              <span class="song-bar-play">প্লে মোড</span>
+              <span class="song-bar-step">›</span>
+            </div>
           </div>
         </div>
       </section>
@@ -970,7 +1000,7 @@
           <div class="card">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>
             <h3>স্মার্ট কর্ড ও এক ট্যাপে ট্রান্সপোজ</h3>
-            <p>লিরিক থেকে কর্ড স্বয়ংক্রিয়ভাবে শনাক্ত হয়, তাই তখনই যেকোনো কী-তে কর্ড ট্রান্সপোজ করা যায়। কোনো কর্ডে ট্যাপ করে গিটার, ইউকুলেলে ও পিয়ানোর কর্ড ডায়াগ্রাম দেখুন। আরবি ও হিব্রু লিরিকের সাথে কর্ড ডান থেকে বামে পড়া যায়।</p>
+            <p>লিরিক থেকে কর্ড স্বয়ংক্রিয়ভাবে শনাক্ত হয়, তাই তখনই যেকোনো কী-তে কর্ড ট্রান্সপোজ করা যায়। কোনো কর্ডে ট্যাপ করে গিটার, ইউকুলেলে ও পিয়ানোর কর্ড ডায়াগ্রাম দেখুন। লাইন ভেঙে গেলেও কর্ড তার শব্দের ওপরেই থাকে। আরবি ও হিব্রু লিরিকের সাথে কর্ড ডান থেকে বামে পড়া যায়।</p>
           </div>
           <div class="card">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 21h4M8 21l4-16 4 16M6 10l12 4" /></svg>
@@ -985,12 +1015,12 @@
           <div class="card">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5" /><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" /></svg>
             <h3>স্বয়ংক্রিয় লাইট ও ডার্ক মোড</h3>
-            <p>ডিভাইসের থিমের সঙ্গে মিলে যায় — আবছা মঞ্চে বা উজ্জ্বল ঘরে চোখের জন্য আরামদায়ক।</p>
+            <p>ডিভাইসের থিমের সঙ্গে মিলে যায় — আবছা মঞ্চে বা উজ্জ্বল ঘরে চোখের জন্য আরামদায়ক। অথবা নিজেই লাইট বা ডার্ক বেছে নিন।</p>
           </div>
           <div class="card">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2M3 8v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8M3 8h18" /><path d="M8 12h8M8 16h5" /></svg>
             <h3>নিজের অ্যালবাম ও সেটলিস্ট</h3>
-            <p>অ্যাপেই সেটলিস্ট বানানোর ব্যবস্থা আছে: টেনে ক্রম সাজান এবং ফাইল হিসেবে ব্যান্ডের সাথে সেটলিস্ট শেয়ার করুন।</p>
+            <p>অ্যাপেই সেটলিস্ট বানানোর ব্যবস্থা আছে: টেনে ক্রম সাজান এবং ফাইল হিসেবে ব্যান্ডের সাথে সেটলিস্ট শেয়ার করুন। কোনো গান উইশলিস্টে রাখতে হার্টে ট্যাপ করুন।</p>
           </div>
           <div class="card">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5Z" /></svg>
@@ -1029,7 +1059,7 @@
           <div class="step">
             <div class="step-num">3</div>
             <h3>রিহার্সাল করুন</h3>
-            <p>গান দেখুন, পছন্দে রাখুন, সেটলিস্ট বানান, লিরিক অটো-স্ক্রল চালু করুন আর তাল ধরতে মেট্রোনোম চালান।</p>
+            <p>গান দেখুন, উইশলিস্ট রাখুন, সেটলিস্ট বানান, লিরিক অটো-স্ক্রল চালু করুন আর তাল ধরতে মেট্রোনোম চালান।</p>
           </div>
         </div>
       </section>

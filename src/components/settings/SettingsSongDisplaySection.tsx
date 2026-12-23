@@ -22,7 +22,7 @@ export function SettingsSongDisplaySection() {
 
   return (
     <div className="space-y-3">
-      <p className="text-xs text-gray-500 dark:text-gray-400">
+      <p className="text-xs text-muted-foreground">
         {t(
           'What a song shows when you open it. The toggle buttons on a song change the same thing.'
         )}
@@ -42,7 +42,7 @@ export function SettingsSongDisplaySection() {
       <div className="space-y-1">
         <p className="text-sm">{t('Chord notation')}</p>
         <Select value={chordNotation} onValueChange={v => setChordNotation(v as ChordNotation)}>
-          <SelectTrigger className="w-auto gap-2 bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600">
+          <SelectTrigger className="w-auto gap-2 bg-background border-border">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -50,7 +50,7 @@ export function SettingsSongDisplaySection() {
             <SelectItem value="german">{t('German: H, B')}</SelectItem>
           </SelectContent>
         </Select>
-        <p className="text-xs text-gray-500 dark:text-gray-400">
+        <p className="text-xs text-muted-foreground">
           {t(
             'How the note B is written in chords. Songs are read either way, only the display changes.'
           )}

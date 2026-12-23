@@ -8,14 +8,23 @@ interface SwipeToDeleteRowProps {
   children: ReactNode;
   onDelete: () => void;
   deleteLabel?: string;
+  /** No swipe and no delete button: the row only shows its content. */
+  disabled?: boolean;
 }
 
 /** Telegram-style swipe-to-reveal-delete (mirrored in RTL). First swipe reveals the button; tapping it deletes. */
-export function SwipeToDeleteRow({ children, onDelete, deleteLabel }: SwipeToDeleteRowProps) {
+export function SwipeToDeleteRow({
+  children,
+  onDelete,
+  deleteLabel,
+  disabled = false,
+}: SwipeToDeleteRowProps) {
   const { t } = useTranslation();
   const label = deleteLabel ?? t('Delete');
   const dir = useTextDirection();
   const swipe = useSwipeToReveal(dir);
+
+  if (disabled) return <>{children}</>;
 
   return (
     <div className="relative overflow-hidden">
@@ -26,8 +35,14 @@ export function SwipeToDeleteRow({ children, onDelete, deleteLabel }: SwipeToDel
           swipe.close();
           onDelete();
         }}
-        style={{ width: swipe.revealWidth }}
-        className="absolute inset-y-0 inset-e-0 flex items-center justify-center gap-1 bg-red-600 text-white text-xs font-medium"
+        // Hidden while the row rests: a rounded or see-through row would show the
+        // red button behind it. The delay keeps it until the row has slid back.
+        style={{
+          width: swipe.revealWidth,
+          visibility: swipe.isMoved ? 'visible' : 'hidden',
+          transition: swipe.isMoved ? 'none' : 'visibility 0s linear 180ms',
+        }}
+        className="absolute inset-y-0 inset-e-0 flex items-center justify-center gap-1 bg-destructive text-destructive-foreground text-xs font-medium"
       >
         <Trash2 className="w-4 h-4" />
         {label}

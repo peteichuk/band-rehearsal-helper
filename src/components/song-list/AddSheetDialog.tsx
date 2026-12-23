@@ -5,11 +5,8 @@ import { useQueryClient } from '@tanstack/react-query';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { extractSheetId } from '@/lib/google/sheetId';
+import { INPUT_CLASS } from '@/components/shared/formStyles';
 import { SONGS_STALE_TIME, fetchAndCacheSongs, songsQueryKey } from '@/hooks/useSongsQuery';
-
-// text-base (16px): iOS Safari zooms the page on focus for a smaller font.
-const INPUT_CLASS =
-  'w-full py-[7px] px-3 rounded text-base text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-400 disabled:opacity-60';
 
 interface AddSheetDialogProps {
   open: boolean;
@@ -87,7 +84,7 @@ export function AddSheetDialog({ open, onOpenChange, currentTableId, onAdd }: Ad
             void submit();
           }}
         >
-          <p className="text-sm text-gray-600 dark:text-gray-300">
+          <p className="text-sm text-muted-foreground">
             {t('Please enter a Google Sheets ID or URL to load songs.')}
           </p>
           <input

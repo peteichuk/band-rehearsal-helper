@@ -16,13 +16,13 @@ import { SongListPage } from '@/pages/SongListPage';
 import { SongDetailPage } from '@/pages/SongDetailPage';
 import { SetlistDetailPage } from '@/pages/SetlistDetailPage';
 import { SettingsPage } from '@/pages/SettingsPage';
+import { WishlistPage } from '@/pages/WishlistPage';
 import { Header } from '@/components/layout/Header';
-import { BottomTabBar } from '@/components/layout/BottomTabBar';
-import { Loader } from '@/components/layout/Loader';
+import { AppShell } from '@/components/layout/AppShell';
+import { ProgressBar } from '@/components/layout/ProgressBar';
 import { PullToRefreshIndicator } from '@/components/layout/PullToRefreshIndicator';
 import { usePullToRefresh } from '@/hooks/usePullToRefresh';
 import { MetronomeModal } from '@/components/metronome/MetronomeModal';
-import { ShareModal } from '@/components/modals/ShareModal';
 import { LocalePromptModal } from '@/components/modals/LocalePromptModal';
 import { SongFormDialog } from '@/components/song-form/SongFormDialog';
 import { Toaster } from '@/components/shared/Toaster';
@@ -39,11 +39,11 @@ import { useEditAccess } from '@/hooks/useEditAccess';
 import { extractSheetId } from '@/lib/google/sheetId';
 import { useSheetTitle } from '@/hooks/useSheetTitle';
 import { appendSong, updateSong } from '@/lib/google/sheetsWrite';
-import { useEffectivePinsSet } from '@/hooks/useEffectivePins';
 import { setCatalogViewMode, useAppPreferences } from '@/lib/appPreferences';
-import { MenuProvider, useSetMenuOpen } from '@/contexts/MenuContext';
+import type { ShellData } from '@/contexts/ShellActionsContext';
 import { sortForDisplay } from '@/lib/songs/sortAndFilter';
 import { showToast } from '@/lib/toast';
+import { setPlayModeBackGuard } from '@/lib/playModeBackGuard';
 import { markSplashReady } from '@/lib/splash';
 import { setActiveScope, sheetScope } from '@/lib/storageScope';
 import { markSheetOpened } from '@/lib/savedSheets';
@@ -66,6 +66,7 @@ export interface RootOutletContext {
   openEditSong: (song: Song) => void;
   onOpenMetronome: () => void;
   isMetronomePlaying: boolean;
+  enterPlayMode: () => void;
   /** Play mode (stage UI: hidden header, big prev/next + metronome buttons) — only ever on while a song is open. */
   isPlayMode: boolean;
   exitPlayMode: () => void;
@@ -81,7 +82,7 @@ function RootLayout() {
   const tableId = searchParams.get('tableId');
   const queryClient = useQueryClient();
 
-  // Each sheet has its own favorites, setlists, notes and other per-song data
+  // Each sheet has its own wishlist, setlists, notes and other per-song data
   // (storageScope.ts). A layout effect switches the stores before the paint,
   // so the old sheet's data never shows with the new sheet's songs.
   useLayoutEffect(() => {
@@ -90,17 +91,12 @@ function RootLayout() {
 
   const { data, isLoading, isFetching, isSuccess, isError, error, errorUpdatedAt, refetch } =
     useSongsQuery(tableId);
-  const rawSongs = data?.songs ?? [];
   // Only a failure with nothing to show is a page-level error. A failed
   // background refresh (cached/previous songs still on screen) stays out of
   // the way — the list keeps working, and a toast says it's not fresh.
   const hasData = data !== undefined;
   const isBlockingError = isError && !hasData;
-  const effectivePinnedNames = useEffectivePinsSet(rawSongs);
-  const allSongs = useMemo(
-    () => sortForDisplay(rawSongs, effectivePinnedNames),
-    [rawSongs, effectivePinnedNames]
-  );
+  const allSongs = useMemo(() => sortForDisplay(data?.songs ?? []), [data?.songs]);
   const headers = data?.headers ?? [];
 
   // Derived straight from the route + allSongs (not from SongDetailPage's
@@ -115,7 +111,8 @@ function RootLayout() {
     : null;
 
   const auth = useGoogleAuth();
-  const canEdit = useEditAccess(tableId, auth.accessToken);
+  // A token can outlive a sign-out, so the sign-in state counts too.
+  const canEdit = useEditAccess(tableId, auth.accessToken) && auth.isSignedIn;
   const { data: sheetTitle } = useSheetTitle(tableId, auth.accessToken, canEdit);
 
   const [pageActions, setPageActions] = useState<PageActions>(DEFAULT_PAGE_ACTIONS);
@@ -123,9 +120,7 @@ function RootLayout() {
   const metronome = useMetronome(location.pathname);
   const [isMetronomePlaying, setIsMetronomePlaying] = useState(false);
   const [isPlayModeOn, setIsPlayModeOn] = useState(false);
-  const [isShareOpen, setIsShareOpen] = useState(false);
   const [editingSong, setEditingSong] = useState<Song | 'new' | null>(null);
-  const setMenuOpen = useSetMenuOpen();
 
   // Play mode only makes sense on a song page — derived from the route (not
   // `currentSong`, which is briefly null while the songs refetch) so leaving
@@ -142,6 +137,11 @@ function RootLayout() {
     if (wasPlayModeRef.current && !isPlayMode) stopMetronome();
     wasPlayModeRef.current = isPlayMode;
   }, [isPlayMode]);
+  // Browser Back does not leave Play mode: the exit button does.
+  useEffect(() => {
+    setPlayModeBackGuard(isPlayMode, () => showToast(t('Exit play mode first.'), 'info'));
+    return () => setPlayModeBackGuard(false);
+  }, [isPlayMode, location.key, t]);
   const enterPlayMode = () => {
     // The engine lives in the metronome panel, which mounts lazily (on first
     // open) — Play mode needs it running without showing the dialog.
@@ -199,10 +199,7 @@ function RootLayout() {
     if (location.pathname !== '/') {
       const merged = new URLSearchParams(searchParams);
       merged.set('tableId', newId);
-      setMenuOpen(false);
-      setTimeout(() => {
-        navigate(`/?${merged.toString()}`);
-      }, 400);
+      navigate(`/?${merged.toString()}`);
       return;
     }
     setSearchParams(prev => {
@@ -254,10 +251,22 @@ function RootLayout() {
     openEditSong: song => setEditingSong(song),
     onOpenMetronome: metronome.open,
     isMetronomePlaying,
+    enterPlayMode,
     isPlayMode,
     exitPlayMode: () => setIsPlayModeOn(false),
     catalogViewMode,
     setCatalogViewMode,
+  };
+
+  const songCount = hasData ? allSongs.length : null;
+  const shellData: ShellData = {
+    tableId,
+    songCount,
+    isFetching,
+    selectSheet: setTableId,
+    auth,
+    canEdit,
+    refreshSongs: () => void refetch(),
   };
 
   // Radix primitives (Select, Dialog, menus) read the direction from this
@@ -265,25 +274,14 @@ function RootLayout() {
   // strings and with `<html dir>` (see useLocale).
   return (
     <Direction.Provider dir={localeDirection(i18n.language)}>
-      <div className="flex flex-col min-h-screen">
+      <AppShell data={shellData} isPlayMode={isPlayMode} shareTitle={pageActions.shareTitle}>
         {!isPlayMode && (
           <Header
             pageActions={pageActions}
-            tableId={tableId}
-            onTableIdChange={setTableId}
-            onOpenShare={() => setIsShareOpen(true)}
             // While it's running, the header button doubles as a Stop button; once
             // stopped, the next press opens the dialog as usual.
             onOpenMetronome={() => (isMetronomePlaying ? stopMetronome() : metronome.open())}
             isMetronomePlaying={isMetronomePlaying}
-            onRefresh={() => void refetch()}
-            canPlayMode={songRouteMatch !== null}
-            onEnterPlayMode={enterPlayMode}
-            isTableFetching={isFetching}
-            isTableLoaded={isSuccess}
-            auth={auth}
-            canEdit={canEdit}
-            onAddSong={() => setEditingSong('new')}
           />
         )}
 
@@ -318,16 +316,8 @@ function RootLayout() {
           </div>
         </main>
 
-        <BottomTabBar
-          value={catalogViewMode}
-          onChange={setCatalogViewMode}
-          visible={!pageActions.showBack}
-        />
-
-        {/* The catalog shows its own skeleton list while loading; the blocking
-            overlay is only for the detail pages, which have nothing to show
-            until their song arrives. */}
-        <Loader visible={isLoading && location.pathname !== '/'} />
+        {/* The song list shows its own skeleton; the other pages get the thin bar. */}
+        <ProgressBar visible={isLoading && location.pathname !== '/'} />
         <MetronomeModal
           open={metronome.isOpen}
           onClose={metronome.close}
@@ -337,11 +327,6 @@ function RootLayout() {
           timeSignature={currentSong?.TimeSignature ?? null}
           songName={currentSong?.Name ?? null}
           onPlayingChange={setIsMetronomePlaying}
-        />
-        <ShareModal
-          open={isShareOpen}
-          onOpenChange={setIsShareOpen}
-          title={pageActions.shareTitle}
         />
         <SongFormDialog
           open={editingSong !== null}
@@ -354,26 +339,25 @@ function RootLayout() {
         <ConfirmDialogHost />
         <Toaster raised={isPlayMode} />
         <LocalePromptModal open={!localePromptSeen && isAmbiguousSystemLocale()} />
-      </div>
+      </AppShell>
     </Direction.Provider>
   );
 }
 
 function App() {
   return (
-    <MenuProvider>
-      <HashRouter>
-        <Routes>
-          <Route element={<RootLayout />}>
-            <Route path="/" element={<SongListPage />} />
-            <Route path="/song/:songName" element={<SongDetailPage />} />
-            <Route path="/setlists/:setlistId" element={<SetlistDetailPage />} />
-            <Route path="/settings" element={<SettingsPage />} />
-            <Route path="/settings/:section" element={<SettingsPage />} />
-          </Route>
-        </Routes>
-      </HashRouter>
-    </MenuProvider>
+    <HashRouter>
+      <Routes>
+        <Route element={<RootLayout />}>
+          <Route path="/" element={<SongListPage />} />
+          <Route path="/song/:songName" element={<SongDetailPage />} />
+          <Route path="/wishlist" element={<WishlistPage />} />
+          <Route path="/setlists/:setlistId" element={<SetlistDetailPage />} />
+          <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/settings/:section" element={<SettingsPage />} />
+        </Route>
+      </Routes>
+    </HashRouter>
   );
 }
 

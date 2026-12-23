@@ -1,35 +1,15 @@
 import type { Song } from '@/types/song';
 import type { SetlistSongEntry } from '@/lib/localSetlists';
 
-/**
- * Effectively-pinned songs first (sheet's `PinedByDefault` column, overridden
- * locally where the user has toggled it) — within that group, songs with a
- * parseable SortingPriority sort by it, the rest alphabetically. Everything
- * else follows, alphabetically.
- */
-export function sortForDisplay(songs: Song[], effectivePinnedNames?: Set<string>): Song[] {
-  const named = songs.filter(song => song.Name);
-  const alphabetical = [...named].sort((a, b) => a.Name.localeCompare(b.Name));
+/** The songs with a name, A to Z. */
+export function sortForDisplay(songs: Song[]): Song[] {
+  return songs.filter(song => song.Name).sort((a, b) => a.Name.localeCompare(b.Name));
+}
 
-  if (!effectivePinnedNames) return alphabetical;
-
-  const pinned = alphabetical.filter(song => effectivePinnedNames.has(song.Name));
-  const rest = alphabetical.filter(song => !effectivePinnedNames.has(song.Name));
-
-  const pinnedWithPriority = pinned.filter(
-    song => song.SortingPriority != null && !Number.isNaN(Number(song.SortingPriority))
-  );
-  const pinnedWithoutPriority = pinned.filter(
-    song => song.SortingPriority == null || Number.isNaN(Number(song.SortingPriority))
-  );
-
-  return [
-    ...[...pinnedWithPriority].sort(
-      (a, b) => Number(a.SortingPriority) - Number(b.SortingPriority)
-    ),
-    ...pinnedWithoutPriority,
-    ...rest,
-  ];
+/** The songs in the order of `names`. Names that are not in `songs` are dropped. */
+export function songsInOrder(songs: Song[], names: string[]): Song[] {
+  const byName = new Map(songs.map(song => [song.Name, song]));
+  return names.map(name => byName.get(name)).filter((song): song is Song => Boolean(song));
 }
 
 /** Matches the sheet's `GroupBy` column OR any locally-added custom group for that song. */
@@ -50,12 +30,6 @@ export function filterByLanguages(songs: Song[], languages: string[]): Song[] {
 }
 
 /**
- * The set prev/next navigates within. Whenever favorites is empty — a fresh
- * install, or everything got unstarred again — falls back to whatever's
- * effectively pinned, so there's always a sensible setlist to browse. As
- * soon as at least one song is starred, navigation uses that list instead.
- */
-/**
  * Order for songs inside a setlist: entries with an explicit `customIndex`
  * (set by dragging or typing a position) come first, sorted by it; every
  * other song in the setlist follows, alphabetically. Sparse by design — most
@@ -75,13 +49,4 @@ export function sortSetlistSongs(songs: Song[], entries: SetlistSongEntry[]): So
   withoutIndex.sort((a, b) => a.song.Name.localeCompare(b.song.Name));
 
   return [...withIndex, ...withoutIndex].map(x => x.song);
-}
-
-export function songsForNavigation(
-  songs: Song[],
-  localFavoriteNames: Set<string>,
-  effectivePinnedNames: Set<string>
-): Song[] {
-  const navigationSet = localFavoriteNames.size > 0 ? localFavoriteNames : effectivePinnedNames;
-  return songs.filter(song => navigationSet.has(song.Name));
 }

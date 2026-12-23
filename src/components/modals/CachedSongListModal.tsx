@@ -44,18 +44,18 @@ export function CachedSongListModal({
         <DialogTitle>{title}</DialogTitle>
 
         {songNames.length === 0 ? (
-          <p className="text-xs text-gray-500 dark:text-gray-400">{t('Nothing cached yet.')}</p>
+          <p className="text-xs text-muted-foreground">{t('Nothing cached yet.')}</p>
         ) : (
           <ul className="min-h-0 space-y-1 overflow-y-auto">
             {songNames.map(songName => (
               <li
                 key={songName}
-                className="flex items-center justify-between gap-2 rounded px-1 py-1 hover:bg-gray-100 dark:hover:bg-gray-800"
+                className="flex items-center justify-between gap-2 rounded px-1 py-1 hover:bg-muted"
               >
                 <button
                   type="button"
                   onClick={() => onSongClick(songName)}
-                  className="min-w-0 flex-1 truncate text-start text-sm text-blue-600 hover:underline dark:text-blue-400"
+                  className="min-w-0 flex-1 truncate text-start text-sm text-brand-ink hover:underline"
                 >
                   <bdi>{songName}</bdi>
                 </button>

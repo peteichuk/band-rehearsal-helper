@@ -28,7 +28,7 @@ export function PullToRefreshIndicator({
     >
       <div
         className={cn(
-          'mt-3 w-8 h-8 flex items-center justify-center rounded-full bg-white dark:bg-gray-800 shadow text-blue-600 dark:text-blue-400',
+          'mt-3 w-8 h-8 flex items-center justify-center rounded-full bg-background shadow text-brand-ink',
           !visible && 'opacity-0'
         )}
       >

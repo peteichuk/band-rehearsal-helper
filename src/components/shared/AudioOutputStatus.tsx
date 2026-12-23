@@ -16,13 +16,13 @@ export function AudioOutputStatus() {
 
   return (
     <div>
-      <p className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
+      <p className="flex items-center gap-1 text-xs text-muted-foreground">
         {t('Currently:')}{' '}
         <span className="font-semibold">{device?.label ?? t('System default')}</span>
         {device &&
           status === 'loaded' &&
           (notConnected ? (
-            <X className="size-3.5 text-red-600 dark:text-red-400" />
+            <X className="size-3.5 text-destructive" />
           ) : (
             <Check className="size-3.5 text-green-600 dark:text-green-400" />
           ))}

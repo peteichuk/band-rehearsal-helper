@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pause, Play } from 'lucide-react';
 import { cn } from 'cn';
 import { Button } from '@/components/ui/button';
@@ -19,6 +20,7 @@ export function PlayPauseButton({
   currentBeat,
   accentPattern,
 }: PlayPauseButtonProps) {
+  const { t } = useTranslation();
   const flashRef = useRef<HTMLSpanElement>(null);
   useBeatFlash(flashRef, true, currentBeat, accentPattern);
 
@@ -43,7 +45,7 @@ export function PlayPauseButton({
         className="pointer-events-none absolute inset-0 rounded-[inherit] text-orange-500 opacity-0"
       />
       {isPlaying ? <Pause /> : <Play />}
-      <span className="sr-only">{isPlaying ? 'Pause' : 'Play'}</span>
+      <span className="sr-only">{isPlaying ? t('Pause') : t('Play')}</span>
     </Button>
   );
 }

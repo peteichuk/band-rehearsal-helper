@@ -1,6 +1,5 @@
 import type { TFunction } from 'i18next';
-import { getLocalFavorites, resetLocalFavorites, setLocalFavorites } from '@/lib/localFavorites';
-import { getPinOverrides, resetPinOverrides, setPinOverrides } from '@/lib/localPins';
+import { getWishlist, resetWishlist, setWishlist } from '@/lib/localWishlist';
 import {
   getAllLocalGroups,
   resetLocalGroups,
@@ -44,7 +43,6 @@ import { scopedKey, type ScopedStorageKey } from '@/lib/storageScope';
  */
 export type SheetDataCategory =
   | 'favorites'
-  | 'pins'
   | 'tags'
   | 'tonality'
   | 'lineNotes'
@@ -55,7 +53,6 @@ export type SheetDataCategory =
 
 export const SHEET_DATA_CATEGORIES: SheetDataCategory[] = [
   'favorites',
-  'pins',
   'tags',
   'tonality',
   'lineNotes',
@@ -67,8 +64,7 @@ export const SHEET_DATA_CATEGORIES: SheetDataCategory[] = [
 
 /** i18n keys of the category labels. */
 export const SHEET_DATA_CATEGORY_LABEL_KEY: Record<SheetDataCategory, string> = {
-  favorites: 'Favorites',
-  pins: 'Pinned overrides',
+  favorites: 'Wishlist',
   tags: 'Labels',
   tonality: 'Tonality/Capo choices',
   lineNotes: 'Line/label notes',
@@ -90,7 +86,6 @@ const isObject = (value: unknown) => Boolean(value) && typeof value === 'object'
 export function presentSheetDataOf(data: Partial<ExportedSheetData>): SheetDataSelection {
   return {
     favorites: Array.isArray(data.favorites) && data.favorites.length > 0,
-    pins: isObject(data.pinOverrides) && Object.keys(data.pinOverrides ?? {}).length > 0,
     tags: isObject(data.customGroups) && Object.keys(data.customGroups ?? {}).length > 0,
     tonality: isObject(data.tonalityPrefs) && Object.keys(data.tonalityPrefs ?? {}).length > 0,
     lineNotes: isObject(data.lineNotes) && Object.keys(data.lineNotes ?? {}).length > 0,
@@ -113,8 +108,7 @@ export function presentSheetDataOf(data: Partial<ExportedSheetData>): SheetDataS
  */
 export function readActiveSheetData(selection: SheetDataSelection): ExportedSheetData {
   return {
-    ...(selection.favorites && { favorites: getLocalFavorites() }),
-    ...(selection.pins && { pinOverrides: getPinOverrides() }),
+    ...(selection.favorites && { favorites: getWishlist() }),
     ...(selection.tags && { customGroups: getAllLocalGroups() }),
     ...(selection.tonality && { tonalityPrefs: getAllSongTonalityPrefs() }),
     ...(selection.lineNotes && { lineNotes: getSongLineNotesSnapshot() }),
@@ -147,7 +141,6 @@ export function readSheetDataFromStorage(scope: string): ExportedSheetData {
   const bySong = readRaw<Record<string, Record<string, number>>>('chordPositionsBySong', scope);
   return {
     favorites: readRaw<string[]>('localFavorites', scope),
-    pinOverrides: readRaw('localPinOverrides', scope),
     customGroups: readRaw('localGroups', scope),
     tonalityPrefs: readRaw('songTonalityPrefs', scope),
     lineNotes: readRaw('songLineNotes', scope),
@@ -167,7 +160,6 @@ export function pickSheetData(
 ): ExportedSheetData {
   const keyOf: Record<SheetDataCategory, keyof ExportedSheetData> = {
     favorites: 'favorites',
-    pins: 'pinOverrides',
     tags: 'customGroups',
     tonality: 'tonalityPrefs',
     lineNotes: 'lineNotes',
@@ -204,15 +196,9 @@ export function applySheetData(
   const replace = mode === 'replace';
 
   if (selection.favorites && Array.isArray(data.favorites)) {
-    if (replace) resetLocalFavorites();
-    setLocalFavorites(Array.from(new Set([...getLocalFavorites(), ...data.favorites])));
-    done.push(t('{{count}} favorite(s)', { count: data.favorites.length }));
-  }
-
-  if (selection.pins && data.pinOverrides) {
-    if (replace) resetPinOverrides();
-    setPinOverrides({ ...getPinOverrides(), ...data.pinOverrides });
-    done.push(t('{{count}} pin override(s)', { count: Object.keys(data.pinOverrides).length }));
+    if (replace) resetWishlist();
+    setWishlist(Array.from(new Set([...getWishlist(), ...data.favorites])));
+    done.push(t('{{count}} wishlist song(s)', { count: data.favorites.length }));
   }
 
   if (selection.tags && data.customGroups) {

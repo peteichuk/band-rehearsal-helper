@@ -15,7 +15,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Pin } from 'lucide-react';
 import { ZoomControls } from '@/components/song-detail/ZoomControls';
 import { DISPLAY_SCALE } from '@/lib/chords/transpose';
 import { setSongFormTextFontSize, useAppPreferences } from '@/lib/appPreferences';
@@ -24,6 +23,7 @@ import { validateSongForm } from '@/lib/validation/songForm';
 import { showToast } from '@/lib/toast';
 import { useTranslation } from 'react-i18next';
 import { TIME_SIGNATURES } from '@/components/metronome/timeSignatures';
+import { visibleHeaders } from '@/lib/songs/formHeaders';
 import type { Song } from '@/types/song';
 import { detectSongDirection, isolate } from '@/lib/textDirection';
 
@@ -60,12 +60,10 @@ const FIELD_ORDER = [
   'BPM',
   'TimeSignature',
   'Language',
-  'SortingPriority',
   'GroupBy',
   'Holychords',
   'YouTube',
   'Chordify',
-  'PinedByDefault',
 ];
 
 function orderHeaders(headers: string[]): { lead: string[]; rest: string[] } {
@@ -136,7 +134,8 @@ export function SongFormDialog({
     }
   };
 
-  const { lead, rest } = orderHeaders(headers);
+  // The values keep all headers; only the fields are hidden.
+  const { lead, rest } = orderHeaders(visibleHeaders(headers));
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -162,7 +161,7 @@ export function SongFormDialog({
           {initialSong ? t('Edit "{{name}}"', { name: isolate(initialSong.Name) }) : t('Add Song')}
         </DialogTitle>
 
-        <div className="space-y-3 min-h-0 overflow-y-auto">
+        <div className="space-y-3 min-h-0 overflow-y-auto -m-1 p-1">
           {lead.map(header => (
             <FieldRow
               key={header}
@@ -237,17 +236,7 @@ function FieldRow({
   return (
     <div>
       <div className="flex items-center justify-between gap-2 mb-1">
-        <label className="flex items-center gap-1 text-xs font-medium text-gray-500 dark:text-gray-400">
-          {header === 'PinedByDefault' && (
-            <Pin
-              className={cn(
-                'w-3.5 h-3.5',
-                // Same filled-neutral "pinned" look as the song list (chipStyles.ts).
-                values.PinedByDefault === true && 'text-gray-800 dark:text-gray-100'
-              )}
-              fill={values.PinedByDefault === true ? 'currentColor' : 'none'}
-            />
-          )}
+        <label className="flex items-center gap-1 text-xs font-medium text-muted-foreground">
           {header}
           {REQUIRED_HEADERS.has(header) && <span className="text-destructive"> *</span>}
         </label>
@@ -296,11 +285,10 @@ const FIELD_PLACEHOLDERS: Record<string, string> = {
   YouTube: 'https://youtube.com/watch?v=...',
   Chordify: 'https://chordify.net/chords/...',
   GroupBy: 'Weeding',
-  SortingPriority: '1',
 };
 
 const inputClass =
-  'w-full px-2 py-1 rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-400';
+  'w-full px-2 py-1 rounded border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring';
 const inputErrorClass = 'border-destructive focus:ring-destructive';
 
 function Field({
@@ -322,17 +310,6 @@ function Field({
   const value = values[header];
   const update = (next: unknown) => setValues(prev => ({ ...prev, [header]: next }));
 
-  if (header === 'PinedByDefault') {
-    return (
-      <input
-        type="checkbox"
-        checked={value === true}
-        onChange={e => update(e.target.checked)}
-        className="w-4 h-4"
-      />
-    );
-  }
-
   if (header === 'Text') {
     return (
       <textarea
@@ -351,10 +328,9 @@ function Field({
           // does in the actual song view if both use the same font. A
           // monospace editing font looks aligned while typing but shifts
           // once rendered with the view's proportional font.
-          // Default to 80vh, capped at 700px so it doesn't tower over the
-          // screen on tall monitors — chords/lyrics can need a lot of room,
-          // so let the user drag it taller (or shorter) from there.
-          'font-sans leading-none h-[min(80vh,700px)] resize-y',
+          // Phone: 40vh, so that other fields stay in view. From md: 80vh,
+          // 700px maximum. The user can drag it taller or shorter.
+          'font-sans leading-none h-[40vh] md:h-[min(80vh,700px)] resize-y',
           hasError && inputErrorClass
         )}
       />
@@ -395,7 +371,7 @@ function Field({
     );
   }
 
-  if (header === 'BPM' || header === 'SortingPriority') {
+  if (header === 'BPM') {
     return (
       <input
         type="number"

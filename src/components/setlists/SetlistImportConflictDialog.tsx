@@ -34,13 +34,13 @@ export function SetlistImportConflictDialog({
     <Dialog open={setlistName !== null} onOpenChange={open => !open && onChoice('cancel', false)}>
       <DialogContent className="max-w-sm">
         <DialogTitle>{t('Setlist already exists')}</DialogTitle>
-        <p className="text-sm text-gray-600 dark:text-gray-300">
+        <p className="text-sm text-muted-foreground">
           {t(
             'A setlist named "{{setlistName}}" already exists. Merge adds the imported songs into it; replace overwrites it completely.',
             { setlistName: isolate(setlistName) }
           )}
         </p>
-        <label className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-200">
+        <label className="flex items-center gap-2 text-sm text-foreground">
           <input
             type="checkbox"
             checked={applyToAll}

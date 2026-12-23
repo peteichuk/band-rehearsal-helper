@@ -53,6 +53,7 @@ export default defineConfig({
         'images/favicon.svg',
         'images/favicon-white.svg',
         'images/apple-touch-icon.png',
+        'fonts/*.woff2',
       ],
       manifest: {
         name: 'Band Rehearsal Helper',

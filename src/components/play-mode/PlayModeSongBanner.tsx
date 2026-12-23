@@ -36,7 +36,7 @@ export function PlayModeSongBanner({ songName }: { songName: string }) {
     >
       <div
         ref={ref}
-        className="max-w-full rounded-2xl bg-blue-700 px-6 py-4 text-center text-xl font-semibold leading-snug text-white opacity-0 shadow-xl dark:bg-blue-600"
+        className="max-w-full rounded-2xl bg-primary px-6 py-4 text-center text-xl font-semibold leading-snug text-primary-foreground opacity-0 shadow-xl"
       >
         <span className="line-clamp-2 break-words">{songName}</span>
       </div>

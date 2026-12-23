@@ -5,7 +5,7 @@
   loads. `src/lib/splash.ts` decides when it ends: at least 3 s (5 beats at
   100 BPM), then until `App.tsx` calls `markSplashReady()`, snapped to a
   beat, 12 s cap. The guitarist throws a pick into the header logo
-  (`[data-splash-target]` in `Header.tsx`, hidden via `splash-active` on
+  (`[data-splash-target]` in `Header.tsx` or `AppNav.tsx`, hidden via `splash-active` on
   `<html>` meanwhile); with no logo or "reduce motion" it just fades. The
   scene's styles hang on `.splash-scene` because Settings → About reuses it
   (`getSplashSceneMarkup()`).

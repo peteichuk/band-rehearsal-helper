@@ -17,12 +17,12 @@ const TOAST_STYLES: Record<ToastType, { icon: typeof Info; border: string; iconC
   error: {
     icon: XCircle,
     border: 'border-red-500',
-    iconColor: 'text-red-600 dark:text-red-400',
+    iconColor: 'text-destructive',
   },
   info: {
     icon: Info,
     border: 'border-blue-500',
-    iconColor: 'text-blue-600 dark:text-blue-400',
+    iconColor: 'text-brand-ink',
   },
 };
 
@@ -47,7 +47,7 @@ export function Toaster({ raised = false }: { raised?: boolean }) {
             key={toast.id}
             type="button"
             onClick={() => dismissToast(toast.id)}
-            className={`pointer-events-auto flex max-w-sm items-start gap-2 rounded-lg border-2 ${border} bg-white px-3 py-2 text-start text-sm text-gray-900 shadow-lg animate-in fade-in slide-in-from-bottom-2 dark:bg-gray-800 dark:text-gray-100`}
+            className={`pointer-events-auto flex max-w-sm items-start gap-2 rounded-lg border-2 ${border} bg-popover px-3 py-2 text-start text-sm text-foreground shadow-lg animate-in fade-in slide-in-from-bottom-2`}
           >
             {toast.icon === 'metronome-off' ? (
               <MetronomeIcon

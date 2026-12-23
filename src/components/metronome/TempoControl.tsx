@@ -138,7 +138,8 @@ export function TempoControl({ bpm, onChange }: TempoControlProps) {
         <span className="sr-only">{t('Decrease tempo')}</span>
       </Button>
 
-      <div className="relative w-full max-w-[220px] select-none">
+      {/* pb-5 reserves the row of the BPM label, so it cannot reach the beats below. */}
+      <div className="relative w-full max-w-[220px] select-none pb-5">
         <svg
           ref={svgRef}
           viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
@@ -176,7 +177,7 @@ export function TempoControl({ bpm, onChange }: TempoControlProps) {
           />
         </svg>
 
-        <div className="pointer-events-none absolute inset-x-0 top-[58%] flex flex-col items-center">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center">
           {isEditing ? (
             <input
               ref={inputRef}
@@ -198,19 +199,19 @@ export function TempoControl({ bpm, onChange }: TempoControlProps) {
               }}
               aria-label={t('BPM')}
               autoFocus
-              className="pointer-events-auto w-[4.5ch] bg-transparent text-center text-5xl font-bold tabular-nums leading-none outline-none"
+              className="pointer-events-auto w-[4.5ch] bg-transparent text-center text-4xl font-bold tabular-nums leading-none outline-none sm:text-5xl"
             />
           ) : (
             <button
               type="button"
               onClick={startEditing}
               aria-label={t('BPM')}
-              className="pointer-events-auto text-5xl font-bold tabular-nums leading-none hover:text-orange-500 dark:hover:text-orange-400"
+              className="pointer-events-auto text-4xl font-bold sm:text-5xl tabular-nums leading-none hover:text-orange-500 dark:hover:text-orange-400"
             >
               {bpm}
             </button>
           )}
-          <span id={labelId} className="mt-1 text-xs text-muted-foreground">
+          <span id={labelId} className="mt-1 h-4 text-xs leading-4 text-muted-foreground">
             {t('BPM')}
           </span>
         </div>

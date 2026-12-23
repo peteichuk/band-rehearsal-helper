@@ -63,7 +63,7 @@ export function SetlistSongRow({
         // row would drift further from the pointer the farther it moved.
         // z-30, not z-10 — the sticky search/title bar above the list sits
         // at z-20, so a dragged row would otherwise scroll underneath it.
-        isDragging && 'relative z-30 shadow-xl bg-white dark:bg-gray-900'
+        isDragging && 'relative z-30 shadow-xl bg-background'
       )}
     >
       <button
@@ -71,7 +71,7 @@ export function SetlistSongRow({
         title={t('Drag to reorder')}
         onPointerDown={handleProps.onPointerDown}
         className={cn(
-          'shrink-0 py-2.5 w-7 flex items-center justify-center text-gray-400 touch-none',
+          'shrink-0 py-2.5 w-7 flex items-center justify-center text-muted-foreground touch-none',
           isDragging ? 'cursor-grabbing text-blue-500' : 'cursor-grab'
         )}
       >
@@ -97,7 +97,7 @@ export function SetlistSongRow({
         // same editable <input type="number"> behavior (type a position,
         // Enter/blur commits via commitPosition), just without the heavy
         // bordered-box look sitting next to the ghost drag handle.
-        className="shrink-0 w-8 py-2.5 text-center text-sm font-medium text-gray-500 dark:text-gray-400 rounded bg-transparent hover:bg-gray-100 dark:hover:bg-gray-800 focus:bg-white dark:focus:bg-gray-700 focus:text-gray-900 dark:focus:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-400 transition-colors [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+        className="shrink-0 w-8 py-2.5 text-center text-sm font-medium text-muted-foreground rounded bg-transparent hover:bg-muted focus:bg-background focus:text-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-colors [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
       />
 
       <div className="flex-1 min-w-0">
@@ -108,26 +108,25 @@ export function SetlistSongRow({
             title={song.Text ? '' : t('Text not available for this song')}
             onClick={() => onSelect(song)}
             onKeyDown={event => {
+              // Enter on the menu button inside the row must not open the song.
+              if (event.target !== event.currentTarget) return;
               if (event.key === 'Enter' || event.key === ' ') {
                 event.preventDefault();
                 onSelect(song);
               }
             }}
-            className="w-full px-2 py-1 cursor-pointer bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+            // Inset outline: the swipe wrapper clips everything outside the row.
+            className="w-full px-2 py-1 cursor-pointer bg-background hover:bg-muted transition-colors focus-visible:outline-offset-[-2px]"
           >
             <div className="flex items-center gap-1">
               <div className="flex-1 min-w-0 font-medium truncate">
                 <bdi>{song.Name || t('Untitled')}</bdi>
               </div>
               {song.Tonality && (
-                <span className="shrink-0 text-xs text-blue-600 dark:text-blue-400">
-                  {song.Tonality}
-                </span>
+                <span className="shrink-0 text-xs text-brand-ink">{song.Tonality}</span>
               )}
               {song.Language && (
-                <span className="shrink-0 text-xs text-gray-500 dark:text-gray-400">
-                  {song.Language}
-                </span>
+                <span className="shrink-0 text-xs text-muted-foreground">{song.Language}</span>
               )}
               <SongActionsMenu
                 song={song}
