@@ -1,6 +1,8 @@
 {
   "compilerOptions": {
     "composite": true,
+    "emitDeclarationOnly": true,
+    "allowImportingTsExtensions": true,
     "outDir": "./node_modules/.tsc-cache/node",
     "tsBuildInfoFile": "./node_modules/.tsc-cache/tsconfig.node.tsbuildinfo",
     "skipLibCheck": true,
@@ -10,5 +12,5 @@
     "allowSyntheticDefaultImports": true,
     "strict": true
   },
-  "include": ["vite.config.ts"]
+  "include": ["vite.config.ts", "vitest.config.ts"]
 }
