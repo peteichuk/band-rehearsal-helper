@@ -1,4 +1,9 @@
 {
+  "model": "opusplan",
+  "plansDirectory": "docs/plans",
+  "env": {
+    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "500000"
+  },
   "permissions": {
     "allow": [
       "Bash(git diff *)",
@@ -7,6 +12,15 @@
       "Bash(ls *)",
       "Bash(cat *)",
       "Bash(mkdir *)"
+    ],
+    "ask": [
+      "Bash(git commit *)",
+      "Edit(.claude/**)",
+      "Bash(rm .claude/*)",
+      "Bash(mv .claude/*)",
+      "Bash(cp * .claude/*)",
+      "Bash(sed -i* .claude/*)",
+      "Bash(tee .claude/*)"
     ],
     "deny": [
       "Edit(docs/**)",
