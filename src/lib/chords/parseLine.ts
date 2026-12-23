@@ -18,7 +18,7 @@ export function splitLineIntoSegments(line: string): LineSegment[] {
     const matchStart = match.index ?? 0;
     // "A)" is a list marker: a ")" counts only when a "(" is still open.
     const before = line.slice(0, matchStart + leading.length);
-    const isOpen = before.lastIndexOf('(') > before.lastIndexOf(')');
+    const isOpen = before.split('(').length > before.split(')').length;
     if (line[matchStart + full.length] === ')' && !isOpen) continue;
 
     const textBefore = line.slice(lastIndex, matchStart) + leading;
