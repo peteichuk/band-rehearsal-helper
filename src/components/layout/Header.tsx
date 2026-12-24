@@ -5,10 +5,10 @@ import { MetronomeIcon } from '@/components/metronome/MetronomeIcon';
 import { NEUTRAL_ICON_BUTTON_CLASS } from '@/components/shared/iconButtonStyles';
 import { HEADER_CHIP_CLASS } from '@/components/layout/headerButtonStyles';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
-import FaviconWhite from '@/assets/favicon-white.svg?react';
 import { cn } from '@/lib/utils';
 import type { PageActions } from '@/types/pageActions';
 import { DESKTOP_NAV_QUERY } from './breakpoints';
+import { LogoButton } from './LogoButton';
 import { SheetSwitcher } from './SheetSwitcher';
 
 interface HeaderProps {
@@ -56,14 +56,7 @@ export function Header({ pageActions, onOpenMetronome, isMetronomePlaying }: Hea
         <p className="min-w-0 flex-1 truncate text-lg font-semibold">{title}</p>
       ) : (
         <>
-          {/* data-splash-target: where the launch splash's pick lands. */}
-          <div
-            className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary p-1"
-            aria-hidden="true"
-            data-splash-target
-          >
-            <FaviconWhite className="h-full w-full" />
-          </div>
+          <LogoButton />
           <div className="flex min-w-0 flex-1">
             <SheetSwitcher variant="pill" />
           </div>
