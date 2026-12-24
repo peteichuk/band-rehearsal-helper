@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import { ChevronsLeft, ChevronsRight, RefreshCw, Share2 } from 'lucide-react';
-import FaviconWhite from '@/assets/favicon-white.svg?react';
 import { useShell } from '@/contexts/ShellActionsContext';
 import { useMainNav, type NavItem } from '@/hooks/useMainNav';
 import { cn } from '@/lib/utils';
 import { GoogleFooter } from './GoogleFooter';
+import { LogoButton } from './LogoButton';
 import { NAV_ITEM_ACTIVE_CLASS, NAV_ITEM_CLASS } from './navStyles';
 import { SheetSwitcher } from './SheetSwitcher';
 
@@ -66,15 +66,9 @@ export function AppNav({
   return (
     <nav aria-label={t('Main navigation')} className="flex h-full min-h-0 flex-col gap-2 p-3">
       <div className={cn('flex items-center gap-2 px-1 pb-1', collapsed && 'justify-center')}>
-        {/* data-splash-target: where the launch splash's pick lands. */}
-        <div
-          className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary p-1"
-          aria-hidden="true"
-          data-splash-target
-        >
-          <FaviconWhite className="h-full w-full" />
-        </div>
-        {!collapsed && <span className="font-bold">Band Rehearsal Helper</span>}
+        <LogoButton>
+          {!collapsed && <span className="font-bold">Band Rehearsal Helper</span>}
+        </LogoButton>
       </div>
       <SheetSwitcher variant="sidebar" collapsed={collapsed} />
       <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto">
